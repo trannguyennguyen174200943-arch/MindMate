@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Sleep Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2d3561 0%, #c05c7e 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #2d3561; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #2d3561; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #1a1f3a; transform: translateY(-2px); }
+
+        /* Main Content */
+        .sleep-container {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block; margin-bottom: 0.5rem;
+            color: #2d3561; font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.8rem;
+            border: 2px solid #e0e0e0; border-radius: 0.5rem;
+            font-size: 1rem; transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #2d3561;
+            box-shadow: 0 0 0 3px rgba(45,53,97,0.1);
+        }
+
+        .sleep-quality {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1rem; margin-top: 1rem;
+        }
+
+        .quality-btn {
+            padding: 1rem; border: 2px solid #e0e0e0;
+            border-radius: 0.8rem; cursor: pointer;
+            font-weight: 600; transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quality-btn:hover { border-color: #2d3561; }
+
+        .quality-btn.selected {
+            background: linear-gradient(135deg, #2d3561, #c05c7e);
+            color: white; border-color: transparent;
+        }
+
+        .button-group {
+            display: flex; gap: 1rem; margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1; padding: 1rem; border: none;
+            border-radius: 0.8rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #2d3561, #c05c7e);
+            color: white;
+        }
+
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(45,53,97,0.3); }
+
+        .btn-clear {
+            background: #f0f0f0; color: #666;
+        }
+
+        .btn-clear:hover { background: #e0e0e0; }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #2d3561, #c05c7e);
+            color: white; padding: 2rem;
+            border-radius: 1rem; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 { font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.5rem; }
+
+        .stat-card .value {
+            font-size: 2rem; font-weight: 700;
+        }
+
+        /* Sleep Cycles */
+        .sleep-cycles {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .sleep-cycles h2 {
+            color: #2d3561; margin-bottom: 1.5rem;
+        }
+
+        .cycles-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cycle-card {
+            padding: 1.5rem; border-radius: 0.8rem;
+            text-align: center;
+        }
+
+        .cycle-card.light {
+            background: #fff9e6; border-left: 4px solid #ffc107;
+        }
+
+        .cycle-card.deep {
+            background: #e3f2fd; border-left: 4px solid #2196f3;
+        }
+
+        .cycle-card h4 { color: #2d3561; margin-bottom: 0.5rem; }
+
+        .cycle-card .percentage {
+            font-size: 2.5rem; font-weight: 700;
+            background: linear-gradient(135deg, #2d3561, #c05c7e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .success-msg {
+            display: none; background: #4caf50; color: white;
+            padding: 1rem; border-radius: 0.8rem;
+            margin-bottom: 1.5rem; text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .success-msg.show { display: block; }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .sleep-quality, .cycles-grid { grid-template-columns: repeat(2, 1fr); }
+            header { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">💤</span>
+                <h1>Sleep Tracker</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="sleep-container">
+            <div class="success-msg" id="successMsg">✅ Dữ liệu giấc ngủ đã được lưu thành công!</div>
+
+            <h2 style="color: #2d3561; margin-bottom: 1.5rem;">📝 Ghi Lại Giấc Ngủ Của Bạn</h2>
+
+            <form id="sleepForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label>🛏️ Thời Gian Đi Ngủ</label>
+                        <input type="time" id="bedtime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>⏰ Thời Gian Thức Dậy</label>
+                        <input type="time" id="waketime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>😴 Chất Lượng Giấc Ngủ</label>
+                    <div class="sleep-quality">
+                        <button type="button" class="quality-btn" onclick="selectQuality(1)">😴<br/>Rất Tệ</button>
+                        <button type="button" class="quality-btn" onclick="selectQuality(2)">😐<br/>Tệ</button>
+                        <button type="button" class="quality-btn" onclick="selectQuality(3)">😊<br/>Tốt</button>
+                        <button type="button" class="quality-btn" onclick="selectQuality(4)">😴<br/>Tuyệt Vời</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 Thói Quen Trước Khi Ngủ</label>
+                    <select id="habit">
+                        <option>-- Chọn Thói Quen --</option>
+                        <option>Thiền Định</option>
+                        <option>Đọc Sách</option>
+                        <option>Nghe Nhạc</option>
+                        <option>Tập Thể Dục</option>
+                        <option>Uống Sữa</option>
+                        <option>Không Làm Gì Cả</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Ghi Chú (Tùy Chọn)</label>
+                    <textarea id="notes" style="padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 0.5rem; width: 100%; resize: vertical; height: 100px;"></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-save" onclick="saveSleep()">💾 Lưu Giấc Ngủ</button>
+                    <button type="reset" class="btn btn-clear">🔄 Xóa</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sleep Cycles Info -->
+        <div class="sleep-cycles">
+            <h2>🔄 Chu Kỳ Giấc Ngủ</h2>
+            <div class="cycles-grid">
+                <div class="cycle-card light">
+                    <h4>😴 Light Sleep (Nhẹ)</h4>
+                    <div class="percentage">45%</div>
+                    <p>Giai đoạn 1-2, chuẩn bị cho giấc ngủ sâu</p>
+                </div>
+                <div class="cycle-card deep">
+                    <h4>💤 Deep Sleep (Sâu)</h4>
+                    <div class="percentage">25%</div>
+                    <p>Phục hồi và tái tạo năng lượng</p>
+                </div>
+                <div class="cycle-card light">
+                    <h4>👀 REM Sleep</h4>
+                    <div class="percentage">20%</div>
+                    <p>Giai đoạn mơ và xử lý cảm xúc</p>
+                </div>
+                <div class="cycle-card deep">
+                    <h4>🌙 Awake Time</h4>
+                    <div class="percentage">10%</div>
+                    <p>Thời gian tỉnh dậy trong đêm</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sleep Statistics -->
+        <div style="margin-bottom: 2rem;">
+            <h2 style="color: white; margin-bottom: 1.5rem;">📊 Thống Kê Giấc Ngủ</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Giấc Ngủ Hôm Nay</h3>
+                    <div class="value" id="todaySleep">0h</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Giấc Ngủ Trung Bình (7 Ngày)</h3>
+                    <div class="value" id="avgSleep">7.2h</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Chất Lượng Trung Bình</h3>
+                    <div class="value" id="avgQuality">8.5/10</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Ngủ Tốt Nhất</h3>
+                    <div class="value" id="bestSleep">8.5h</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedQuality = 0;
+
+        function selectQuality(quality) {
+            selectedQuality = quality;
+            document.querySelectorAll('.quality-btn').forEach((btn, idx) => {
+                btn.classList.remove('selected');
+                if (idx === quality - 1) btn.classList.add('selected');
+            });
+        }
+
+        function saveSleep() {
+            const bedtime = document.getElementById('bedtime').value;
+            const waketime = document.getElementById('waketime').value;
+            
+            if (!bedtime || !waketime || selectedQuality === 0) {
+                alert('⚠️ Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            // Calculate sleep duration
+            const [bedHours, bedMins] = bedtime.split(':').map(Number);
+            const [wakeHours, wakeMins] = waketime.split(':').map(Number);
+            
+            let duration = (wakeHours * 60 + wakeMins) - (bedHours * 60 + bedMins);
+            if (duration < 0) duration += 24 * 60;
+            
+            const hours = Math.floor(duration / 60);
+            const mins = duration % 60;
+
+            // Save to localStorage
+            const sleepData = {
+                date: new Date().toLocaleDateString('vi-VN'),
+                bedtime, waketime, quality: selectedQuality,
+                habit: document.getElementById('habit').value,
+                notes: document.getElementById('notes').value,
+                duration: `${hours}h ${mins}m`
+            };
+
+            const sleepHistory = JSON.parse(localStorage.getItem('sleepHistory') || '[]');
+            sleepHistory.push(sleepData);
+            localStorage.setItem('sleepHistory', JSON.stringify(sleepHistory));
+
+            // Show success message
+            const successMsg = document.getElementById('successMsg');
+            successMsg.classList.add('show');
+            setTimeout(() => successMsg.classList.remove('show'), 3000);
+
+            // Update today's sleep
+            document.getElementById('todaySleep').textContent = `${hours}h ${mins}m`;
+
+            // Reset form
+            document.getElementById('sleepForm').reset();
+            selectedQuality = 0;
+            document.querySelectorAll('.quality-btn').forEach(btn => btn.classList.remove('selected'));
+        }
+
+        // Load data on page load
+        window.addEventListener('load', () => {
+            const sleepHistory = JSON.parse(localStorage.getItem('sleepHistory') || '[]');
+            if (sleepHistory.length > 0) {
+                const lastSleep = sleepHistory[sleepHistory.length - 1];
+                const [bedHours, bedMins] = lastSleep.bedtime.split(':').map(Number);
+                const [wakeHours, wakeMins] = lastSleep.waketime.split(':').map(Number);
+                
+                let duration = (wakeHours * 60 + wakeMins) - (bedHours * 60 + bedMins);
+                if (duration < 0) duration += 24 * 60;
+                
+                const hours = Math.floor(duration / 60);
+                const mins = duration % 60;
+                document.getElementById('todaySleep').textContent = `${hours}h ${mins}m`;
+
+                // Calculate average
+                let totalHours = 0;
+                sleepHistory.slice(-7).forEach(sleep => {
+                    const [bh, bm] = sleep.bedtime.split(':').map(Number);
+                    const [wh, wm] = sleep.waketime.split(':').map(Number);
+                    let dur = (wh * 60 + wm) - (bh * 60 + bm);
+                    if (dur < 0) dur += 24 * 60;
+                    totalHours += dur / 60;
+                });
+                const avgSleep = (totalHours / Math.min(sleepHistory.length, 7)).toFixed(1);
+                document.getElementById('avgSleep').textContent = avgSleep + 'h';
+            }
+        });
+    </script>
+</body>
+</html>

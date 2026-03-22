@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindMate - Ứng dụng wellness toàn diện với thiền, tập thể dục, AI coach, và cộng đồng hỗ trợ sức khỏe tâm thần.">
+    <meta name="keywords" content="mindfulness, meditation, wellness, mental health, fitness, therapist">
+    <meta name="theme-color" content="#7c3aed">
+    
+    <title>MindMate - Wellness & Mental Health App</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="widgets-layout.css">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --secondary: #06b6d4;
+            --accent-1: #f59e0b;
+            --accent-2: #ec4899;
+            --accent-3: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <h1 style="margin: 0; font-size: 1.5rem; background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">💜 MindMate</h1>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <button onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})" style="background: none; border: none; color: white; cursor: pointer; font-size: 1rem;">🎯 Tính Năng</button>
+                <button onclick="document.getElementById('music-section').scrollIntoView({behavior: 'smooth'})" style="background: none; border: none; color: white; cursor: pointer; font-size: 1rem;">🎵 Nhạc</button>
+                <button onclick="document.getElementById('challenge-section').scrollIntoView({behavior: 'smooth'})" style="background: none; border: none; color: white; cursor: pointer; font-size: 1rem;">🏆 Thử Thách</button>
+                <button onclick="window.location.href='DEMO_FEATURES.html'" style="background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: bold;">📋 Demo</button>
+                <button onclick="showLoginModal()" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: bold;">🔐 Đăng Nhập</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section style="background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); color: white; padding: 4rem 2rem; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">🧘 Chào Mừng Đến MindMate</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95;">Ứng dụng wellness toàn diện với thiền, tập thể dục, AI coach, và cộng đồng hỗ trợ</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button onclick="startMeditation()" style="background: white; color: #7c3aed; padding: 1rem 2rem; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem;">🧘 Bắt Đầu Thiền</button>
+                <button onclick="showFeatures()" style="background: rgba(255,255,255,0.2); color: white; padding: 1rem 2rem; border-radius: 8px; border: 2px solid white; cursor: pointer; font-weight: bold; font-size: 1rem;">⭐ Xem Tính Năng</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="padding: 3rem 2rem; background: #f8fafc;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #1e293b;">✨ Tính Năng Chính</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #7c3aed;">
+                    <h3 style="color: #7c3aed; margin-top: 0;">😊 Mood Tracking</h3>
+                    <p style="color: #64748b;">Theo dõi tâm trạng hàng ngày và nhận insight về mức độ stress</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #06b6d4;">
+                    <h3 style="color: #06b6d4; margin-top: 0;">🧘 Meditation</h3>
+                    <p style="color: #64748b;">Thiền hướng dẫn từ 5 đến 30 phút cho mọi cấp độ</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #f59e0b;">
+                    <h3 style="color: #f59e0b; margin-top: 0;">🏃 Exercises</h3>
+                    <p style="color: #64748b;">5 bài tập đơn giản giúp giảm stress và tăng năng lượng</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #ec4899;">
+                    <h3 style="color: #ec4899; margin-top: 0;">🤖 AI Chat</h3>
+                    <p style="color: #64748b;">Chat với AI Wellness Coach 24/7 để nhận tư vấn cá nhân</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #10b981;">
+                    <h3 style="color: #10b981; margin-top: 0;">📊 Analytics</h3>
+                    <p style="color: #64748b;">Phân tích chi tiết tiến độ sức khỏe tâm thần của bạn</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-left: 4px solid #8b5cf6;">
+                    <h3 style="color: #8b5cf6; margin-top: 0;">👥 Community</h3>
+                    <p style="color: #64748b;">Kết nối với 50,000+ người dùng và chia sẻ câu chuyện</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music-section" style="padding: 3rem 2rem; background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">🎵 Âm Nhạc Liệu Pháp</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.2)'" 
+                     onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.1)'"
+                     onclick="playMusic('relax')">
+                    <p style="font-size: 2rem; margin: 0 0 0.5rem;">🧘</p>
+                    <p style="margin: 0; font-weight: bold;">Thư giãn</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.2)'" 
+                     onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.1)'"
+                     onclick="playMusic('focus')">
+                    <p style="font-size: 2rem; margin: 0 0 0.5rem;">📚</p>
+                    <p style="margin: 0; font-weight: bold;">Tập trung</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.2)'" 
+                     onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.1)'"
+                     onclick="playMusic('energize')">
+                    <p style="font-size: 2rem; margin: 0 0 0.5rem;">⚡</p>
+                    <p style="margin: 0; font-weight: bold;">Năng lượng</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.2)'" 
+                     onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.1)'"
+                     onclick="playMusic('sleep')">
+                    <p style="font-size: 2rem; margin: 0 0 0.5rem;">😴</p>
+                    <p style="margin: 0; font-weight: bold;">Ngủ</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.2)'" 
+                     onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.1)'"
+                     onclick="playMusic('nature')">
+                    <p style="font-size: 2rem; margin: 0 0 0.5rem;">🌿</p>
+                    <p style="margin: 0; font-weight: bold;">Thiên nhiên</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-5px)'; this.style.background='rgba(255,255,255,0.2)'" 
+                     onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.1)'"
+                     onclick="playMusic('chill')">
+                    <p style="font-size: 2rem; margin: 0 0 0.5rem;">☀️</p>
+                    <p style="margin: 0; font-weight: bold;">Chill</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Section -->
+    <section id="challenge-section" style="padding: 3rem 2rem; background: #f8fafc;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #1e293b;">🏆 Thử Thách Hàng Ngày</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: pointer;" 
+                     onclick="acceptChallenge('meditation')">
+                    <h3 style="color: #1e293b; margin-top: 0;">🧘 7 Ngày Thiền</h3>
+                    <p style="color: #64748b;">Thiền 10 phút mỗi ngày để giảm căng thẳng</p>
+                    <p style="color: #f59e0b; font-weight: bold; margin-bottom: 0;">🎁 Phần thưởng: 100 Points</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: pointer;" 
+                     onclick="acceptChallenge('exercise')">
+                    <h3 style="color: #1e293b; margin-top: 0;">💪 30 Phút Tập Thể Dục</h3>
+                    <p style="color: #64748b;">Tập luyện 4 lần mỗi tuần</p>
+                    <p style="color: #f59e0b; font-weight: bold; margin-bottom: 0;">🎁 Phần thưởng: 150 Points</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: pointer;" 
+                     onclick="acceptChallenge('gratitude')">
+                    <h3 style="color: #1e293b; margin-top: 0;">🙏 Bài Tập Tạ Ơn</h3>
+                    <p style="color: #64748b;">Viết 3 điều tạ ơn mỗi ngày</p>
+                    <p style="color: #f59e0b; font-weight: bold; margin-bottom: 0;">🎁 Phần thưởng: 75 Points</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section style="padding: 3rem 2rem; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">💰 Gói Dịch Vụ</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 12px; border: 2px solid #7c3aed;">
+                    <h3 style="margin-top: 0; color: #7c3aed;">Free</h3>
+                    <p style="font-size: 2rem; margin: 1rem 0;">$0</p>
+                    <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                        <li>✓ 7 tính năng cơ bản</li>
+                        <li>✓ Thiền hướng dẫn</li>
+                        <li>✓ Theo dõi tâm trạng</li>
+                        <li>✓ Cộng đồng</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 12px; border: 2px solid #06b6d4;">
+                    <h3 style="margin-top: 0; color: #06b6d4;">Premium</h3>
+                    <p style="font-size: 2rem; margin: 1rem 0;">$9.99<span style="font-size: 0.9rem;">/mo</span></p>
+                    <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                        <li>✓ Tất cả tính năng Free</li>
+                        <li>✓ Nhật ký cá nhân</li>
+                        <li>✓ Theo dõi giấc ngủ</li>
+                        <li>✓ Không quảng cáo</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 12px; border: 2px solid #10b981;">
+                    <h3 style="margin-top: 0; color: #10b981;">Elite</h3>
+                    <p style="font-size: 2rem; margin: 1rem 0;">$19.99<span style="font-size: 0.9rem;">/mo</span></p>
+                    <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+                        <li>✓ Tất cả tính năng Premium</li>
+                        <li>✓ AI Wellness Coach</li>
+                        <li>✓ Tư vấn chuyên gia</li>
+                        <li>✓ Ưu tiên hỗ trợ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="padding: 3rem 2rem; background: #f8fafc;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; color: #1e293b;">📊 Thống Kê Cộng Đồng</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <p style="font-size: 2.5rem; color: #7c3aed; margin: 0; font-weight: bold;">50K+</p>
+                    <p style="color: #64748b; margin: 0.5rem 0 0;">Người Dùng Hoạt Động</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <p style="font-size: 2.5rem; color: #06b6d4; margin: 0; font-weight: bold;">125K+</p>
+                    <p style="color: #64748b; margin: 0.5rem 0 0;">Giờ Thiền</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <p style="font-size: 2.5rem; color: #f59e0b; margin: 0; font-weight: bold;">3.8K+</p>
+                    <p style="color: #64748b; margin: 0.5rem 0 0;">Câu Chuyện Thành Công</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <p style="font-size: 2.5rem; color: #ec4899; margin: 0; font-weight: bold;">4.8★</p>
+                    <p style="color: #64748b; margin: 0.5rem 0 0;">Đánh Giá</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #1e293b; color: #cbd5e1; padding: 2rem; text-align: center;">
+        <p style="margin: 0;">© 2026 MindMate. Bản quyền được bảo vệ.</p>
+        <p style="margin: 0.5rem 0 0; font-size: 0.9rem;">v2.0 - Production Ready ✅</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize
+        console.log('%c🎉 MindMate v2.0 Ready', 'font-size: 18px; font-weight: bold; color: #7c3aed;');
+        
+        function playMusic(type) {
+            const names = {
+                relax: '🧘 Thư giãn',
+                focus: '📚 Tập trung',
+                energize: '⚡ Năng lượng',
+                sleep: '😴 Ngủ',
+                nature: '🌿 Thiên nhiên',
+                chill: '☀️ Chill'
+            };
+            alert(`🎵 Đang phát: ${names[type]}`);
+        }
+        
+        function acceptChallenge(type) {
+            alert('✅ Thử thách được nhận!');
+        }
+        
+        function startMeditation() {
+            alert('🧘 Bắt đầu thiền...');
+        }
+        
+        function showFeatures() {
+            document.getElementById('features').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        function showLoginModal() {
+            const email = prompt('Email:');
+            if (email) {
+                alert(`✅ Đã đăng nhập: ${email}`);
+            }
+        }
+    </script>
+</body>
+</html>

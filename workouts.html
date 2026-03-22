@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Workouts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #4facfe; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #4facfe; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #2a8af0; transform: translateY(-2px); }
+
+        /* Workout Grid */
+        .workout-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .workout-card {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-top: 4px solid #4facfe;
+            cursor: pointer; transition: all 0.3s;
+        }
+
+        .workout-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .workout-card h3 {
+            color: #4facfe; margin-bottom: 0.5rem;
+            font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .workout-card .details {
+            color: #999; font-size: 0.9rem;
+            margin: 1rem 0; padding: 1rem 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-item {
+            display: flex; justify-content: space-between;
+            margin: 0.5rem 0;
+        }
+
+        .detail-item strong { color: #4facfe; }
+
+        .workout-card p {
+            color: #666; line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty {
+            display: inline-block; padding: 0.3rem 0.8rem;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        .difficulty.easy { background: #c8e6c9; color: #2e7d32; }
+        .difficulty.medium { background: #fff9c4; color: #f57f17; }
+        .difficulty.hard { background: #ffcdd2; color: #c62828; }
+
+        .workout-btn {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white; border: none; padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem; cursor: pointer; width: 100%;
+            font-weight: 600; transition: all 0.3s;
+        }
+
+        .workout-btn:hover { transform: translateY(-2px); }
+
+        /* Details Modal */
+        .modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white; padding: 3rem;
+            border-radius: 1.5rem; max-width: 600px;
+            width: 90%; max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: #f0f0f0; border: none;
+            font-size: 1.5rem; cursor: pointer;
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .modal-close:hover { background: #e0e0e0; }
+
+        .modal-title {
+            color: #4facfe; font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .workout-steps {
+            margin: 1.5rem 0;
+            background: #f9f9f9; padding: 1.5rem;
+            border-radius: 0.8rem;
+        }
+
+        .step {
+            padding: 1rem 0; border-bottom: 1px solid #e0e0e0;
+        }
+
+        .step:last-child { border-bottom: none; }
+
+        .step-number {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white; width: 30px; height: 30px;
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-weight: 600; margin-bottom: 0.5rem;
+            float: left; margin-right: 1rem;
+        }
+
+        .step-content h4 {
+            color: #4facfe; margin-bottom: 0.3rem;
+        }
+
+        .step-content p {
+            color: #666; font-size: 0.9rem;
+        }
+
+        .tips {
+            background: #e3f2fd; padding: 1rem;
+            border-left: 4px solid #4facfe;
+            border-radius: 0.4rem;
+            margin: 1.5rem 0;
+        }
+
+        .tips h4 { color: #4facfe; margin-bottom: 0.5rem; }
+
+        .tips li { margin-left: 1.5rem; color: #666; }
+
+        .start-btn {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white; border: none; padding: 1rem;
+            border-radius: 0.8rem; cursor: pointer;
+            width: 100%; font-weight: 600; font-size: 1rem;
+            margin-top: 1.5rem; transition: all 0.3s;
+        }
+
+        .start-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 600px) {
+            .workout-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">💪</span>
+                <h1>Workouts</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <h2 style="color: white; margin-bottom: 2rem;">🏋️ Các Bài Tập Thể Dục Tùy Chỉnh</h2>
+
+        <div class="workout-grid">
+            <div class="workout-card" onclick="openWorkout('yoga')">
+                <h3>🧘 Yoga Buổi Sáng</h3>
+                <div class="details">
+                    <div class="detail-item"><span>⏱️ Thời gian:</span><strong>30 phút</strong></div>
+                    <div class="detail-item"><span>🔥 Calo:</span><strong>120 kcal</strong></div>
+                    <div class="detail-item"><span>💪 Độ Khó:</span><span class="difficulty easy">Dễ</span></div>
+                </div>
+                <p>Tập yoga nhẹ nhàng vào sáng sớm để bắt đầu ngày mới với tinh thần tích cực.</p>
+                <button class="workout-btn">📖 Xem Chi Tiết</button>
+            </div>
+
+            <div class="workout-card" onclick="openWorkout('hiit')">
+                <h3>🔥 HIIT - Tập Luyện Đầu</h3>
+                <div class="details">
+                    <div class="detail-item"><span>⏱️ Thời gian:</span><strong>20 phút</strong></div>
+                    <div class="detail-item"><span>🔥 Calo:</span><strong>250 kcal</strong></div>
+                    <div class="detail-item"><span>💪 Độ Khó:</span><span class="difficulty hard">Khó</span></div>
+                </div>
+                <p>Tập luyện cường độ cao để tăng cân nhân tạo và cải thiện sức khỏe tim mạch.</p>
+                <button class="workout-btn">📖 Xem Chi Tiết</button>
+            </div>
+
+            <div class="workout-card" onclick="openWorkout('pilates')">
+                <h3>🤸 Pilates Cơ Bản</h3>
+                <div class="details">
+                    <div class="detail-item"><span>⏱️ Thời gian:</span><strong>25 phút</strong></div>
+                    <div class="detail-item"><span>🔥 Calo:</span><strong>150 kcal</strong></div>
+                    <div class="detail-item"><span>💪 Độ Khó:</span><span class="difficulty medium">Vừa Phải</span></div>
+                </div>
+                <p>Tập luyện Pilates để tăng cường lõi cơ, cải thiện tư thế và dẻo dai.</p>
+                <button class="workout-btn">📖 Xem Chi Tiết</button>
+            </div>
+
+            <div class="workout-card" onclick="openWorkout('cardio')">
+                <h3>🏃 Cardio Toàn Thân</h3>
+                <div class="details">
+                    <div class="detail-item"><span>⏱️ Thời gian:</span><strong>35 phút</strong></div>
+                    <div class="detail-item"><span>🔥 Calo:</span><strong>300 kcal</strong></div>
+                    <div class="detail-item"><span>💪 Độ Khó:</span><span class="difficulty medium">Vừa Phải</span></div>
+                </div>
+                <p>Tập cardio toàn thân để cải thiện sức bền, đốt calo và tăng cường tim mạch.</p>
+                <button class="workout-btn">📖 Xem Chi Tiết</button>
+            </div>
+
+            <div class="workout-card" onclick="openWorkout('stretching')">
+                <h3>🤲 Thể Dục Giãn Cơ</h3>
+                <div class="details">
+                    <div class="detail-item"><span>⏱️ Thời gian:</span><strong>15 phút</strong></div>
+                    <div class="detail-item"><span>🔥 Calo:</span><strong>50 kcal</strong></div>
+                    <div class="detail-item"><span>💪 Độ Khó:</span><span class="difficulty easy">Dễ</span></div>
+                </div>
+                <p>Bài tập giãn cơ nhẹ nhàng để tăng tính dẻo dai và giảm căng thẳng cơ bắp.</p>
+                <button class="workout-btn">📖 Xem Chi Tiết</button>
+            </div>
+
+            <div class="workout-card" onclick="openWorkout('strength')">
+                <h3>💪 Tập Luyện Sức Mạnh</h3>
+                <div class="details">
+                    <div class="detail-item"><span>⏱️ Thời gian:</span><strong>40 phút</strong></div>
+                    <div class="detail-item"><span>🔥 Calo:</span><strong>280 kcal</strong></div>
+                    <div class="detail-item"><span>💪 Độ Khó:</span><span class="difficulty hard">Khó</span></div>
+                </div>
+                <p>Bài tập sức mạnh toàn thân sử dụng trọng lượng cơ thể để xây dựng cơ bắp.</p>
+                <button class="workout-btn">📖 Xem Chi Tiết</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workout Details Modal -->
+    <div class="modal" id="workoutModal">
+        <button class="modal-close" onclick="closeWorkout()">✕</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const workouts = {
+            yoga: {
+                title: '🧘 Yoga Buổi Sáng',
+                time: '30 phút',
+                difficulty: 'Dễ',
+                calories: '120 kcal',
+                description: 'Tập yoga nhẹ nhàng để tăng cường linh hoạt, cân bằng và sự bình tĩnh tinh thần.',
+                steps: [
+                    { title: 'Khởi động', content: 'Ngồi xếp bằng và thực hiện hô hấp sâu trong 1 phút' },
+                    { title: 'Mèo-Bò', content: 'Lặp lại 10 lần để làm nóng cột sống' },
+                    { title: 'Ánh Sáng Dưới', content: '30 giây tạo độ giãn cho phần trước cơ thể' },
+                    { title: 'Chó Hướng Lên', content: '30 giây mở rộng ngực và vai' },
+                    { title: 'Tư Thế Cây', content: 'Giữ 30 giây mỗi bên để cân bằng' },
+                    { title: 'Thả lỏng', content: 'Nằm ngả lại 2 phút để kết thúc' }
+                ]
+            },
+            hiit: {
+                title: '🔥 HIIT - Tập Luyện Đầu',
+                time: '20 phút',
+                difficulty: 'Khó',
+                calories: '250 kcal',
+                description: 'Tập luyện cường độ cao xen kẽ để tối đa hóa việc đốt calo và cải thiện sức khỏe tim mạch.',
+                steps: [
+                    { title: 'Khởi động', content: 'Chạy tại chỗ 2 phút với tốc độ vừa phải' },
+                    { title: 'Đấm nhanh', content: '30 giây tốc độ tối đa, 30 giây nghỉ (4 vòng)' },
+                    { title: 'Burpees', content: '40 giây tốc độ tối đa, 20 giây nghỉ (4 vòng)' },
+                    { title: 'Chân cao', content: '45 giây chạy với chân cao, 15 giây nghỉ (3 vòng)' },
+                    { title: 'Thả lỏng', content: 'Đi bộ nhẹ nhàng và thực hiện hô hấp sâu' }
+                ]
+            },
+            pilates: {
+                title: '🤸 Pilates Cơ Bản',
+                time: '25 phút',
+                difficulty: 'Vừa Phải',
+                calories: '150 kcal',
+                description: 'Tập Pilates để tăng cường lõi cơ, cải thiện tư thế và kiểm soát cơ thể.',
+                steps: [
+                    { title: 'Khởi động', content: 'Nằm mặt xúp, thực hiện hô hấp cơ bản trong 2 phút' },
+                    { title: 'Gập cơ bụng', content: '10 lần gập cơ bụng điều khiển' },
+                    { title: 'Lăn lên', content: '10 lần lăn từ từ lên bằng cơ bụng' },
+                    { title: 'Xoay cơ sống', content: '8 lần mỗi bên để kích hoạt các cơ xoay' },
+                    { title: 'Cân bằng lưng', content: '10 lần nâng chân cải thiện sự cân bằng' },
+                    { title: 'Thả lỏng', content: 'Nằm ngả lại 2 phút' }
+                ]
+            },
+            cardio: {
+                title: '🏃 Cardio Toàn Thân',
+                time: '35 phút',
+                difficulty: 'Vừa Phải',
+                calories: '300 kcal',
+                description: 'Bài tập cardio toàn thân để cải thiện độ bền và tăng cường hệ tim mạch.',
+                steps: [
+                    { title: 'Khởi động', content: 'Đi bộ nhẹ nhàng 3 phút rồi chạy tăng dần 2 phút' },
+                    { title: 'Chạy ổn định', content: 'Chạy với nhịp đập ổn định 15 phút' },
+                    { title: 'Tăng tốc', content: 'Tăng tốc độ 5 phút' },
+                    { title: 'Chạy vừa phải', content: 'Giảm tốc độ chạy vừa phải 5 phút' },
+                    { title: 'Thả lỏng', content: 'Đi bộ nhẹ nhàng 5 phút để hạ thấp nhịp tim' }
+                ]
+            },
+            stretching: {
+                title: '🤲 Thể Dục Giãn Cơ',
+                time: '15 phút',
+                difficulty: 'Dễ',
+                calories: '50 kcal',
+                description: 'Bài tập giãn cơ nhẹ nhàng để cải thiện tính dẻo dai và giảm căng thẳng cơ bắp.',
+                steps: [
+                    { title: 'Giãn cơ ở phía trước', content: 'Giữ 30 giây mỗi bên' },
+                    { title: 'Giãn cơ lưng', content: 'Cong lưng 30 giây' },
+                    { title: 'Giãn cơ vai', content: 'Kéo tay qua ngực 30 giây mỗi bên' },
+                    { title: 'Giãn cơ chân sau', content: 'Cứu cân bằng 30 giây mỗi bên' },
+                    { title: 'Giãn cơ hông', content: 'Xoay 30 giây mỗi bên' }
+                ]
+            },
+            strength: {
+                title: '💪 Tập Luyện Sức Mạnh',
+                time: '40 phút',
+                difficulty: 'Khó',
+                calories: '280 kcal',
+                description: 'Tập luyện sức mạnh toàn thân sử dụng trọng lượng cơ thể để xây dựng cơ bắp.',
+                steps: [
+                    { title: 'Khởi động', content: 'Chạy tại chỗ 3 phút' },
+                    { title: 'Chống đẩy', content: '3 bộ 10 cái, 60 giây nghỉ giữa các bộ' },
+                    { title: 'Squat', content: '3 bộ 15 cái, 45 giây nghỉ' },
+                    { title: 'Ngồi treo', content: '3 bộ 10 lần, 60 giây nghỉ' },
+                    { title: 'Lunge', content: '3 bộ 12 lần mỗi bên, 45 giây nghỉ' },
+                    { title: 'Thả lỏng', content: 'Bên cạnh giãn cơ 5 phút' }
+                ]
+            }
+        };
+
+        function openWorkout(key) {
+            const workout = workouts[key];
+            const stepsHTML = workout.steps.map((step, idx) => `
+                <div class="step">
+                    <div class="step-number">${idx + 1}</div>
+                    <div class="step-content">
+                        <h4>${step.title}</h4>
+                        <p>${step.content}</p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+            `).join('');
+
+            const modalContent = `
+                <h2 class="modal-title">${workout.title}</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="text-align: center;">
+                        <span style="color: #999;">⏱️</span>
+                        <div style="color: #4facfe; font-weight: 600;">${workout.time}</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <span style="color: #999;">🔥</span>
+                        <div style="color: #4facfe; font-weight: 600;">${workout.calories}</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <span style="color: #999;">💪</span>
+                        <div style="color: #4facfe; font-weight: 600;">${workout.difficulty}</div>
+                    </div>
+                </div>
+                <p style="color: #666; margin-bottom: 1.5rem;">${workout.description}</p>
+                
+                <h3 style="color: #4facfe; margin-bottom: 1rem;">📋 Các Bước Tập Luyện</h3>
+                <div class="workout-steps">${stepsHTML}</div>
+
+                <div class="tips">
+                    <h4>💡 Mẹo Tập Luyện</h4>
+                    <ul>
+                        <li>Luôn khởi động trước khi tập</li>
+                        <li>Uống nước thường xuyên</li>
+                        <li>Nghe cơ thể của bạn</li>
+                        <li>Duy trì hô hấp đều đặn</li>
+                        <li>Kết thúc bằng bài tập giãn cơ</li>
+                    </ul>
+                </div>
+
+                <button class="start-btn" onclick="startWorkout('${key}')">▶️ Bắt Đầu Tập Luyện</button>
+            `;
+
+            document.getElementById('modalContent').innerHTML = modalContent;
+            document.getElementById('workoutModal').classList.add('active');
+        }
+
+        function closeWorkout() {
+            document.getElementById('workoutModal').classList.remove('active');
+        }
+
+        function startWorkout(key) {
+            alert(`✅ Bắt đầu tập luyện: ${workouts[key].title}\n\nHãy theo dõi nhịp tim của bạn và dừng nếu cảm thấy đau. Chúc bạn tập luyện vui vẻ!`);
+        }
+    </script>
+</body>
+</html>

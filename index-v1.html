@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Premium Wellness App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero .premium-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Features Grid */
+        .features-section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .feature-card button {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Music Section */
+        .music-section {
+            background: white;
+            padding: 3rem 0;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .music-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .music-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .music-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .music-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Challenges Section */
+        .challenges-section {
+            padding: 3rem 0;
+        }
+
+        .challenge-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            border-left: 4px solid #667eea;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .challenge-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .challenge-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .challenge-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-card .points {
+            color: #ff6b6b;
+            font-weight: bold;
+            background: #f0f0f0;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: white;
+            padding: 3rem 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            border: 2px solid #e0e0e0;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.popular {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+        }
+
+        .pricing-card li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+            z-index: 2000;
+            border-left: 4px solid #667eea;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .feature-emoji {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                🧠 MindMate Premium
+                <span class="status-badge">✓ UNLOCKED</span>
+            </div>
+            <ul>
+                <li><a onclick="scrollTo('features')">Tính Năng</a></li>
+                <li><a onclick="scrollTo('music')">🎵 Nhạc</a></li>
+                <li><a onclick="scrollTo('challenges')">🏆 Thử Thách</a></li>
+                <li><a onclick="scrollTo('pricing')">💰 Giá Cả</a></li>
+                <li><a onclick="openDemo()">📋 Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="premium-badge">💎 PREMIUM UNLOCKED - ALL FEATURES AVAILABLE</div>
+        <h1>🎉 Welcome to MindMate Premium</h1>
+        <p>Your Personal Wellness Companion with AI Coaching, Music Therapy & Community</p>
+        <p style="font-size: 1rem; opacity: 0.8;">60+ Premium Features • Không cần đăng nhập • Sử dụng ngay lập tức</p>
+        <div class="cta-buttons">
+            <button class="btn-primary" onclick="scrollTo('features')">🚀 Khám Phá Tính Năng</button>
+            <button class="btn-secondary" onclick="scrollTo('music')">🎵 Nghe Nhạc Ngay</button>
+        </div>
+    </div>
+
+    <!-- Welcome Banner -->
+    <div class="container">
+        <div class="welcome-banner">
+            <h2>✨ Phiên Bản Premium Đầy Đủ - Tất Cả Tính Năng Mở Khóa!</h2>
+            <p>Không cần đăng nhập • 60+ tính năng sẵn sàng • Trải nghiệm toàn bộ MindMate ngay hôm nay</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">💎 Tính Năng Premium</h2>
+            <div class="features-grid">
+                <div class="feature-card" onclick="useFeature('Mood Tracker')">
+                    <div class="feature-emoji">🧘</div>
+                    <h3>Mood Tracker</h3>
+                    <p>Theo dõi tâm trạng hàng ngày với AI analysis và xu hướng</p>
+                    <button class="btn-primary">Sử Dụng Ngay</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('AI Chatbot')">
+                    <div class="feature-emoji">💬</div>
+                    <h3>AI Chatbot 24/7</h3>
+                    <p>Trò chuyện với AI wellness assistant thông minh mọi lúc</p>
+                    <button class="btn-primary">Trò Chuyện</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Sleep Tracker')">
+                    <div class="feature-emoji">💤</div>
+                    <h3>Sleep Tracker Pro</h3>
+                    <p>Theo dõi giấc ngủ và nhận gợi ý tối ưu hóa chi tiết</p>
+                    <button class="btn-primary">Bắt Đầu</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Meditation')">
+                    <div class="feature-emoji">🧘‍♀️</div>
+                    <h3>100+ Meditation Sessions</h3>
+                    <p>Hơn 100 bài thiền định được hướng dẫn bởi chuyên gia</p>
+                    <button class="btn-primary">Thiền Định</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Analytics')">
+                    <div class="feature-emoji">📊</div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Xem thống kê sức khỏe tinh thần chi tiết với AI insights</p>
+                    <button class="btn-primary">Xem Dashboard</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Community')">
+                    <div class="feature-emoji">👥</div>
+                    <h3>Community 50K+</h3>
+                    <p>Kết nối với 50,000+ người dùng trên toàn thế giới</p>
+                    <button class="btn-primary">Tham Gia</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Music Therapy')">
+                    <div class="feature-emoji">🎵</div>
+                    <h3>Music Therapy (6 Playlists)</h3>
+                    <p>6 danh sách nhạc liệu pháp được chuyên gia chọn lọc</p>
+                    <button class="btn-primary">Nghe Nhạc</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Coaching')">
+                    <div class="feature-emoji">🤝</div>
+                    <h3>AI Wellness Coach</h3>
+                    <p>Hướng dẫn cá nhân 24/7 từ AI coach thông minh</p>
+                    <button class="btn-primary">Nhận Hướng Dẫn</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Therapy')">
+                    <div class="feature-emoji">👨‍⚕️</div>
+                    <h3>Advanced Therapy</h3>
+                    <p>Các bài tập trị liệu CBT, MBSR và kỹ thuật hô hấp</p>
+                    <button class="btn-primary">Xem Bài Tập</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Journal')">
+                    <div class="feature-emoji">📔</div>
+                    <h3>Digital Journal</h3>
+                    <p>Ghi chép tư duy hàng ngày với AI emotion analysis</p>
+                    <button class="btn-primary">Bắt Đầu Viết</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Workouts')">
+                    <div class="feature-emoji">💪</div>
+                    <h3>Custom Workouts</h3>
+                    <p>Bài tập tập luyện được tùy chỉnh theo mục tiêu của bạn</p>
+                    <button class="btn-primary">Tập Luyện</button>
+                </div>
+
+                <div class="feature-card" onclick="useFeature('Meal Plans')">
+                    <div class="feature-emoji">🍽️</div>
+                    <h3>Meal Planning</h3>
+                    <p>Kế hoạch ăn uống được tối ưu hóa cho sức khỏe tâm thần</p>
+                    <button class="btn-primary">Xem Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Section -->
+    <div class="music-section" id="music">
+        <div class="container">
+            <h2 class="section-title">🎵 Music Therapy - 6 Playlists</h2>
+            <div class="music-grid">
+                <div class="music-card" onclick="playMusic('🧘 Relax')">
+                    <h4>🧘 Relax</h4>
+                    <p>Ambient & Chill</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">▶️ Nhấp để phát</p>
+                </div>
+
+                <div class="music-card" onclick="playMusic('📚 Focus')">
+                    <h4>📚 Focus</h4>
+                    <p>Classical & Instrumental</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">▶️ Nhấp để phát</p>
+                </div>
+
+                <div class="music-card" onclick="playMusic('⚡ Energize')">
+                    <h4>⚡ Energize</h4>
+                    <p>Upbeat & Electronic</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">▶️ Nhấp để phát</p>
+                </div>
+
+                <div class="music-card" onclick="playMusic('😴 Sleep')">
+                    <h4>😴 Sleep</h4>
+                    <p>Calm & Nature Sounds</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">▶️ Nhấp để phát</p>
+                </div>
+
+                <div class="music-card" onclick="playMusic('🌿 Nature')">
+                    <h4>🌿 Nature</h4>
+                    <p>Outdoor & Rain Sounds</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">▶️ Nhấp để phát</p>
+                </div>
+
+                <div class="music-card" onclick="playMusic('☀️ Chill')">
+                    <h4>☀️ Chill</h4>
+                    <p>Lo-fi & Hip-hop</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">▶️ Nhấp để phát</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenges Section -->
+    <div class="challenges-section" id="challenges">
+        <div class="container">
+            <h2 class="section-title">🏆 Daily Challenges & Rewards</h2>
+
+            <div class="challenge-card" onclick="acceptChallenge('Meditation')">
+                <h4>🧘 7-Day Meditation Challenge</h4>
+                <p>Thiền định 10 phút mỗi ngày trong 7 ngày liên tiếp</p>
+                <div class="points">💰 +100 điểm/ngày</div>
+            </div>
+
+            <div class="challenge-card" onclick="acceptChallenge('Exercise')">
+                <h4>💪 Daily Exercise Challenge</h4>
+                <p>Tập thể dục 30 phút hoặc yoga mỗi ngày</p>
+                <div class="points">💰 +150 điểm/ngày</div>
+            </div>
+
+            <div class="challenge-card" onclick="acceptChallenge('Gratitude')">
+                <h4>🙏 Gratitude Journal Challenge</h4>
+                <p>Viết 3 điều bạn biết ơn hàng ngày</p>
+                <div class="points">💰 +75 điểm/ngày</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">💰 Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>🆓 Free</h3>
+                    <div class="price">$0</div>
+                    <ul>
+                        <li>Mood Tracker</li>
+                        <li>Daily Journal</li>
+                        <li>5 Meditations</li>
+                        <li>Community Access</li>
+                        <li>Basic Analytics</li>
+                    </ul>
+                    <button class="btn-primary" onclick="showPlan('Free')">Chọn Gói</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>💳 Premium</h3>
+                    <div class="price">$9.99</div>
+                    <ul>
+                        <li>All Free +</li>
+                        <li>6 Music Playlists</li>
+                        <li>Advanced Analytics</li>
+                        <li>Video Tutorials</li>
+                        <li>Ad-Free</li>
+                    </ul>
+                    <button class="btn-primary" onclick="showPlan('Premium')">Nâng Cấp</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <h3>🚀 Advanced</h3>
+                    <div class="price">$14.99</div>
+                    <ul>
+                        <li>All Premium +</li>
+                        <li>AI Insights</li>
+                        <li>Custom Workouts</li>
+                        <li>Meal Plans</li>
+                        <li>Sleep Optimization</li>
+                    </ul>
+                    <button class="btn-primary" onclick="showPlan('Advanced')">Nâng Cấp</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>💎 Elite</h3>
+                    <div class="price">$19.99</div>
+                    <ul>
+                        <li>All Advanced +</li>
+                        <li>1-on-1 Therapy</li>
+                        <li>Personal Coach</li>
+                        <li>VIP Support</li>
+                        <li>Premium Content</li>
+                    </ul>
+                    <button class="btn-primary" onclick="showPlan('Elite')">Nâng Cấp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>60+</h3>
+                    <p>Premium Features</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3>125K+</h3>
+                    <p>Wellness Hours</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.8★</h3>
+                    <p>App Rating</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MindMate v2.0 - Your Premium Wellness Companion</p>
+            <div>
+                <a href="demo.html">📋 Demo</a>
+                <a href="#">📧 Liên Hệ</a>
+                <a href="#">❓ Trợ Giúp</a>
+                <a href="#">📚 Tài Liệu</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification"></div>
+
+    <script>
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `<div class="notification">${message}</div>`;
+            setTimeout(() => {
+                notification.innerHTML = '';
+            }, 3000);
+        }
+
+        // Use feature
+        function useFeature(feature) {
+            showNotification(`✅ ${feature} is now active! Enjoy!`);
+        }
+
+        // Play music
+        function playMusic(playlist) {
+            showNotification(`🎵 Now playing: ${playlist} playlist`);
+        }
+
+        // Accept challenge
+        function acceptChallenge(challenge) {
+            showNotification(`🏆 ${challenge} challenge started! Good luck!`);
+        }
+
+        // Show plan
+        function showPlan(plan) {
+            showNotification(`💎 ${plan} plan selected!`);
+        }
+
+        // Open demo
+        function openDemo() {
+            window.open('demo.html', '_blank');
+        }
+
+        // Scroll to section
+        function scrollTo(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Welcome message
+        window.addEventListener('load', () => {
+            showNotification('🎉 Welcome to MindMate Premium! All features unlocked!');
+        });
+    </script>
+</body>
+</html>

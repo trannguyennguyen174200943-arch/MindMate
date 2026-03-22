@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Wellness Streak</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #fa709a; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #fa709a; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #e85a7f; transform: translateY(-2px); }
+
+        .streak-container {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .streaks-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+
+        .streak-card {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white; padding: 2rem;
+            border-radius: 1rem; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .streak-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .streak-emoji {
+            font-size: 3rem; margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .streak-title {
+            font-size: 1.3rem; font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .streak-count {
+            font-size: 3rem; font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .streak-label {
+            font-size: 0.95rem; opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .btn-update {
+            background: white; color: #fa709a;
+            border: none; padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem; cursor: pointer;
+            font-weight: 600; width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-update:hover { transform: scale(1.02); }
+
+        .calendar-section {
+            background: #f9f9f9; padding: 2rem;
+            border-radius: 1rem; margin-top: 2rem;
+        }
+
+        .calendar-section h3 {
+            color: #fa709a; margin-bottom: 1.5rem;
+        }
+
+        .calendar-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .day-label {
+            text-align: center; font-weight: 600;
+            color: #666; font-size: 0.85rem;
+            padding: 0.5rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border-radius: 0.5rem;
+            display: flex; align-items: center;
+            justify-content: center;
+            cursor: pointer; transition: all 0.3s;
+            font-weight: 600; font-size: 1.2rem;
+        }
+
+        .calendar-day.empty {
+            background: #f0f0f0; cursor: default;
+        }
+
+        .calendar-day.completed {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .calendar-day.today {
+            border: 2px solid #fa709a;
+        }
+
+        .stats-section {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1rem; margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white; padding: 1.5rem;
+            border-radius: 0.8rem; text-align: center;
+        }
+
+        .stat-number { font-size: 2.5rem; font-weight: 700; }
+        .stat-label { font-size: 0.9rem; opacity: 0.9; }
+
+        @media (max-width: 600px) {
+            .streaks-grid { grid-template-columns: 1fr; }
+            .stats-section { grid-template-columns: 1fr; }
+            .calendar-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🔥</span>
+                <h1>Wellness Streak</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="streak-container">
+            <div class="streaks-grid" id="streaksGrid"></div>
+
+            <div class="stats-section">
+                <div class="stat-box">
+                    <div class="stat-number" id="longestStreak">0</div>
+                    <div class="stat-label">Streak Dài Nhất</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="currentMonth">0</div>
+                    <div class="stat-label">Tháng Này</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalCompleted">0</div>
+                    <div class="stat-label">Tổng Hoàn Thành</div>
+                </div>
+            </div>
+
+            <div class="calendar-section">
+                <h3>📅 Lịch Hoạt Động Tháng Này</h3>
+                <div class="calendar-grid" id="calendar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const activities = [
+            { name: 'Thiền Định', emoji: '🧘', streak: 15, target: 30 },
+            { name: 'Chạy Bộ', emoji: '🏃', streak: 8, target: 30 },
+            { name: 'Uống Nước', emoji: '💧', streak: 23, target: 30 },
+            { name: 'Ngủ Sớm', emoji: '😴', streak: 12, target: 30 }
+        ];
+
+        let completedDays = JSON.parse(localStorage.getItem('streakDays')) || [];
+
+        function renderStreaks() {
+            const grid = document.getElementById('streaksGrid');
+            grid.innerHTML = activities.map(activity => `
+                <div class="streak-card">
+                    <div class="streak-emoji">${activity.emoji}</div>
+                    <div class="streak-title">${activity.name}</div>
+                    <div class="streak-count">${activity.streak}</div>
+                    <div class="streak-label">Ngày liên tiếp</div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden;">
+                            <div style="background: white; height: 100%; width: ${(activity.streak/activity.target)*100}%; transition: width 0.3s;"></div>
+                        </div>
+                        <small>${activity.streak}/${activity.target} ngày</small>
+                    </div>
+                    <button class="btn-update" onclick="updateStreak('${activity.name}')">✅ Cập Nhật Hôm Nay</button>
+                </div>
+            `).join('');
+        }
+
+        function updateStreak(name) {
+            alert(`🎉 ${name} streak đã được cập nhật!`);
+            renderStreaks();
+        }
+
+        function renderCalendar() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = today.getMonth();
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+
+            // Day labels
+            const dayLabels = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+            dayLabels.forEach(label => {
+                const div = document.createElement('div');
+                div.className = 'day-label';
+                div.textContent = label;
+                calendar.appendChild(div);
+            });
+
+            // Empty cells before first day
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day empty';
+                calendar.appendChild(div);
+            }
+
+            // Days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const div = document.createElement('div');
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                div.className = 'calendar-day';
+                if (completedDays.includes(dateStr)) {
+                    div.classList.add('completed');
+                    div.textContent = '✓';
+                }
+                
+                if (day === today.getDate()) {
+                    div.classList.add('today');
+                }
+
+                div.onclick = () => toggleDay(dateStr);
+                calendar.appendChild(div);
+            }
+        }
+
+        function toggleDay(dateStr) {
+            const index = completedDays.indexOf(dateStr);
+            if (index > -1) {
+                completedDays.splice(index, 1);
+            } else {
+                completedDays.push(dateStr);
+            }
+            localStorage.setItem('streakDays', JSON.stringify(completedDays));
+            renderCalendar();
+            updateStats();
+        }
+
+        function updateStats() {
+            const longest = activities.reduce((max, a) => Math.max(max, a.streak), 0);
+            const thisMonth = completedDays.filter(d => d.startsWith(new Date().getFullYear())).length;
+            const total = completedDays.length;
+
+            document.getElementById('longestStreak').textContent = longest;
+            document.getElementById('currentMonth').textContent = thisMonth;
+            document.getElementById('totalCompleted').textContent = total;
+        }
+
+        renderStreaks();
+        renderCalendar();
+        updateStats();
+    </script>
+</body>
+</html>

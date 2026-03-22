@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - AI Wellness Coach</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #f5576c; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #f5576c; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #d63447; transform: translateY(-2px); }
+
+        /* Coach Profile */
+        .coach-profile {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center; margin-bottom: 2rem;
+        }
+
+        .coach-avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%; background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; margin: 0 auto 1rem;
+        }
+
+        .coach-profile h2 {
+            color: #f5576c; margin-bottom: 0.5rem;
+        }
+
+        .coach-profile p {
+            color: #666; line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .coach-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat {
+            background: #f9f9f9; padding: 1rem;
+            border-radius: 0.8rem;
+        }
+
+        .stat-number {
+            color: #f5576c; font-size: 1.8rem;
+            font-weight: 700; display: block;
+        }
+
+        .stat-label {
+            color: #999; font-size: 0.9rem;
+        }
+
+        /* Assessment */
+        .assessment-section {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block; margin-bottom: 0.5rem;
+            color: #f5576c; font-weight: 600;
+        }
+
+        .form-group textarea {
+            width: 100%; padding: 1rem;
+            border: 2px solid #e0e0e0; border-radius: 0.8rem;
+            font-family: 'Segoe UI', sans-serif;
+            resize: vertical; min-height: 100px;
+            transition: all 0.3s;
+        }
+
+        .form-group textarea:focus {
+            outline: none; border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245,87,108,0.1);
+        }
+
+        .radio-group {
+            display: grid; gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .radio-option {
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+
+        .radio-option input {
+            width: 20px; height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            margin: 0; cursor: pointer;
+            color: #666;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white; border: none;
+            padding: 1rem 2rem; border-radius: 0.8rem;
+            cursor: pointer; font-weight: 600; font-size: 1rem;
+            transition: all 0.3s; width: 100%;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        /* Recommendations */
+        .recommendations {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .recommendations.show { display: block; }
+
+        .recommendations h3 {
+            color: #f5576c; margin-bottom: 1.5rem;
+        }
+
+        .recommendation-item {
+            background: #f9f9f9; padding: 1.5rem;
+            border-radius: 0.8rem; margin-bottom: 1rem;
+            border-left: 4px solid #f5576c;
+        }
+
+        .recommendation-item strong {
+            color: #f5576c; display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation-item p {
+            color: #666; line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .coach-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🤝</span>
+                <h1>AI Wellness Coach</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <!-- Coach Profile -->
+        <div class="coach-profile">
+            <div class="coach-avatar">🤖</div>
+            <h2>Coach Alex - Huấn Luyện Viên Sức Khỏe AI Của Bạn</h2>
+            <p>Tôi là một huấn luyện viên sức khỏe tâm thần được trang bị AI, được thiết kế để cung cấp những lời khuyên được cá nhân hóa dựa trên mục tiêu và tình huống của bạn.</p>
+
+            <div class="coach-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Người Dùng</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4.8/5</span>
+                    <span class="stat-label">Xếp Hạng</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Lời Khuyên</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Form -->
+        <div class="assessment-section">
+            <h3 style="color: #f5576c; margin-bottom: 1.5rem;">📋 Đánh Giá Sức Khỏe Tâm Thần</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">Hãy trả lời một vài câu hỏi để tôi có thể cung cấp những khuyến nghị được cá nhân hóa cho bạn.</p>
+
+            <form id="assessmentForm">
+                <div class="form-group">
+                    <label>😊 Tâm Trạng Hiện Tại Của Bạn Như Thế Nào?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="mood" value="very-sad" id="mood1">
+                            <label for="mood1">Rất buồn/suy sụp</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="mood" value="sad" id="mood2">
+                            <label for="mood2">Buồn</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="mood" value="neutral" id="mood3" checked>
+                            <label for="mood3">Bình thường</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="mood" value="happy" id="mood4">
+                            <label for="mood4">Vui</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="mood" value="very-happy" id="mood5">
+                            <label for="mood5">Rất vui</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 Mục Tiêu Sức Khỏe Chính Của Bạn Là Gì?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="stress" id="goal1">
+                            <label for="goal1">Giảm Stress</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="sleep" id="goal2">
+                            <label for="goal2">Cải Thiện Giấc Ngủ</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="fitness" id="goal3" checked>
+                            <label for="goal3">Tăng Cường Thể Dục</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="anxiety" id="goal4">
+                            <label for="goal4">Giảm Lo Lắng</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="goal" value="overall" id="goal5">
+                            <label for="goal5">Sức Khỏe Toàn Cầu</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Mô Tả Tóm Tắt Tình Huống Hiện Tại Của Bạn (Tùy Chọn)</label>
+                    <textarea id="situation" placeholder="Chia sẻ bất cứ điều gì bạn cảm thấy thoải mái khi chia sẻ..."></textarea>
+                </div>
+
+                <button type="button" class="btn" onclick="submitAssessment()">🎯 Nhận Khuyến Nghị Từ Coach</button>
+            </form>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations" id="recommendations">
+            <h3>✨ Khuyến Nghị Được Cá Nhân Hóa Cho Bạn</h3>
+            <div id="recommendationsContent"></div>
+            <button class="btn" style="margin-top: 1.5rem;" onclick="resetForm()">🔄 Đánh Giá Lại</button>
+        </div>
+    </div>
+
+    <script>
+        const recommendationsData = {
+            stress: {
+                title: '💆 Giảm Stress',
+                items: [
+                    '🧘 Thực hiện 10-15 phút thiền định mỗi sáng',
+                    '🎵 Nghe nhạc thư giãn vào buổi chiều',
+                    '🚶 Đi bộ 20 phút ngoài trời hàng ngày',
+                    '🧘‍♀️ Thử yoga nhẹ vào tối',
+                    '📝 Ghi nhật ký trước khi ngủ'
+                ]
+            },
+            sleep: {
+                title: '💤 Cải Thiện Giấc Ngủ',
+                items: [
+                    '🛏️ Đi ngủ và thức dậy lúc cố định mỗi ngày',
+                    '📱 Tắt thiết bị điện tử 1 giờ trước khi ngủ',
+                    '🧘 Thực hiện bài tập giãn cơ trước khi ngủ',
+                    '🌙 Duy trì phòng ngủ mát mẻ và tối',
+                    '☕ Hạn chế caffeine sau 2 giờ chiều'
+                ]
+            },
+            fitness: {
+                title: '💪 Tăng Cường Thể Dục',
+                items: [
+                    '🏃 Tập thể dục 30 phút mỗi ngày',
+                    '🥗 Ăn uống cân bằng với nhiều protein',
+                    '💧 Uống 8 cốc nước mỗi ngày',
+                    '🏋️ Tập tạ 2-3 lần mỗi tuần',
+                    '😴 Ngủ đủ 7-9 giờ mỗi đêm'
+                ]
+            },
+            anxiety: {
+                title: '😰 Giảm Lo Lắng',
+                items: [
+                    '🌬️ Thực hiện kỹ thuật hô hấp sâu khi lo lắng',
+                    '✍️ Viết lại những suy nghĩ tiêu cực',
+                    '👥 Nói chuyện với bạn bè hoặc gia đình',
+                    '🎨 Tham gia vào những hoạt động yêu thích',
+                    '🧠 Thử liệu pháp nhận thức hành vi'
+                ]
+            },
+            overall: {
+                title: '🌟 Sức Khỏe Toàn Cầu',
+                items: [
+                    '⚖️ Duy trì cân bằng giữa công việc và cuộc sống',
+                    '🧘 Thực hiện thiền định 10 phút mỗi ngày',
+                    '🚶 Tập thể dục nhẹ nhàng hàng ngày',
+                    '🥗 Ăn uống lành mạnh và cân bằng',
+                    '❤️ Chăm sóc sức khỏe tâm thần của bạn'
+                ]
+            }
+        };
+
+        function submitAssessment() {
+            const mood = document.querySelector('input[name="mood"]:checked').value;
+            const goal = document.querySelector('input[name="goal"]:checked').value;
+            const situation = document.getElementById('situation').value;
+
+            const moodText = {
+                'very-sad': '😢 Rất buồn',
+                'sad': '😟 Buồn',
+                'neutral': '😐 Bình thường',
+                'happy': '😊 Vui',
+                'very-happy': '😄 Rất vui'
+            };
+
+            const recommendations = recommendationsData[goal];
+            const content = `
+                <div class="recommendation-item">
+                    <strong>Tâm Trạng Hiện Tại: ${moodText[mood]}</strong>
+                    <p>Tôi thấy rằng bạn đang cảm thấy như vậy. Hãy thực hiện các bước dưới đây để cải thiện sức khỏe của mình.</p>
+                </div>
+
+                <div class="recommendation-item">
+                    <strong>${recommendations.title}</strong>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.8rem;">
+                        ${recommendations.items.map(item => `<li style="color: #666; margin-bottom: 0.5rem;">${item}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="recommendation-item">
+                    <strong>💡 Lời Khuyên Hôm Nay</strong>
+                    <p>"Hãy bắt đầu với một bước nhỏ. Ngay cả những thay đổi nhỏ cũng có thể có tác động lớn đến sức khỏe tâm thần của bạn. Hãy kiên nhẫn và luyên tập."</p>
+                </div>
+
+                ${situation ? `
+                    <div class="recommendation-item">
+                        <strong>🎯 Dành Riêng Cho Bạn</strong>
+                        <p>Dựa trên những gì bạn đã chia sẻ, tôi đề xuất bạn nên tập trung vào việc tìm sự hỗ trợ từ những người xung quanh và thực hành những kỹ năng đã được chứng minh mà tôi đã chia sẻ ở trên.</p>
+                    </div>
+                ` : ''}
+            `;
+
+            document.getElementById('recommendationsContent').innerHTML = content;
+            document.getElementById('recommendations').classList.add('show');
+            document.querySelector('.assessment-section').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function resetForm() {
+            document.getElementById('assessmentForm').reset();
+            document.getElementById('recommendations').classList.remove('show');
+            document.querySelector('.assessment-section').style.display = 'block';
+            window.scrollTo(0, 400);
+        }
+    </script>
+</body>
+</html>

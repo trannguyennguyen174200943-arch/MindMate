@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Community</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #667eea; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #667eea; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #5568d3; transform: translateY(-2px); }
+
+        /* Tabs */
+        .tabs {
+            display: flex; gap: 1rem; margin-bottom: 2rem;
+            background: white; padding: 1rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn {
+            flex: 1; padding: 0.8rem; border: none;
+            cursor: pointer; font-weight: 600;
+            background: #f0f0f0; color: #666;
+            border-radius: 0.5rem; transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        /* Feed Posts */
+        .feed-section {
+            display: none;
+        }
+
+        .feed-section.active {
+            display: block;
+        }
+
+        .post {
+            background: white; padding: 1.5rem; border-radius: 1rem;
+            margin-bottom: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .post-header {
+            display: flex; justify-content: space-between;
+            align-items: start; margin-bottom: 1rem;
+        }
+
+        .user-info {
+            display: flex; gap: 1rem; flex: 1;
+        }
+
+        .avatar {
+            width: 45px; height: 45px; border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-details strong {
+            color: #667eea; display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-details small {
+            color: #999;
+        }
+
+        .post-content {
+            color: #666; line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .post-actions {
+            display: flex; gap: 1.5rem;
+            padding-top: 1rem; border-top: 1px solid #e0e0e0;
+            color: #999; font-size: 0.9rem;
+        }
+
+        .action-btn {
+            background: none; border: none; cursor: pointer;
+            color: #667eea; font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover { color: #5568d3; }
+
+        /* New Post Form */
+        .new-post {
+            background: white; padding: 1.5rem;
+            border-radius: 1rem; margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .new-post textarea {
+            width: 100%; padding: 1rem;
+            border: 2px solid #e0e0e0; border-radius: 0.8rem;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1rem; resize: vertical;
+            min-height: 100px; transition: all 0.3s;
+        }
+
+        .new-post textarea:focus {
+            outline: none; border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .new-post-actions {
+            display: flex; gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .post-btn {
+            flex: 1; padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none;
+            border-radius: 0.5rem; cursor: pointer;
+            font-weight: 600; transition: all 0.3s;
+        }
+
+        .post-btn:hover { transform: translateY(-2px); }
+
+        /* Stats */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white; padding: 1.5rem;
+            border-radius: 1rem; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-card .number {
+            font-size: 2rem; font-weight: 700;
+            color: #667eea; margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            color: #999; font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .tabs { flex-wrap: wrap; }
+            .tab-btn { flex: 1; min-width: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">👥</span>
+                <h1>Community</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">2.5K</div>
+                <div class="label">Thành Viên</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">1.2K</div>
+                <div class="label">Bài Đăng</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">4.5K</div>
+                <div class="label">Bình Luận</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">98%</div>
+                <div class="label">Hài Lòng</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('feed')">📰 Bảng Tin</button>
+            <button class="tab-btn" onclick="switchTab('groups')">👫 Nhóm</button>
+            <button class="tab-btn" onclick="switchTab('challenges')">🏆 Thử Thách</button>
+        </div>
+
+        <!-- Feed Tab -->
+        <div class="feed-section active" id="feedTab">
+            <!-- New Post -->
+            <div class="new-post">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Chia Sẻ Câu Chuyện Của Bạn</h3>
+                <textarea id="newPostContent" placeholder="Bạn đang nghĩ gì? Chia sẻ suy nghĩ hoặc kinh nghiệm của bạn..."></textarea>
+                <div class="new-post-actions">
+                    <button class="post-btn" onclick="publishPost()">📤 Đăng Bài</button>
+                </div>
+            </div>
+
+            <!-- Posts Feed -->
+            <div id="postsContainer"></div>
+        </div>
+
+        <!-- Groups Tab -->
+        <div class="feed-section" id="groupsTab">
+            <div class="stat-card" style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">🎯 Các Nhóm Được Khuyến Nghị</h3>
+                
+                <div class="post" style="text-align: left;">
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">😊 Nhóm Sức Khỏe Tâm Thần</h4>
+                    <p style="color: #666; margin-bottom: 1rem;">Cộng đồng người quan tâm đến sức khỏe tâm thần và cân bằng cảm xúc. 345 thành viên</p>
+                    <button class="post-btn">➕ Tham Gia</button>
+                </div>
+
+                <div class="post" style="text-align: left;">
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">💪 Nhóm Tập Luyện Hàng Ngày</h4>
+                    <p style="color: #666; margin-bottom: 1rem;">Chia sẻ bài tập, mục tiêu tập luyện và động lực hàng ngày. 892 thành viên</p>
+                    <button class="post-btn">➕ Tham Gia</button>
+                </div>
+
+                <div class="post" style="text-align: left;">
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">😴 Nhóm Cải Thiện Giấc Ngủ</h4>
+                    <p style="color: #666; margin-bottom: 1rem;">Thảo luận về kỹ thuật ngủ tốt và giải quyết vấn đề giấc ngủ. 567 thành viên</p>
+                    <button class="post-btn">➕ Tham Gia</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenges Tab -->
+        <div class="feed-section" id="challengesTab">
+            <div class="stat-card" style="margin-bottom: 2rem;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">🏆 Thử Thách Hàng Tuần</h3>
+                
+                <div class="post" style="text-align: left;">
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">🧘 Thách Thiền Định 7 Ngày</h4>
+                    <p style="color: #666; margin-bottom: 0.5rem;">Thiền định ít nhất 10 phút mỗi ngày trong 7 ngày</p>
+                    <small style="color: #999;">👥 342 người đang tham gia</small>
+                    <button class="post-btn" style="margin-top: 1rem;">🎯 Tham Gia Thử Thách</button>
+                </div>
+
+                <div class="post" style="text-align: left;">
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">💪 Thách 30 Ngày Tập Luyện</h4>
+                    <p style="color: #666; margin-bottom: 0.5rem;">Tập luyện ít nhất 20 phút mỗi ngày trong 30 ngày</p>
+                    <small style="color: #999;">👥 156 người đang tham gia</small>
+                    <button class="post-btn" style="margin-top: 1rem;">🎯 Tham Gia Thử Thách</button>
+                </div>
+
+                <div class="post" style="text-align: left;">
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">📖 Thách Ghi Nhật Ký Hàng Ngày</h4>
+                    <p style="color: #666; margin-bottom: 0.5rem;">Viết nhật ký ít nhất 100 từ mỗi ngày trong 2 tuần</p>
+                    <small style="color: #999;">👥 89 người đang tham gia</small>
+                    <button class="post-btn" style="margin-top: 1rem;">🎯 Tham Gia Thử Thách</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultPosts = [
+            {
+                author: 'Nguyễn Hà',
+                avatar: '👩',
+                time: '2 giờ trước',
+                content: 'Mình đã hoàn thành 7 ngày thiền định liên tiếp! Cảm thấy bình tĩnh và tập trung hơn bao giờ hết 🧘✨'
+            },
+            {
+                author: 'Trần Minh',
+                avatar: '👨',
+                time: '5 giờ trước',
+                content: 'Ai đó có thể chia sẻ bí kíp nào để ngủ tốt hơn vào đêm không? Mình vẫn bị mất ngủ 😴💤'
+            },
+            {
+                author: 'Phạm Linh',
+                avatar: '👩',
+                time: '1 ngày trước',
+                content: 'Tôi bắt đầu hành trình 30 ngày tập luyện hôm nay! Ai muốn tham gia cùng không? Chúng ta có thể hỗ trợ nhau 💪🔥'
+            }
+        ];
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.feed-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (tabName === 'feed') {
+                document.getElementById('feedTab').classList.add('active');
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            } else if (tabName === 'groups') {
+                document.getElementById('groupsTab').classList.add('active');
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            } else {
+                document.getElementById('challengesTab').classList.add('active');
+                document.querySelectorAll('.tab-btn')[2].classList.add('active');
+            }
+        }
+
+        function publishPost() {
+            const content = document.getElementById('newPostContent').value.trim();
+            if (!content) {
+                alert('⚠️ Vui lòng nhập nội dung bài đăng!');
+                return;
+            }
+
+            const newPost = {
+                author: 'Bạn',
+                avatar: '😊',
+                time: 'Vừa xong',
+                content: content
+            };
+
+            defaultPosts.unshift(newPost);
+            document.getElementById('newPostContent').value = '';
+            loadPosts();
+            alert('✅ Bài đăng của bạn đã được chia sẻ!');
+        }
+
+        function loadPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = defaultPosts.map((post, idx) => `
+                <div class="post">
+                    <div class="post-header">
+                        <div class="user-info">
+                            <div class="avatar">${post.avatar}</div>
+                            <div class="user-details">
+                                <strong>${post.author}</strong>
+                                <small>${post.time}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="likePost(${idx})">👍 Thích</button>
+                        <button class="action-btn">💬 Bình Luận</button>
+                        <button class="action-btn">↗️ Chia Sẻ</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function likePost(idx) {
+            alert(`❤️ Bạn đã thích bài đăng của ${defaultPosts[idx].author}!`);
+        }
+
+        window.addEventListener('load', loadPosts);
+    </script>
+</body>
+</html>

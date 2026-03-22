@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Meditation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #667eea; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #667eea; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #5568d3; transform: translateY(-2px); }
+
+        /* Content */
+        .meditation-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .meditation-card {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer; transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .meditation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .meditation-card h3 {
+            color: #667eea; margin-bottom: 0.5rem; font-size: 1.3rem;
+        }
+
+        .meditation-card .duration {
+            color: #999; font-size: 0.9rem; margin-bottom: 0.5rem;
+        }
+
+        .meditation-card p {
+            color: #666; line-height: 1.6; margin-bottom: 1rem;
+        }
+
+        .meditation-card button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none; padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem; cursor: pointer; font-weight: 600;
+            width: 100%; transition: all 0.3s;
+        }
+
+        .meditation-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        /* Player */
+        .player-modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+
+        .player-modal.active { display: flex; }
+
+        .player-content {
+            background: white; padding: 3rem;
+            border-radius: 1.5rem; max-width: 500px;
+            text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .player-close {
+            position: absolute; top: 2rem; right: 2rem;
+            background: white; border: none; font-size: 2rem;
+            cursor: pointer; width: 50px; height: 50px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; transition: all 0.3s;
+        }
+
+        .player-close:hover { background: #f0f0f0; }
+
+        .player-content h2 {
+            color: #667eea; margin-bottom: 1rem; font-size: 1.8rem;
+        }
+
+        .player-content p {
+            color: #666; margin-bottom: 2rem; line-height: 1.6;
+        }
+
+        .player-controls {
+            display: flex; justify-content: center; gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .player-btn {
+            background: #667eea; color: white; border: none;
+            padding: 1rem 2rem; border-radius: 0.8rem;
+            cursor: pointer; font-weight: 600; font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .player-btn:hover { background: #5568d3; transform: translateY(-2px); }
+
+        .progress-bar {
+            width: 100%; height: 8px; background: #e0e0e0;
+            border-radius: 4px; margin: 1.5rem 0; overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%; background: linear-gradient(135deg, #667eea, #764ba2);
+            animation: progress 5s ease-in-out infinite;
+        }
+
+        @keyframes progress {
+            0% { width: 0; }
+            50% { width: 100%; }
+            100% { width: 0; }
+        }
+
+        .stats {
+            background: #f9f9f9; padding: 1.5rem; border-radius: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            padding: 0.8rem 0; border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-item:last-child { border-bottom: none; }
+
+        .stat-item strong { color: #667eea; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🧘‍♀️</span>
+                <h1>100+ Meditation Sessions</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="meditation-grid">
+            <div class="meditation-card" onclick="startMeditation('mindfulness', '10')">
+                <h3>🧘 Mindfulness</h3>
+                <div class="duration">⏱️ 10 phút</div>
+                <p>Tập trung vào hơi thở và hiện tại. Bài thiền định cơ bản cho người mới bắt đầu.</p>
+                <button>▶️ Bắt Đầu</button>
+            </div>
+
+            <div class="meditation-card" onclick="startMeditation('bodyscan', '15')">
+                <h3>🌀 Body Scan</h3>
+                <div class="duration">⏱️ 15 phút</div>
+                <p>Quét cơ thể từ đầu đến chân. Tuyệt vời để giải phóng căng thẳng.</p>
+                <button>▶️ Bắt Đầu</button>
+            </div>
+
+            <div class="meditation-card" onclick="startMeditation('breathing', '5')">
+                <h3>🌬️ Breathing</h3>
+                <div class="duration">⏱️ 5 phút</div>
+                <p>Kỹ thuật hô hấp nhanh chóng. Lý tưởng để làm dịu thần kinh.</p>
+                <button>▶️ Bắt Đầu</button>
+            </div>
+
+            <div class="meditation-card" onclick="startMeditation('loving-kindness', '20')">
+                <h3>💕 Loving-Kindness</h3>
+                <div class="duration">⏱️ 20 phút</div>
+                <p>Gửi yêu thương đến bản thân và người khác. Phát triển lòng từ bi.</p>
+                <button>▶️ Bắt Đầu</button>
+            </div>
+
+            <div class="meditation-card" onclick="startMeditation('sleep', '30')">
+                <h3>💤 Sleep Meditation</h3>
+                <div class="duration">⏱️ 30 phút</div>
+                <p>Bài thiền định trước khi ngủ. Giúp bạn thư giãn và ngủ sâu hơn.</p>
+                <button>▶️ Bắt Đầu</button>
+            </div>
+
+            <div class="meditation-card" onclick="startMeditation('stress', '12')">
+                <h3>😰 Stress Relief</h3>
+                <div class="duration">⏱️ 12 phút</div>
+                <p>Giảm stress và lo lắng. Tập trung vào thư giãn và cân bằng.</p>
+                <button>▶️ Bắt Đầu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meditation Player -->
+    <div class="player-modal" id="playerModal">
+        <button class="player-close" onclick="stopMeditation()">✕</button>
+        <div class="player-content">
+            <h2 id="meditationTitle">Mindfulness</h2>
+            <p id="meditationDescription">Tập trung vào hơi thở và hiện tại...</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <div class="player-controls">
+                <button class="player-btn" id="playBtn" onclick="togglePlay()">⏸️ Tạm Dừng</button>
+                <button class="player-btn" onclick="stopMeditation()">⏹️ Dừng</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">Thời gian: <strong id="duration">10</strong> phút</div>
+                <div class="stat-item">Trạng thái: <strong id="status">Đang phát</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const descriptions = {
+            mindfulness: 'Tập trung vào hơi thở và hiện tại. Bài thiền định cơ bản cho người mới bắt đầu.',
+            bodyscan: 'Quét cơ thể từ đầu đến chân. Tuyệt vời để giải phóng căng thẳng.',
+            breathing: 'Kỹ thuật hô hấp nhanh chóng. Lý tưởng để làm dịu thần kinh.',
+            'loving-kindness': 'Gửi yêu thương đến bản thân và người khác. Phát triển lòng từ bi.',
+            sleep: 'Bài thiền định trước khi ngủ. Giúp bạn thư giãn và ngủ sâu hơn.',
+            stress: 'Giảm stress và lo lắng. Tập trung vào thư giãn và cân bằng.'
+        };
+
+        const titles = {
+            mindfulness: '🧘 Mindfulness',
+            bodyscan: '🌀 Body Scan',
+            breathing: '🌬️ Breathing',
+            'loving-kindness': '💕 Loving-Kindness',
+            sleep: '💤 Sleep Meditation',
+            stress: '😰 Stress Relief'
+        };
+
+        let isPlaying = true;
+
+        function startMeditation(type, duration) {
+            document.getElementById('meditationTitle').textContent = titles[type];
+            document.getElementById('meditationDescription').textContent = descriptions[type];
+            document.getElementById('duration').textContent = duration;
+            document.getElementById('playerModal').classList.add('active');
+            isPlaying = true;
+            document.getElementById('playBtn').textContent = '⏸️ Tạm Dừng';
+        }
+
+        function stopMeditation() {
+            document.getElementById('playerModal').classList.remove('active');
+            isPlaying = false;
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const btn = document.getElementById('playBtn');
+            const status = document.getElementById('status');
+            
+            if (isPlaying) {
+                btn.textContent = '⏸️ Tạm Dừng';
+                status.textContent = 'Đang phát';
+            } else {
+                btn.textContent = '▶️ Phát';
+                status.textContent = 'Tạm dừng';
+            }
+        }
+    </script>
+</body>
+</html>

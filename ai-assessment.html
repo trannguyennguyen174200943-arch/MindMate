@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - AI Mental Health Assessment</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #667eea; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #667eea; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #5568d3; transform: translateY(-2px); }
+
+        .assessment-container {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%; height: 8px;
+            background: #e0e0e0; border-radius: 4px;
+            margin-bottom: 2rem; overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .question-section {
+            margin-bottom: 2rem;
+        }
+
+        .question {
+            color: #667eea; font-size: 1.2rem;
+            font-weight: 600; margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 1rem; border: 2px solid #e0e0e0;
+            border-radius: 0.8rem; cursor: pointer;
+            background: white; transition: all 0.3s;
+            text-align: center; font-weight: 600;
+        }
+
+        .option-btn:hover { border-color: #667eea; background: #f9f9f9; }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border-color: transparent;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none; padding: 1rem 2rem;
+            border-radius: 0.8rem; cursor: pointer;
+            font-weight: 600; font-size: 1rem;
+            width: 100%; transition: all 0.3s;
+        }
+
+        .btn-submit:hover { transform: translateY(-2px); }
+
+        .result-section {
+            background: #f9f9f9; padding: 2rem;
+            border-radius: 1rem; display: none;
+        }
+
+        .result-section.show { display: block; }
+
+        .score-display {
+            text-align: center; margin: 2rem 0;
+        }
+
+        .score-number {
+            font-size: 4rem; font-weight: 700;
+            color: #667eea; margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 1.5rem; color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .recommendations {
+            background: white; padding: 1.5rem;
+            border-radius: 0.8rem; margin-top: 1.5rem;
+        }
+
+        .recommendation-item {
+            padding: 1rem; margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+            background: #f9f9f9; border-radius: 0.4rem;
+        }
+
+        .recommendation-item strong {
+            color: #667eea; display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🧠</span>
+                <h1>Mental Health Assessment</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="assessment-container">
+            <h2 style="color: #667eea; margin-bottom: 1rem;">🔍 Đánh Giá Sức Khỏe Tâm Thần Toàn Diện</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;">Trả lời các câu hỏi để nhận đánh giá AI về sức khỏe tâm thần của bạn.</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="assessmentForm">
+                <!-- Question 1 -->
+                <div class="question-section">
+                    <div class="question">1️⃣ Trong 2 tuần qua, bạn cảm thấy buồn bã hoặc tuyệt vọng bao nhiêu?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="selectAnswer(1, 0)">Không Bao Giờ</button>
+                        <button class="option-btn" onclick="selectAnswer(1, 1)">Một Vài Ngày</button>
+                        <button class="option-btn" onclick="selectAnswer(1, 2)">Hơn Nửa Ngày</button>
+                        <button class="option-btn" onclick="selectAnswer(1, 3)">Hầu Hết Ngày</button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-section">
+                    <div class="question">2️⃣ Bạn có gặp khó khăn với giấc ngủ không?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="selectAnswer(2, 0)">Ngủ Tốt</button>
+                        <button class="option-btn" onclick="selectAnswer(2, 1)">Thỉnh Thoảng Khó</button>
+                        <button class="option-btn" onclick="selectAnswer(2, 2)">Thường Xuyên Khó</button>
+                        <button class="option-btn" onclick="selectAnswer(2, 3)">Rất Khó Ngủ</button>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-section">
+                    <div class="question">3️⃣ Mức độ lo lắng của bạn hiện tại?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="selectAnswer(3, 0)">Không Lo</button>
+                        <button class="option-btn" onclick="selectAnswer(3, 1)">Lo Nhẹ</button>
+                        <button class="option-btn" onclick="selectAnswer(3, 2)">Lo Vừa Phải</button>
+                        <button class="option-btn" onclick="selectAnswer(3, 3)">Lo Rất Nhiều</button>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-section">
+                    <div class="question">4️⃣ Bạn cảm thấy tự tin về khả năng của mình không?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="selectAnswer(4, 3)">Rất Tự Tin</button>
+                        <button class="option-btn" onclick="selectAnswer(4, 2)">Khá Tự Tin</button>
+                        <button class="option-btn" onclick="selectAnswer(4, 1)">Ít Tự Tin</button>
+                        <button class="option-btn" onclick="selectAnswer(4, 0)">Rất Thiếu Tự Tin</button>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-section">
+                    <div class="question">5️⃣ Bạn có cộng đồng/người ủng hộ mạnh mẽ không?</div>
+                    <div class="options">
+                        <button class="option-btn" onclick="selectAnswer(5, 3)">Rất Mạnh</button>
+                        <button class="option-btn" onclick="selectAnswer(5, 2)">Khá Mạnh</button>
+                        <button class="option-btn" onclick="selectAnswer(5, 1)">Vừa Phải</button>
+                        <button class="option-btn" onclick="selectAnswer(5, 0)">Yếu</button>
+                    </div>
+                </div>
+
+                <button class="btn-submit" onclick="submitAssessment()">📊 Xem Kết Quả</button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="result-section" id="resultSection">
+                <h3 style="color: #667eea; margin-bottom: 1.5rem;">📈 Kết Quả Đánh Giá Của Bạn</h3>
+                
+                <div class="score-display">
+                    <div class="score-number" id="scoreNumber">0</div>
+                    <div class="score-label" id="scoreLabel">Đang Tính Toán...</div>
+                </div>
+
+                <div class="recommendations" id="recommendationsDiv"></div>
+
+                <button class="btn-submit" style="margin-top: 1.5rem;" onclick="resetAssessment()">🔄 Làm Lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let answers = {};
+
+        function selectAnswer(q, score) {
+            answers[q] = score;
+            const buttons = document.querySelectorAll(`.question-section:nth-child(${q}) .option-btn`);
+            buttons.forEach((btn, idx) => {
+                btn.classList.remove('selected');
+                const actualScore = (q === 4 || q === 5) ? (3 - idx) : idx;
+                if (actualScore === score) btn.classList.add('selected');
+            });
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(answers).length;
+            const progress = (answered / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function submitAssessment() {
+            if (Object.keys(answers).length < 5) {
+                alert('⚠️ Vui lòng trả lời tất cả các câu hỏi!');
+                return;
+            }
+
+            const totalScore = Object.values(answers).reduce((a, b) => a + b, 0);
+            const maxScore = 15;
+            const percentage = Math.round((totalScore / maxScore) * 100);
+
+            let label = '';
+            let color = '';
+            let recommendations = [];
+
+            if (percentage >= 80) {
+                label = '✅ Sức Khỏe Tâm Thần Tốt';
+                recommendations = [
+                    '💪 Tiếp tục duy trì thói quen tích cực',
+                    '🧘 Nâng cao cấp độ thiền định',
+                    '👥 Chia sẻ kinh nghiệm với cộng đồng'
+                ];
+            } else if (percentage >= 60) {
+                label = '⚠️ Cần Cải Thiện';
+                recommendations = [
+                    '🎯 Tập trung vào 1-2 lĩnh vực yếu',
+                    '💤 Cải thiện chất lượng giấc ngủ',
+                    '🧘 Thiền định hàng ngày 10 phút'
+                ];
+            } else {
+                label = '🆘 Cần Hỗ Trợ';
+                recommendations = [
+                    '📞 Liên hệ tư vấn viên chuyên nghiệp',
+                    '💬 Sử dụng AI Coach hàng ngày',
+                    '👥 Tham gia cộng đồng hỗ trợ'
+                ];
+            }
+
+            document.getElementById('scoreNumber').textContent = percentage + '%';
+            document.getElementById('scoreLabel').textContent = label;
+            
+            const recsHTML = recommendations.map(r => `
+                <div class="recommendation-item">
+                    <strong>${r}</strong>
+                </div>
+            `).join('');
+
+            document.getElementById('recommendationsDiv').innerHTML = recsHTML;
+            document.getElementById('assessmentForm').style.display = 'none';
+            document.getElementById('resultSection').classList.add('show');
+        }
+
+        function resetAssessment() {
+            answers = {};
+            document.getElementById('assessmentForm').style.display = 'block';
+            document.getElementById('resultSection').classList.remove('show');
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('progressFill').style.width = '0%';
+        }
+    </script>
+</body>
+</html>

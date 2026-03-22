@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Therapy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #d63031; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #d63031; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #b32e2e; transform: translateY(-2px); }
+
+        .therapy-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .therapy-card {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 4px solid #d63031;
+            cursor: pointer; transition: all 0.3s;
+        }
+
+        .therapy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .therapy-card h3 {
+            color: #d63031; margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .therapy-card .desc {
+            color: #666; margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .therapy-card .info {
+            color: #999; font-size: 0.9rem;
+            margin: 1rem 0; padding: 0.8rem 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .therapy-btn {
+            background: linear-gradient(135deg, #d63031, #ff6b6b);
+            color: white; border: none; padding: 0.8rem;
+            border-radius: 0.5rem; width: 100%;
+            cursor: pointer; font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .therapy-btn:hover { transform: translateY(-2px); }
+
+        .modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white; padding: 3rem;
+            border-radius: 1.5rem; max-width: 700px;
+            width: 90%; max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: #f0f0f0; border: none;
+            font-size: 1.5rem; cursor: pointer;
+            width: 40px; height: 40px; border-radius: 50%;
+        }
+
+        .exercise-section {
+            margin: 1.5rem 0; padding: 1rem;
+            background: #f9f9f9; border-radius: 0.8rem;
+        }
+
+        .exercise-section h4 {
+            color: #d63031; margin-bottom: 0.8rem;
+        }
+
+        .step {
+            background: white; padding: 1rem;
+            margin-bottom: 0.8rem; border-left: 3px solid #d63031;
+            border-radius: 0.4rem;
+        }
+
+        .step strong { color: #d63031; }
+
+        @media (max-width: 600px) {
+            .therapy-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">👨‍⚕️</span>
+                <h1>Therapy Sessions</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <h2 style="color: white; margin-bottom: 2rem;">🧠 Bài Tập Liệu Pháp Hành Vi Nhận Thức</h2>
+
+        <div class="therapy-grid">
+            <div class="therapy-card" onclick="openTherapy('cbt')">
+                <h3>🎯 Liệu Pháp Nhận Thức Hành Vi (CBT)</h3>
+                <p class="desc">Giúp xác định và thay đổi những suy nghĩ tiêu cực thành suy nghĩ tích cực.</p>
+                <div class="info">📚 5 bài tập | ⏱️ 30 phút</div>
+                <button class="therapy-btn">🔍 Xem Chi Tiết</button>
+            </div>
+
+            <div class="therapy-card" onclick="openTherapy('exposure')">
+                <h3>😰 Liệu Pháp Tiếp Xúc Dần</h3>
+                <p class="desc">Vượt qua nỗi sợ bằng cách tiếp xúc dần dần với tình huống lo lắng.</p>
+                <div class="info">📚 4 bài tập | ⏱️ 45 phút</div>
+                <button class="therapy-btn">🔍 Xem Chi Tiết</button>
+            </div>
+
+            <div class="therapy-card" onclick="openTherapy('mindfulness')">
+                <h3>🧘 Liệu Pháp Dựa Trên Chánh Niệm</h3>
+                <p class="desc">Tập trung vào hiện tại và chấp nhận suy nghĩ mà không phán xét.</p>
+                <div class="info">📚 6 bài tập | ⏱️ 40 phút</div>
+                <button class="therapy-btn">🔍 Xem Chi Tiết</button>
+            </div>
+
+            <div class="therapy-card" onclick="openTherapy('distress')">
+                <h3>💪 Kỹ Thuật Chịu Đựng Khó Chịu</h3>
+                <p class="desc">Phát triển các kỹ năng để chịu đựng những cảm xúc khó chịu.</p>
+                <div class="info">📚 4 bài tập | ⏱️ 35 phút</div>
+                <button class="therapy-btn">🔍 Xem Chi Tiết</button>
+            </div>
+
+            <div class="therapy-card" onclick="openTherapy('emotional')">
+                <h3>❤️ Điều Hòa Cảm Xúc</h3>
+                <p class="desc">Hiểu rõ và quản lý tốt hơn những cảm xúc của bạn.</p>
+                <div class="info">📚 5 bài tập | ⏱️ 50 phút</div>
+                <button class="therapy-btn">🔍 Xem Chi Tiết</button>
+            </div>
+
+            <div class="therapy-card" onclick="openTherapy('relaxation')">
+                <h3>😴 Kỹ Thuật Thư Giãn Tiến Thoái</h3>
+                <p class="desc">Giảm căng thẳng cơ bắp thông qua thư giãn có hệ thống.</p>
+                <div class="info">📚 3 bài tập | ⏱️ 25 phút</div>
+                <button class="therapy-btn">🔍 Xem Chi Tiết</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="therapyModal">
+        <button class="modal-close" onclick="closeTherapy()">✕</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const therapies = {
+            cbt: {
+                title: '🎯 Liệu Pháp Nhận Thức Hành Vi (CBT)',
+                exercises: [
+                    {
+                        name: 'Bước 1: Xác Định Suy Nghĩ Tiêu Cực',
+                        steps: [
+                            'Ghi lại một tình huống gây lo lắng',
+                            'Viết suy nghĩ tiêu cực xuất hiện',
+                            'Đánh giá độ tin tưởng vào suy nghĩ (0-100%)',
+                            'Chia sẻ suy nghĩ với một người bạn tin tưởng'
+                        ]
+                    },
+                    {
+                        name: 'Bước 2: Thách Thức Suy Nghĩ Tiêu Cực',
+                        steps: [
+                            'Hỏi: "Có bằng chứng nào ủng hộ suy nghĩ này không?"',
+                            'Hỏi: "Có bằng chứng nào chống lại suy nghĩ này không?"',
+                            'Tìm lý do hợp lý cho suy nghĩ',
+                            'Đánh giá lại độ tin tưởng'
+                        ]
+                    }
+                ]
+            },
+            exposure: {
+                title: '😰 Liệu Pháp Tiếp Xúc Dần',
+                exercises: [
+                    {
+                        name: 'Xây Dựng Thang Sợ Hãi',
+                        steps: [
+                            'Liệt kê những tình huống gây sợ',
+                            'Xếp hạng từ ít sợ hãi nhất đến sợ hãi nhất (0-100)',
+                            'Bắt đầu với những tình huống ít sợ hãi nhất',
+                            'Tiếp xúc cho đến khi sợ hãi giảm'
+                        ]
+                    }
+                ]
+            },
+            mindfulness: {
+                title: '🧘 Liệu Pháp Dựa Trên Chánh Niệm',
+                exercises: [
+                    {
+                        name: 'Thiền Quét Cơ Thể (Body Scan)',
+                        steps: [
+                            'Nằm xuống trong một nơi yên tĩnh',
+                            'Bắt đầu từ đầu, chú ý từng phần cơ thể',
+                            'Không cố gắng thay đổi cảm giác',
+                            'Tiếp tục cho đến chân, kéo dài 20 phút'
+                        ]
+                    }
+                ]
+            },
+            distress: {
+                title: '💪 Kỹ Thuật Chịu Đựng Khó Chịu',
+                exercises: [
+                    {
+                        name: 'TIPP Kỹ Thuật',
+                        steps: [
+                            'T - Lao vào nước lạnh (rửa mặt với nước lạnh)',
+                            'I - Tập luyện cường độ (chạy, nhảy)',
+                            'P - Đánh giá tiến độ (ghi lại cảm giác)',
+                            'P - Suy tư tích cực (nghĩ đến những điều tốt)'
+                        ]
+                    }
+                ]
+            },
+            emotional: {
+                title: '❤️ Điều Hòa Cảm Xúc',
+                exercises: [
+                    {
+                        name: 'Xác Định và Đặt Tên Cảm Xúc',
+                        steps: [
+                            'Tạm dừng và nhận biết cảm xúc bạn đang cảm thấy',
+                            'Đặt tên cho nó (buồn, tức giận, sợ hãi)',
+                            'Hỏi: "Tại sao tôi lại cảm thấy như vậy?"',
+                            'Hỏi: "Cảm xúc này đang cố gì để nói với tôi?"'
+                        ]
+                    }
+                ]
+            },
+            relaxation: {
+                title: '😴 Kỹ Thuật Thư Giãn Tiến Thoái',
+                exercises: [
+                    {
+                        name: 'Tiến Hành Thư Giãn Cơ Bắp',
+                        steps: [
+                            'Ngồi trong tư thế thoải mái',
+                            'Căng các cơ nhóm trong 5 giây',
+                            'Buông lỏng đột ngột và cảm nhận sự thư giãn',
+                            'Lặp lại với các nhóm cơ khác'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function openTherapy(key) {
+            const therapy = therapies[key];
+            const exercisesHTML = therapy.exercises.map(ex => `
+                <div class="exercise-section">
+                    <h4>${ex.name}</h4>
+                    ${ex.steps.map((step, idx) => `
+                        <div class="step">
+                            <strong>Bước ${idx + 1}:</strong> ${step}
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+
+            const modalContent = `
+                <h2 style="color: #d63031; margin-bottom: 1.5rem;">${therapy.title}</h2>
+                <p style="color: #666; margin-bottom: 1.5rem; line-height: 1.8;">
+                    Các bài tập liệu pháp này được thiết kế để giúp bạn quản lý cảm xúc và suy nghĩ. 
+                    Hãy thực hiện chúng một cách nhất quán để thấy được kết quả tốt nhất.
+                </p>
+                ${exercisesHTML}
+                <div style="background: #fff3cd; padding: 1rem; border-radius: 0.8rem; margin-top: 1.5rem;">
+                    <h4 style="color: #ff6b6b; margin-bottom: 0.5rem;">⚠️ Lưu Ý Quan Trọng</h4>
+                    <p style="color: #666; font-size: 0.9rem;">
+                        Nếu bạn gặp khó khăn hoặc cảm thấy các triệu chứng nặng, vui lòng liên hệ với một chuyên gia sức khỏe tâm thần.
+                        Những bài tập này là bổ sung, không phải thay thế cho liệu pháp chuyên nghiệp.
+                    </p>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = modalContent;
+            document.getElementById('therapyModal').classList.add('active');
+        }
+
+        function closeTherapy() {
+            document.getElementById('therapyModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

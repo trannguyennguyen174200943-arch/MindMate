@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Wellness Goals</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #11998e; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #11998e; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #0d7a6e; transform: translateY(-2px); }
+
+        .goals-container {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .goal-form {
+            margin-bottom: 2rem; padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block; margin-bottom: 0.5rem;
+            color: #11998e; font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%; padding: 0.8rem;
+            border: 2px solid #e0e0e0; border-radius: 0.5rem;
+            font-family: inherit; font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical; min-height: 100px;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white; border: none; padding: 1rem 2rem;
+            border-radius: 0.8rem; cursor: pointer;
+            font-weight: 600; width: 100%; transition: all 0.3s;
+        }
+
+        .btn-add:hover { transform: translateY(-2px); }
+
+        .goals-list {
+            margin-top: 2rem;
+        }
+
+        .goal-card {
+            background: #f9f9f9; padding: 1.5rem;
+            border-radius: 0.8rem; margin-bottom: 1.5rem;
+            border-left: 5px solid #11998e;
+        }
+
+        .goal-header {
+            display: flex; justify-content: space-between;
+            align-items: start; margin-bottom: 1rem;
+        }
+
+        .goal-title {
+            color: #11998e; font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .goal-category {
+            background: #11998e; color: white;
+            padding: 0.3rem 0.8rem; border-radius: 1rem;
+            font-size: 0.8rem; font-weight: 600;
+        }
+
+        .goal-description {
+            color: #666; margin: 1rem 0;
+        }
+
+        .goal-progress {
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%; height: 6px;
+            background: #e0e0e0; border-radius: 3px;
+            overflow: hidden; margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+            transition: width 0.3s ease;
+        }
+
+        .goal-deadline {
+            color: #999; font-size: 0.9rem;
+        }
+
+        .goal-actions {
+            display: flex; gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem; border: none;
+            border-radius: 0.4rem; cursor: pointer;
+            font-size: 0.9rem; font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-complete {
+            background: #11998e; color: white;
+        }
+
+        .btn-complete:hover { background: #0d7a6e; }
+
+        .btn-delete {
+            background: #ff6b6b; color: white;
+        }
+
+        .btn-delete:hover { background: #ff5252; }
+
+        .stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1rem; margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white; padding: 1.5rem;
+            border-radius: 0.8rem; text-align: center;
+        }
+
+        .stat-number { font-size: 2.5rem; font-weight: 700; }
+        .stat-label { font-size: 0.9rem; opacity: 0.9; }
+
+        @media (max-width: 600px) {
+            .stats { grid-template-columns: 1fr; }
+            .goal-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🎯</span>
+                <h1>Wellness Goals</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="goals-container">
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalGoals">0</div>
+                    <div class="stat-label">Tổng Mục Tiêu</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="completedGoals">0</div>
+                    <div class="stat-label">Đã Hoàn Thành</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="progressPercent">0%</div>
+                    <div class="stat-label">Tiến Độ</div>
+                </div>
+            </div>
+
+            <div class="goal-form">
+                <h2 style="color: #11998e; margin-bottom: 1.5rem;">➕ Tạo Mục Tiêu Mới</h2>
+                
+                <div class="form-group">
+                    <label>🎯 Tên Mục Tiêu</label>
+                    <input type="text" id="goalTitle" placeholder="Ví dụ: Chạy 5km">
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Mô Tả</label>
+                    <textarea id="goalDesc" placeholder="Mô tả chi tiết mục tiêu của bạn..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>🏷️ Danh Mục</label>
+                    <select id="goalCategory">
+                        <option value="health">💪 Sức Khỏe Thể Chất</option>
+                        <option value="mental">🧠 Sức Khỏe Tâm Thần</option>
+                        <option value="sleep">😴 Giấc Ngủ</option>
+                        <option value="nutrition">🥗 Dinh Dưỡng</option>
+                        <option value="social">👥 Xã Hội</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>⏰ Deadline</label>
+                    <input type="date" id="goalDeadline">
+                </div>
+
+                <button class="btn-add" onclick="addGoal()">✅ Thêm Mục Tiêu</button>
+            </div>
+
+            <div class="goals-list" id="goalsList"></div>
+        </div>
+    </div>
+
+    <script>
+        let goals = JSON.parse(localStorage.getItem('mindmateGoals')) || [];
+
+        const categoryEmoji = {
+            health: '💪',
+            mental: '🧠',
+            sleep: '😴',
+            nutrition: '🥗',
+            social: '👥'
+        };
+
+        function addGoal() {
+            const title = document.getElementById('goalTitle').value.trim();
+            const desc = document.getElementById('goalDesc').value.trim();
+            const category = document.getElementById('goalCategory').value;
+            const deadline = document.getElementById('goalDeadline').value;
+
+            if (!title || !deadline) {
+                alert('⚠️ Vui lòng nhập tên mục tiêu và deadline');
+                return;
+            }
+
+            const goal = {
+                id: Date.now(),
+                title,
+                desc,
+                category,
+                deadline,
+                completed: false,
+                createdAt: new Date().toLocaleDateString('vi-VN')
+            };
+
+            goals.push(goal);
+            localStorage.setItem('mindmateGoals', JSON.stringify(goals));
+            
+            document.getElementById('goalTitle').value = '';
+            document.getElementById('goalDesc').value = '';
+            document.getElementById('goalDeadline').value = '';
+            
+            renderGoals();
+        }
+
+        function completeGoal(id) {
+            const goal = goals.find(g => g.id === id);
+            if (goal) {
+                goal.completed = !goal.completed;
+                localStorage.setItem('mindmateGoals', JSON.stringify(goals));
+                renderGoals();
+            }
+        }
+
+        function deleteGoal(id) {
+            goals = goals.filter(g => g.id !== id);
+            localStorage.setItem('mindmateGoals', JSON.stringify(goals));
+            renderGoals();
+        }
+
+        function renderGoals() {
+            const list = document.getElementById('goalsList');
+            list.innerHTML = '';
+
+            if (goals.length === 0) {
+                list.innerHTML = '<p style="color: #999; text-align: center;">📌 Chưa có mục tiêu nào. Tạo mục tiêu đầu tiên của bạn!</p>';
+            } else {
+                goals.forEach(goal => {
+                    const html = `
+                        <div class="goal-card">
+                            <div class="goal-header">
+                                <div>
+                                    <div class="goal-title">${goal.title}</div>
+                                    <div class="goal-description">${goal.desc}</div>
+                                </div>
+                                <span class="goal-category">${categoryEmoji[goal.category]} ${goal.category}</span>
+                            </div>
+                            <div class="goal-deadline">⏰ Deadline: ${goal.deadline} ${goal.completed ? '✅ Đã hoàn thành' : ''}</div>
+                            <div class="goal-actions">
+                                <button class="btn-small btn-complete" onclick="completeGoal(${goal.id})">
+                                    ${goal.completed ? '↩️ Bỏ Hoàn Thành' : '✅ Hoàn Thành'}
+                                </button>
+                                <button class="btn-small btn-delete" onclick="deleteGoal(${goal.id})">🗑️ Xóa</button>
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += html;
+                });
+            }
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = goals.length;
+            const completed = goals.filter(g => g.completed).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('totalGoals').textContent = total;
+            document.getElementById('completedGoals').textContent = completed;
+            document.getElementById('progressPercent').textContent = percent + '%';
+        }
+
+        renderGoals();
+    </script>
+</body>
+</html>

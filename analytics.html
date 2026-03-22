@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Analytics Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #667eea; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #667eea; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #5568d3; transform: translateY(-2px); }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 4px solid #667eea;
+        }
+
+        .kpi-card h3 {
+            color: #999; font-size: 0.9rem;
+            margin-bottom: 0.8rem; text-transform: uppercase;
+        }
+
+        .kpi-card .value {
+            font-size: 2.5rem; font-weight: 700;
+            color: #667eea; margin-bottom: 0.5rem;
+        }
+
+        .kpi-card .trend {
+            font-size: 0.9rem; color: #4caf50;
+        }
+
+        .kpi-card.trend-down .trend { color: #f44336; }
+
+        /* Charts */
+        .chart-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .chart-card h2 {
+            color: #667eea; margin-bottom: 1.5rem; font-size: 1.3rem;
+        }
+
+        .bar-chart {
+            display: flex; align-items: flex-end;
+            gap: 0.8rem; height: 150px;
+        }
+
+        .bar {
+            flex: 1; background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 0.3rem 0.3rem 0 0;
+            position: relative;
+        }
+
+        .bar-label {
+            position: absolute; bottom: -25px;
+            left: 50%; transform: translateX(-50%);
+            font-size: 0.8rem; color: white;
+        }
+
+        .mood-distribution {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+        }
+
+        .mood-item {
+            text-align: center;
+        }
+
+        .mood-item .emoji {
+            font-size: 2rem; display: block; margin-bottom: 0.5rem;
+        }
+
+        .mood-item .count {
+            font-weight: 700; color: #667eea;
+        }
+
+        .mood-item .label {
+            font-size: 0.8rem; color: #999;
+        }
+
+        /* Weekly Stats */
+        .weekly-table {
+            width: 100%; border-collapse: collapse;
+        }
+
+        .weekly-table th {
+            background: #f5f5f5; padding: 1rem;
+            text-align: left; color: #667eea; font-weight: 600;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .weekly-table td {
+            padding: 1rem; border-bottom: 1px solid #e0e0e0;
+        }
+
+        .weekly-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Insights */
+        .insights-container {
+            background: white; padding: 2rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .insights-container h2 {
+            color: #667eea; margin-bottom: 1.5rem;
+        }
+
+        .insight-item {
+            padding: 1rem; border-left: 4px solid #667eea;
+            margin-bottom: 1rem; background: #f9f9f9; border-radius: 0.4rem;
+        }
+
+        .insight-item strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 600px) {
+            .kpi-grid, .chart-grid { grid-template-columns: 1fr; }
+            .mood-distribution { grid-template-columns: repeat(5, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">📊</span>
+                <h1>Analytics Dashboard</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <h3>📈 Điểm Sức Khỏe</h3>
+                <div class="value">85/100</div>
+                <div class="trend">↑ +5 điểm so với tuần trước</div>
+            </div>
+
+            <div class="kpi-card">
+                <h3>😊 Tâm Trạng Trung Bình</h3>
+                <div class="value">8.2/10</div>
+                <div class="trend">↑ +0.8 so với tuần trước</div>
+            </div>
+
+            <div class="kpi-card">
+                <h3>💤 Giấc Ngủ Trung Bình</h3>
+                <div class="value">7.5h</div>
+                <div class="trend">↑ +0.3h so với tuần trước</div>
+            </div>
+
+            <div class="kpi-card trend-down">
+                <h3>😰 Mức Stress</h3>
+                <div class="value">3.2/10</div>
+                <div class="trend">↓ -1.5 điểm (Tốt hơn!)</div>
+            </div>
+
+            <div class="kpi-card">
+                <h3>🎯 Mục Tiêu Hoàn Thành</h3>
+                <div class="value">72%</div>
+                <div class="trend">↑ +8% so với tuần trước</div>
+            </div>
+
+            <div class="kpi-card">
+                <h3>🔥 Độ Thường Xuyên</h3>
+                <div class="value">18 ngày</div>
+                <div class="trend">Ngày liên tiếp sử dụng app</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid">
+            <div class="chart-card">
+                <h2>📅 Tâm Trạng Tuần Này</h2>
+                <div class="bar-chart">
+                    <div class="bar" style="height: 70%;"><div class="bar-label">7</div></div>
+                    <div class="bar" style="height: 85%;"><div class="bar-label">8.5</div></div>
+                    <div class="bar" style="height: 60%;"><div class="bar-label">6</div></div>
+                    <div class="bar" style="height: 90%;"><div class="bar-label">9</div></div>
+                    <div class="bar" style="height: 75%;"><div class="bar-label">7.5</div></div>
+                    <div class="bar" style="height: 95%;"><div class="bar-label">9.5</div></div>
+                    <div class="bar" style="height: 80%;"><div class="bar-label">8</div></div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>😊 Phân Bố Tâm Trạng</h2>
+                <div class="mood-distribution">
+                    <div class="mood-item">
+                        <div class="emoji">😢</div>
+                        <div class="count">2</div>
+                        <div class="label">Rất Tệ</div>
+                    </div>
+                    <div class="mood-item">
+                        <div class="emoji">😟</div>
+                        <div class="count">4</div>
+                        <div class="label">Tệ</div>
+                    </div>
+                    <div class="mood-item">
+                        <div class="emoji">😐</div>
+                        <div class="count">8</div>
+                        <div class="label">Bình Thường</div>
+                    </div>
+                    <div class="mood-item">
+                        <div class="emoji">😊</div>
+                        <div class="count">24</div>
+                        <div class="label">Tốt</div>
+                    </div>
+                    <div class="mood-item">
+                        <div class="emoji">😄</div>
+                        <div class="count">12</div>
+                        <div class="label">Tuyệt Vời</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Stats -->
+        <div class="chart-card" style="margin-bottom: 2rem;">
+            <h2>📊 Thống Kê Chi Tiết Theo Ngày</h2>
+            <table class="weekly-table">
+                <thead>
+                    <tr>
+                        <th>📅 Ngày</th>
+                        <th>😊 Tâm Trạng</th>
+                        <th>💤 Giấc Ngủ</th>
+                        <th>😰 Stress</th>
+                        <th>🎯 Hoạt Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Thứ 2 (Hôm Nay)</td>
+                        <td>8/10 😊</td>
+                        <td>7.5h</td>
+                        <td>3/10</td>
+                        <td>Thiền định, Tập thể dục</td>
+                    </tr>
+                    <tr>
+                        <td>Thứ 3</td>
+                        <td>9.5/10 😄</td>
+                        <td>8h</td>
+                        <td>2/10</td>
+                        <td>Yoga, Ghi nhật ký</td>
+                    </tr>
+                    <tr>
+                        <td>Thứ 4</td>
+                        <td>7/10 😊</td>
+                        <td>6.5h</td>
+                        <td>5/10</td>
+                        <td>Chạy bộ, Nghe nhạc</td>
+                    </tr>
+                    <tr>
+                        <td>Thứ 5</td>
+                        <td>8.5/10 😊</td>
+                        <td>7h</td>
+                        <td>4/10</td>
+                        <td>Thiền định, Đọc sách</td>
+                    </tr>
+                    <tr>
+                        <td>Thứ 6</td>
+                        <td>6/10 😐</td>
+                        <td>5.5h</td>
+                        <td>7/10</td>
+                        <td>Tập thể dục, Chat với bạn</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Insights -->
+        <div class="insights-container">
+            <h2>💡 Những Hiểu Biết Từ Dữ Liệu</h2>
+
+            <div class="insight-item">
+                <strong>🎯 Mẫu Tích Cực:</strong> Khi bạn thiền định 15+ phút, tâm trạng của bạn tăng trung bình 1.8 điểm.
+            </div>
+
+            <div class="insight-item">
+                <strong>💤 Mối Liên Hệ Giấc Ngủ:</strong> Những đêm bạn ngủ 8 giờ, ngày hôm sau tâm trạng của bạn tốt 25% hơn.
+            </div>
+
+            <div class="insight-item">
+                <strong>🏃 Hoạt Động Hiệu Quả:</strong> Tập thể dục 30 phút giúp giảm stress xuống mức trung bình 2.5 điểm.
+            </div>
+
+            <div class="insight-item">
+                <strong>📈 Xu Hướng Tích Cực:</strong> Sức khỏe tinh thần của bạn đã cải thiện 15% trong 30 ngày qua.
+            </div>
+
+            <div class="insight-item">
+                <strong>⏰ Thời Gian Tốt Nhất:</strong> Bạn thường có tâm trạng tốt nhất vào buổi sáng (9-11h) và buổi tối (7-9h).
+            </div>
+
+            <div class="insight-item">
+                <strong>🎵 Khuyến Nghị:</strong> Dựa trên dữ liệu của bạn, bạn nên thiền định 20 phút mỗi sáng để tối đa hóa lợi ích.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate mock data visualization
+        window.addEventListener('load', () => {
+            // Simulate data loading animation
+            document.querySelectorAll('.kpi-card .value').forEach((el, index) => {
+                el.style.animation = `slideIn 0.5s ease-out ${index * 0.1}s both`;
+            });
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

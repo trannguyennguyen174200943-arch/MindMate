@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Ứng dụng chăm sóc sức khỏe tinh thần</title>
+    <style>
+        :root {
+                    --surface: rgba(255, 255, 255, 0.94);
+                    --surface-strong: #ffffff;
+                    --primary: #2150d8;
+                    --primary-dark: #18389f;
+                    --accent: #0ea5a4;
+                    --text: #162033;
+                    --muted: #5b6782;
+                    --border: #d9e1f3;
+                    --shadow: 0 18px 50px rgba(23, 38, 84, 0.12);
+                    --radius: 24px;
+                }
+
+                * {
+                    box-sizing: border-box;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                html {
+                    scroll-behavior: smooth;
+                }
+
+                body {
+                    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                    min-height: 100vh;
+                    color: var(--text);
+                    background:
+                        radial-gradient(circle at top right, rgba(14, 165, 164, 0.16), transparent 28%),
+                        radial-gradient(circle at top left, rgba(33, 80, 216, 0.18), transparent 30%),
+                        linear-gradient(180deg, #eef4ff 0%, #f8fbff 38%, #eff8f6 100%);
+                    overflow-x: hidden;
+                }
+
+                body::before,
+                body::after {
+                    content: "";
+                    position: fixed;
+                    z-index: -1;
+                    border-radius: 50%;
+                    filter: blur(12px);
+                    opacity: 0.55;
+                }
+
+                body::before {
+                    width: 340px;
+                    height: 340px;
+                    top: 90px;
+                    right: -120px;
+                    background: radial-gradient(circle, rgba(33, 80, 216, 0.24), transparent 70%);
+                }
+
+                body::after {
+                    width: 300px;
+                    height: 300px;
+                    left: -120px;
+                    bottom: 60px;
+                    background: radial-gradient(circle, rgba(14, 165, 164, 0.2), transparent 72%);
+                }
+
+                a {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                button {
+                    font: inherit;
+                    border: none;
+                    border-radius: 16px;
+                    padding: 0.95rem 1.25rem;
+                    font-weight: 700;
+                    cursor: pointer;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+                }
+
+                button:hover {
+                    transform: translateY(-2px);
+                }
+
+                .container {
+                    width: min(1180px, calc(100% - 2rem));
+                    margin: 0 auto;
+                }
+
+                nav {
+                    position: sticky;
+                    top: 0;
+                    z-index: 1000;
+                    backdrop-filter: blur(14px);
+                    background: rgba(255, 255, 255, 0.78);
+                    border-bottom: 1px solid rgba(217, 225, 243, 0.75);
+                }
+
+                nav .container,
+                footer .container {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 1rem;
+                    padding: 1rem 0;
+                }
+
+                .logo {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.85rem;
+                    font-size: 1.18rem;
+                    font-weight: 800;
+                }
+
+                .logo-mark {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 14px;
+                    display: grid;
+                    place-items: center;
+                    background: linear-gradient(135deg, var(--primary), var(--accent));
+                    color: white;
+                    box-shadow: 0 12px 30px rgba(33, 80, 216, 0.28);
+                }
+
+                .status-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: 0.42rem 0.85rem;
+                    border-radius: 999px;
+                    background: #e7efff;
+                    color: var(--primary-dark);
+                    font-size: 0.78rem;
+                    font-weight: 700;
+                }
+
+                nav ul {
+                    display: flex;
+                    align-items: center;
+                    gap: 1.2rem;
+                    list-style: none;
+                    flex-wrap: wrap;
+                }
+
+                nav a {
+                    color: var(--muted);
+                    font-weight: 600;
+                    cursor: pointer;
+                    position: relative;
+                    transition: color 0.2s ease;
+                }
+
+                nav a::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    bottom: -0.3rem;
+                    width: 100%;
+                    height: 2px;
+                    background: linear-gradient(90deg, var(--primary), var(--accent));
+                    transform: scaleX(0);
+                    transform-origin: left;
+                    transition: transform 0.2s ease;
+                }
+
+                nav a:hover {
+                    color: var(--primary);
+                }
+
+                nav a:hover::after {
+                    transform: scaleX(1);
+                }
+
+                .hero {
+                    padding: 4.5rem 0 3rem;
+                    position: relative;
+                }
+
+                .hero-grid,
+                .benefits-grid,
+                .quick-grid,
+                .pricing-grid,
+                .stats-grid {
+                    display: grid;
+                    gap: 1rem;
+                }
+
+                .showcase-strip {
+                    margin: -0.5rem auto 2.5rem;
+                    width: min(1180px, calc(100% - 2rem));
+                    background: linear-gradient(135deg, rgba(19, 42, 116, 0.96), rgba(14, 165, 164, 0.9));
+                    border-radius: 28px;
+                    padding: 1.2rem;
+                    color: white;
+                    box-shadow: 0 24px 45px rgba(19, 42, 116, 0.22);
+                }
+
+                .showcase-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 1rem;
+                }
+
+                .showcase-item {
+                    background: rgba(255, 255, 255, 0.12);
+                    border: 1px solid rgba(255, 255, 255, 0.18);
+                    border-radius: 20px;
+                    padding: 1rem;
+                    backdrop-filter: blur(8px);
+                }
+
+                .showcase-item strong {
+                    display: block;
+                    font-size: 1rem;
+                    margin-bottom: 0.35rem;
+                }
+
+                .showcase-item span {
+                    display: block;
+                    line-height: 1.6;
+                    color: rgba(255, 255, 255, 0.82);
+                    font-size: 0.92rem;
+                }
+
+                .hero-grid {
+                    grid-template-columns: 1.2fr 0.95fr;
+                    gap: 2rem;
+                }
+
+                .hero-copy,
+                .hero-panel,
+                .card {
+                    background: var(--surface);
+                    border: 1px solid rgba(255, 255, 255, 0.7);
+                    border-radius: calc(var(--radius) + 6px);
+                    box-shadow: var(--shadow);
+                    padding: 2rem;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .hero-copy::before,
+                .hero-panel::before,
+                .card::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(135deg, rgba(255,255,255,0.45), transparent 38%);
+                    pointer-events: none;
+                }
+
+                .eyebrow {
+                    display: inline-flex;
+                    align-items: center;
+                    background: #e7efff;
+                    color: var(--primary-dark);
+                    border-radius: 999px;
+                    padding: 0.45rem 0.9rem;
+                    font-weight: 700;
+                    margin-bottom: 1rem;
+                    box-shadow: inset 0 0 0 1px rgba(33, 80, 216, 0.08);
+                }
+
+                .hero h1 {
+                    font-size: clamp(2.3rem, 6vw, 4.3rem);
+                    line-height: 1.04;
+                    margin-bottom: 1rem;
+                    letter-spacing: -0.04em;
+                }
+
+                .hero p,
+                .card p,
+                .section-head p {
+                    color: var(--muted);
+                    line-height: 1.75;
+                }
+
+                .hero-points,
+                .cta-buttons,
+                .quick-actions {
+                    display: flex;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+
+                .hero-points {
+                    margin: 1.35rem 0 1.75rem;
+                    gap: 0.75rem;
+                }
+
+                .hero-point {
+                    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(232,239,255,0.95));
+                    color: var(--primary-dark);
+                    padding: 0.75rem 1rem;
+                    border-radius: 16px;
+                    font-weight: 700;
+                    font-size: 0.95rem;
+                    border: 1px solid rgba(138, 162, 236, 0.24);
+                    box-shadow: 0 12px 24px rgba(33, 80, 216, 0.08);
+                }
+
+                .btn-primary {
+                    background: linear-gradient(135deg, var(--primary), #356be6);
+                    color: white;
+                    box-shadow: 0 16px 28px rgba(33, 80, 216, 0.28);
+                }
+
+                .btn-primary:hover {
+                    box-shadow: 0 22px 34px rgba(33, 80, 216, 0.34);
+                }
+
+                .btn-secondary {
+                    background: white;
+                    color: var(--primary-dark);
+                    border: 1px solid var(--border);
+                    box-shadow: 0 12px 24px rgba(23, 38, 84, 0.06);
+                }
+
+                .mini-metrics {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 1rem;
+                }
+
+                .mini-metric {
+                    background: var(--surface-strong);
+                    border: 1px solid var(--border);
+                    border-radius: 18px;
+                    padding: 1rem;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+
+                .mini-metric:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 18px 30px rgba(23, 38, 84, 0.1);
+                }
+
+                .mini-metric strong,
+                .stat-card strong {
+                    display: block;
+                    color: var(--primary-dark);
+                    font-weight: 800;
+                }
+
+                .mini-metric strong {
+                    font-size: 1.7rem;
+                    margin-bottom: 0.35rem;
+                }
+
+                .mini-metric span,
+                .stat-card span {
+                    color: var(--muted);
+                    line-height: 1.55;
+                    font-size: 0.92rem;
+                }
+
+                .panel-note {
+                    border-radius: 18px;
+                    padding: 1rem 1.1rem;
+                    background: linear-gradient(135deg, #eff8f8, #ecf3ff);
+                    line-height: 1.7;
+                    margin-top: 1rem;
+                    border: 1px solid rgba(121, 150, 233, 0.15);
+                }
+
+                section {
+                    padding: 1rem 0 3rem;
+                    position: relative;
+                }
+
+                .section-head {
+                    text-align: center;
+                    max-width: 860px;
+                    margin: 0 auto 2rem;
+                }
+
+                .section-head .kicker {
+                    color: var(--accent);
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.8rem;
+                }
+
+                .section-head h2 {
+                    font-size: clamp(1.8rem, 4vw, 3rem);
+                    margin-bottom: 0.8rem;
+                }
+
+                .benefits-grid {
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                }
+
+                .card h3 {
+                    margin-bottom: 0.8rem;
+                    color: var(--primary-dark);
+                    letter-spacing: -0.02em;
+                }
+
+                .benefit-card {
+                    border-top: 5px solid var(--primary);
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+
+                .benefit-card:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 22px 34px rgba(23, 38, 84, 0.12);
+                }
+
+                .features-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+                    gap: 1rem;
+                }
+
+                .genz-section {
+                    padding-top: 0;
+                }
+
+                .genz-panel {
+                    background: linear-gradient(135deg, rgba(20, 28, 86, 0.97), rgba(33, 80, 216, 0.92));
+                    border-radius: 32px;
+                    padding: 2rem;
+                    color: white;
+                    box-shadow: 0 24px 50px rgba(20, 28, 86, 0.2);
+                }
+
+                .genz-head {
+                    max-width: 760px;
+                    margin-bottom: 1.5rem;
+                }
+
+                .genz-head .kicker {
+                    display: inline-block;
+                    background: rgba(255, 255, 255, 0.14);
+                    border: 1px solid rgba(255, 255, 255, 0.16);
+                    border-radius: 999px;
+                    padding: 0.45rem 0.9rem;
+                    font-size: 0.82rem;
+                    font-weight: 800;
+                    letter-spacing: 0.08em;
+                    text-transform: uppercase;
+                    margin-bottom: 1rem;
+                }
+
+                .genz-head h2 {
+                    font-size: clamp(1.8rem, 4vw, 3rem);
+                    margin-bottom: 0.8rem;
+                    letter-spacing: -0.03em;
+                }
+
+                .genz-head p {
+                    color: rgba(255, 255, 255, 0.82);
+                    line-height: 1.75;
+                }
+
+                .genz-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                    gap: 1rem;
+                }
+
+                .genz-card {
+                    background: rgba(255, 255, 255, 0.1);
+                    border: 1px solid rgba(255, 255, 255, 0.14);
+                    border-radius: 24px;
+                    padding: 1.2rem;
+                    backdrop-filter: blur(10px);
+                    transition: transform 0.2s ease, background 0.2s ease;
+                    cursor: pointer;
+                }
+
+                .genz-card:hover {
+                    transform: translateY(-4px);
+                    background: rgba(255, 255, 255, 0.14);
+                }
+
+                .genz-card strong {
+                    display: block;
+                    margin: 0.8rem 0 0.45rem;
+                    font-size: 1.02rem;
+                }
+
+                .genz-card p {
+                    color: rgba(255, 255, 255, 0.82);
+                    line-height: 1.65;
+                    font-size: 0.94rem;
+                }
+
+                .genz-icon {
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 16px;
+                    display: grid;
+                    place-items: center;
+                    font-size: 1.35rem;
+                    background: rgba(255, 255, 255, 0.16);
+                    border: 1px solid rgba(255, 255, 255, 0.16);
+                }
+
+                .feature-card {
+                    background: rgba(255, 255, 255, 0.95);
+                    border-radius: 24px;
+                    border: 1px solid rgba(220, 228, 244, 0.9);
+                    padding: 1.35rem;
+                    box-shadow: 0 16px 35px rgba(23, 38, 84, 0.09);
+                    cursor: pointer;
+                    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .feature-card::after {
+                    content: "";
+                    position: absolute;
+                    inset: auto -20% -40% auto;
+                    width: 140px;
+                    height: 140px;
+                    background: radial-gradient(circle, rgba(33, 80, 216, 0.12), transparent 70%);
+                    pointer-events: none;
+                }
+
+                .feature-card:hover {
+                    transform: translateY(-4px);
+                    border-color: #9eb4f6;
+                    box-shadow: 0 22px 40px rgba(23, 38, 84, 0.15);
+                }
+
+                .feature-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.75rem;
+                    margin-bottom: 0.75rem;
+                }
+
+                .feature-emoji {
+                    font-size: 2rem;
+                }
+
+                .feature-tag {
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    color: var(--primary-dark);
+                    background: linear-gradient(135deg, #eff4ff, #e4f7f6);
+                    padding: 0.3rem 0.6rem;
+                    border-radius: 999px;
+                }
+
+                .feature-card h3 {
+                    margin-bottom: 0.45rem;
+                    font-size: 1.1rem;
+                }
+
+                .feature-card p {
+                    color: var(--muted);
+                    line-height: 1.65;
+                    min-height: 72px;
+                }
+
+                .feature-card button {
+                    width: 100%;
+                    margin-top: 1rem;
+                }
+
+                .quick-grid,
+                .pricing-grid,
+                .stats-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                }
+
+                .ideas-section {
+                    padding-top: 0;
+                    position: relative;
+                }
+
+                .ideas-stack {
+                    display: grid;
+                    gap: 1.4rem;
+                    position: relative;
+                }
+
+                .ideas-section::before {
+                    content: "";
+                    position: absolute;
+                    inset: 120px 0 auto;
+                    height: 640px;
+                    background:
+                        radial-gradient(circle at 15% 10%, rgba(255, 116, 184, 0.18), transparent 34%),
+                        radial-gradient(circle at 85% 0%, rgba(96, 165, 250, 0.22), transparent 30%),
+                        radial-gradient(circle at 50% 55%, rgba(45, 212, 191, 0.16), transparent 34%);
+                    pointer-events: none;
+                    z-index: 0;
+                }
+
+                .ideas-hero {
+                    position: relative;
+                    overflow: hidden;
+                    background:
+                        radial-gradient(circle at top left, rgba(255, 255, 255, 0.2), transparent 30%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 125, 191, 0.24), transparent 22%),
+                        linear-gradient(135deg, rgba(11, 22, 82, 0.98), rgba(31, 85, 215, 0.92) 52%, rgba(12, 179, 167, 0.86));
+                    color: white;
+                    border: 1px solid rgba(255, 255, 255, 0.18);
+                    border-radius: 36px;
+                    padding: 2.2rem;
+                    box-shadow: 0 32px 60px rgba(14, 37, 104, 0.24);
+                    z-index: 1;
+                }
+
+                .ideas-hero::before,
+                .ideas-hero::after {
+                    content: "";
+                    position: absolute;
+                    border-radius: 999px;
+                    pointer-events: none;
+                }
+
+                .ideas-hero::before {
+                    width: 220px;
+                    height: 220px;
+                    top: -60px;
+                    right: -20px;
+                    background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+                }
+
+                .ideas-hero::after {
+                    width: 180px;
+                    height: 180px;
+                    left: 34%;
+                    bottom: -90px;
+                    background: radial-gradient(circle, rgba(255, 125, 191, 0.28), transparent 72%);
+                }
+
+                .ideas-hero-top,
+                .ideas-footer-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+
+                .ideas-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.55rem;
+                    padding: 0.5rem 0.95rem;
+                    border-radius: 999px;
+                    background: rgba(255, 255, 255, 0.12);
+                    border: 1px solid rgba(255, 255, 255, 0.18);
+                    color: rgba(255, 255, 255, 0.96);
+                    font-size: 0.84rem;
+                    font-weight: 800;
+                    letter-spacing: 0.03em;
+                    backdrop-filter: blur(10px);
+                }
+
+                .ideas-badge::before {
+                    content: "";
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, #f9a8d4, #fde68a);
+                    box-shadow: 0 0 16px rgba(255, 196, 138, 0.55);
+                }
+
+                .ideas-orb {
+                    display: grid;
+                    gap: 0.35rem;
+                    min-width: 140px;
+                    padding: 1rem 1.1rem;
+                    border-radius: 24px;
+                    background: rgba(255, 255, 255, 0.12);
+                    border: 1px solid rgba(255, 255, 255, 0.16);
+                    backdrop-filter: blur(12px);
+                    text-align: right;
+                }
+
+                .ideas-orb strong {
+                    font-size: 1.9rem;
+                    line-height: 1;
+                }
+
+                .ideas-orb span {
+                    color: rgba(255, 255, 255, 0.75);
+                    font-size: 0.9rem;
+                    line-height: 1.5;
+                }
+
+                .ideas-hero p {
+                    color: rgba(255, 255, 255, 0.82);
+                    max-width: 820px;
+                }
+
+                .idea-grid,
+                .ritual-grid,
+                .action-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                    gap: 1.15rem;
+                }
+
+                .idea-card,
+                .ritual-card,
+                .action-card {
+                    position: relative;
+                    overflow: hidden;
+                    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 255, 0.94));
+                    border: 1px solid rgba(219, 227, 244, 0.96);
+                    border-radius: 28px;
+                    padding: 1.45rem;
+                    box-shadow: 0 18px 36px rgba(23, 38, 84, 0.09);
+                    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+                }
+
+                .idea-card::before,
+                .ritual-card::before,
+                .action-card::before,
+                .planner-card::before {
+                    content: "";
+                    position: absolute;
+                    inset: auto -18% -42% auto;
+                    width: 170px;
+                    height: 170px;
+                    background: radial-gradient(circle, rgba(106, 125, 255, 0.15), transparent 70%);
+                    pointer-events: none;
+                }
+
+                .idea-card:hover,
+                .ritual-card:hover,
+                .action-card:hover,
+                .planner-card:hover {
+                    transform: translateY(-6px);
+                    box-shadow: 0 24px 44px rgba(23, 38, 84, 0.13);
+                    border-color: rgba(143, 165, 248, 0.95);
+                }
+
+                .idea-card {
+                    min-height: 190px;
+                }
+
+                .idea-card:nth-child(1) {
+                    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(240,244,255,0.96));
+                }
+
+                .idea-card:nth-child(2) {
+                    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,242,246,0.95));
+                }
+
+                .idea-card:nth-child(3) {
+                    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(239,252,249,0.95));
+                }
+
+                .idea-card:nth-child(4) {
+                    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247,243,255,0.95));
+                }
+
+                .idea-icon,
+                .ritual-icon,
+                .action-icon {
+                    width: 54px;
+                    height: 54px;
+                    border-radius: 18px;
+                    display: grid;
+                    place-items: center;
+                    margin-bottom: 0.9rem;
+                    font-size: 1.25rem;
+                    font-weight: 800;
+                    color: var(--primary-dark);
+                    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(229,236,255,0.92));
+                    border: 1px solid rgba(188, 203, 245, 0.95);
+                    box-shadow: 0 14px 28px rgba(33, 80, 216, 0.1);
+                }
+
+                .idea-label,
+                .planner-label,
+                .ritual-label,
+                .footer-label {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    margin-bottom: 0.85rem;
+                    padding: 0.38rem 0.75rem;
+                    border-radius: 999px;
+                    background: rgba(21, 33, 74, 0.06);
+                    color: var(--primary-dark);
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    letter-spacing: 0.05em;
+                    text-transform: uppercase;
+                }
+
+                .idea-label::before,
+                .planner-label::before,
+                .ritual-label::before,
+                .footer-label::before {
+                    content: "";
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, #2150d8, #0ea5a4);
+                }
+
+                .idea-card strong,
+                .ritual-card strong,
+                .action-card strong {
+                    display: block;
+                    color: var(--primary-dark);
+                    margin-bottom: 0.55rem;
+                    font-size: 1.05rem;
+                    line-height: 1.4;
+                }
+
+                .idea-card p,
+                .ritual-card p,
+                .action-card p {
+                    color: var(--muted);
+                    line-height: 1.7;
+                    position: relative;
+                    z-index: 1;
+                }
+
+                .planner-card {
+                    background:
+                        radial-gradient(circle at top right, rgba(255, 125, 191, 0.14), transparent 24%),
+                        linear-gradient(180deg, rgba(255,255,255,0.98), rgba(239,246,255,0.94));
+                    border: 1px solid rgba(206, 218, 247, 0.96);
+                }
+
+                .energy-options {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.75rem;
+                    margin: 1rem 0 1.1rem;
+                }
+
+                .energy-chip {
+                    background: rgba(255, 255, 255, 0.86);
+                    border: 1px solid rgba(197, 209, 239, 0.96);
+                    color: var(--primary-dark);
+                    box-shadow: 0 12px 24px rgba(23, 38, 84, 0.06);
+                    backdrop-filter: blur(8px);
+                }
+
+                .energy-chip.active {
+                    background: linear-gradient(135deg, #1f4fd8, #4f46e5 54%, #06b6d4);
+                    color: white;
+                    box-shadow: 0 18px 32px rgba(52, 84, 223, 0.28);
+                }
+
+                .planner-result {
+                    position: relative;
+                    background: rgba(255, 255, 255, 0.82);
+                    border: 1px solid rgba(209, 220, 243, 0.95);
+                    border-radius: 24px;
+                    padding: 1.2rem;
+                    backdrop-filter: blur(10px);
+                }
+
+                .planner-result h3 {
+                    margin-bottom: 0.4rem;
+                    color: var(--primary-dark);
+                    font-size: 1.18rem;
+                }
+
+                .planner-result p {
+                    color: var(--muted);
+                    line-height: 1.7;
+                    margin-bottom: 0.9rem;
+                }
+
+                .planner-list {
+                    list-style: none;
+                    display: grid;
+                    gap: 0.7rem;
+                    margin-bottom: 1rem;
+                }
+
+                .planner-list li {
+                    display: flex;
+                    gap: 0.75rem;
+                    align-items: flex-start;
+                    color: var(--muted);
+                    line-height: 1.6;
+                }
+
+                .planner-list li::before {
+                    content: "•";
+                    color: var(--accent);
+                    font-weight: 900;
+                    font-size: 1.1rem;
+                    line-height: 1.2;
+                }
+
+                .planner-result .btn-primary {
+                    width: 100%;
+                    margin-top: 0.35rem;
+                }
+
+                .ritual-card {
+                    min-height: 170px;
+                }
+
+                .sos-card {
+                    background:
+                        radial-gradient(circle at top right, rgba(255, 151, 151, 0.18), transparent 24%),
+                        linear-gradient(135deg, rgba(255, 244, 244, 0.98), rgba(240, 248, 255, 0.98));
+                    border: 1px solid rgba(242, 202, 202, 0.84);
+                }
+
+                .sos-note {
+                    margin-top: 0.85rem;
+                    color: #8b4b4b;
+                    font-size: 0.92rem;
+                    line-height: 1.6;
+                }
+
+                .ideas-section .card h3 {
+                    font-size: 1.45rem;
+                    line-height: 1.3;
+                    margin-bottom: 0.55rem;
+                }
+
+                .quick-actions {
+                    margin-top: 1rem;
+                }
+
+                .quick-actions button {
+                    flex: 1 1 180px;
+                }
+
+                .quick-grid .card,
+                .pricing-grid .card,
+                .stats-grid .card {
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+
+                .quick-grid .card:hover,
+                .pricing-grid .card:hover,
+                .stats-grid .card:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 22px 34px rgba(23, 38, 84, 0.12);
+                }
+
+                .pricing-card.popular {
+                    position: relative;
+                    border: 2px solid #9cb4fb;
+                    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(239,245,255,0.92));
+                }
+
+                .pricing-badge {
+                    position: absolute;
+                    top: 1rem;
+                    right: 1rem;
+                    background: #ecfdf5;
+                    color: #047857;
+                    padding: 0.35rem 0.7rem;
+                    border-radius: 999px;
+                    font-size: 0.78rem;
+                    font-weight: 800;
+                }
+
+                .price {
+                    font-size: 2.35rem;
+                    font-weight: 800;
+                    color: var(--primary-dark);
+                    margin-bottom: 0.8rem;
+                }
+
+                .price small {
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                    color: var(--muted);
+                }
+
+                .stat-card {
+                    text-align: center;
+                    background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(244,248,255,0.93));
+                }
+
+                .stat-card strong {
+                    font-size: 2.5rem;
+                    margin-bottom: 0.4rem;
+                }
+
+                footer {
+                    padding: 2rem 0 3rem;
+                    border-top: 1px solid rgba(217, 225, 243, 0.72);
+                }
+
+                footer .container {
+                    color: var(--muted);
+                    flex-wrap: wrap;
+                }
+
+                #notification {
+                    position: fixed;
+                    top: 88px;
+                    right: 16px;
+                    z-index: 2000;
+                }
+
+                .notification {
+                    background: white;
+                    border-left: 4px solid var(--accent);
+                    border-radius: 16px;
+                    box-shadow: var(--shadow);
+                    padding: 1rem 1.1rem;
+                    color: var(--text);
+                    min-width: 280px;
+                }
+
+                .modal {
+                    display: none;
+                    position: fixed;
+                    inset: 0;
+                    background: rgba(16, 24, 40, 0.48);
+                    z-index: 2500;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 1rem;
+                }
+
+                .modal.active {
+                    display: flex;
+                }
+
+                .modal-content {
+                    width: min(680px, 100%);
+                    max-height: 88vh;
+                    overflow: auto;
+                    background: white;
+                    border-radius: 30px;
+                    padding: 1.7rem;
+                    position: relative;
+                    box-shadow: 0 24px 60px rgba(16, 24, 40, 0.22);
+                    border: 1px solid rgba(222, 230, 245, 0.95);
+                }
+
+                .close-btn {
+                    position: absolute;
+                    top: 1rem;
+                    right: 1rem;
+                    border-radius: 12px;
+                    background: #edf2ff;
+                    color: var(--primary-dark);
+                    padding: 0.45rem 0.75rem;
+                }
+
+                .modal-header {
+                    display: flex;
+                    gap: 1rem;
+                    align-items: center;
+                    margin-bottom: 1rem;
+                    padding-right: 2.5rem;
+                }
+
+                .modal-emoji {
+                    font-size: 2.4rem;
+                }
+
+                .modal-description {
+                    color: var(--muted);
+                    line-height: 1.75;
+                    margin-bottom: 1rem;
+                }
+
+                .feature-details {
+                    background: #f6f8fc;
+                    border-radius: 22px;
+                    padding: 1rem 1.1rem;
+                }
+
+                .feature-details h4 {
+                    margin-bottom: 0.75rem;
+                    color: var(--primary-dark);
+                }
+
+                .feature-details ul {
+                    list-style: none;
+                }
+
+                .feature-details li {
+                    color: var(--muted);
+                    padding: 0.55rem 0;
+                    border-bottom: 1px solid #e7ecf5;
+                }
+
+                .feature-details li:last-child {
+                    border-bottom: none;
+                }
+
+                .feature-details li::before {
+                    content: "✓ ";
+                    color: var(--accent);
+                    font-weight: 800;
+                }
+
+                .modal-actions {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 1rem;
+                    margin-top: 1rem;
+                }
+
+                @media (max-width: 960px) {
+                    .hero-grid,
+                    .benefits-grid,
+                    .showcase-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+
+                @media (max-width: 720px) {
+                    nav .container,
+                    footer .container {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+
+                    .hero {
+                        padding-top: 2rem;
+                    }
+
+                    .hero-copy,
+                    .hero-panel,
+                    .card,
+                    .modal-content {
+                        padding: 1.25rem;
+                    }
+
+                    .mini-metrics,
+                    .modal-actions {
+                        grid-template-columns: 1fr;
+                    }
+
+                    #notification {
+                        left: 1rem;
+                        right: 1rem;
+                        top: auto;
+                        bottom: 1rem;
+                    }
+
+                    .notification {
+                        min-width: 0;
+                    }
+                }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-mark">M</div>
+                <div>
+                    <div>MindMate</div>
+                    <div class="status-badge">Wellness App</div>
+                </div>
+            </div>
+            <ul>
+                <li><a onclick="scrollToSection('features')">Tính năng</a></li>
+                <li><a onclick="scrollToSection('genz')">Gen Z</a></li>
+                <li><a onclick="scrollToSection('benefits')">Lợi ích</a></li>
+                <li><a onclick="scrollToSection('pricing')">Giá</a></li>
+                <li><a onclick="scrollToSection('quick-access')">Trải nghiệm</a></li>
+                <li><a onclick="scrollToSection('ideas')">Ý tưởng</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow">AI wellness x cảm xúc x thói quen lành mạnh</div>
+                <h1>MindMate đồng hành cùng bạn trong hành trình chăm sóc sức khỏe tinh thần mỗi ngày</h1>
+                <p>Theo dõi cảm xúc, trò chuyện với AI, viết nhật ký, thiền định và nhận gợi ý cá nhân hóa trong một không gian nhẹ nhàng, riêng tư và dễ sử dụng.</p>
+                <div class="hero-points">
+                    <div class="hero-point">Theo dõi tâm trạng</div>
+                    <div class="hero-point">AI hỗ trợ 24/7</div>
+                    <div class="hero-point">Thử thách mỗi ngày</div>
+                    <div class="hero-point">Phân tích trực quan</div>
+                </div>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('features')">Khám phá tính năng</button>
+                    <button class="btn-secondary" onclick="scrollToSection('quick-access')">Dùng thử ngay</button>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Không gian chăm sóc bản thân trọn vẹn</h3>
+                        <p>MindMate giúp bạn hiểu bản thân rõ hơn, xây dựng thói quen tốt và duy trì sự cân bằng trong học tập, công việc và cuộc sống.</p>
+                    </div>
+                    <div class="status-badge">Online</div>
+                </div>
+                <div class="mini-metrics">
+                    <div class="mini-metric">
+                        <strong>24/7</strong>
+                        <span>AI chatbot và AI coach luôn sẵn sàng hỗ trợ.</span>
+                    </div>
+                    <div class="mini-metric">
+                        <strong>100+</strong>
+                        <span>Bài thiền, bài tập và nội dung chăm sóc tinh thần.</span>
+                    </div>
+                    <div class="mini-metric">
+                        <strong>6</strong>
+                        <span>Playlist nhạc thư giãn, tập trung và ngủ ngon.</span>
+                    </div>
+                    <div class="mini-metric">
+                        <strong>1 app</strong>
+                        <span>Tập trung đầy đủ nhật ký, cảm xúc, mục tiêu và tiến độ trong cùng một nơi.</span>
+                    </div>
+                </div>
+                <div class="panel-note">
+                    <strong>Phù hợp cho:</strong> học sinh, sinh viên, người đi làm và bất kỳ ai muốn theo dõi cảm xúc, giảm căng thẳng và xây dựng lối sống tích cực hơn.
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="showcase-strip">
+        <div class="showcase-grid">
+            <div class="showcase-item">
+                <strong>Theo dõi mỗi ngày</strong>
+                <span>Ghi lại tâm trạng, giấc ngủ và cảm xúc trong một giao diện gọn gàng, dễ dùng.</span>
+            </div>
+            <div class="showcase-item">
+                <strong>AI đồng hành</strong>
+                <span>Chatbot và coach hỗ trợ bạn khi cần một cuộc trò chuyện nhẹ nhàng, riêng tư.</span>
+            </div>
+            <div class="showcase-item">
+                <strong>Thói quen tích cực</strong>
+                <span>Challenge, streak và mục tiêu giúp bạn duy trì tiến bộ mỗi ngày mà không bị áp lực.</span>
+            </div>
+            <div class="showcase-item">
+                <strong>Dữ liệu trực quan</strong>
+                <span>Những biểu đồ rõ ràng giúp bạn thấy được thay đổi theo thời gian và hiểu mình hơn.</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="benefits">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Lợi ích</div>
+                <h2>Một ứng dụng giúp bạn chăm sóc tinh thần theo cách dễ bắt đầu</h2>
+                <p>MindMate được thiết kế để bạn có thể bắt đầu từ những bước rất nhỏ, nhưng vẫn đủ sâu để theo dõi tiến trình lâu dài và tạo ra thay đổi tích cực mỗi ngày.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="card benefit-card">
+                    <h3>Hiểu cảm xúc tốt hơn</h3>
+                    <p>Theo dõi tâm trạng và ghi lại suy nghĩ để nhận ra những thay đổi trong cảm xúc theo thời gian.</p>
+                </div>
+                <div class="card benefit-card">
+                    <h3>Giảm căng thẳng đúng lúc</h3>
+                    <p>AI chatbot, thiền định và bài tập trị liệu giúp bạn có hành động cụ thể khi thấy quá tải hoặc mất cân bằng.</p>
+                </div>
+                <div class="card benefit-card">
+                    <h3>Duy trì thói quen tích cực</h3>
+                    <p>Challenge, streak và mục tiêu cá nhân giúp việc chăm sóc bản thân trở nên đều đặn và có động lực hơn.</p>
+                </div>
+                <div class="card benefit-card">
+                    <h3>Nhìn thấy tiến bộ</h3>
+                    <p>Analytics và báo cáo trực quan cho bạn biết mình đã cải thiện ở đâu và cần quan tâm thêm điều gì.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Tính năng</div>
+                <h2>Những công cụ nổi bật của MindMate</h2>
+                <p>Khám phá những tính năng giúp bạn theo dõi cảm xúc, cải thiện giấc ngủ, tập trung hơn, duy trì thói quen lành mạnh và luôn có một người bạn đồng hành khi cần.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" onclick="openFeatureModal('assessment')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">🧠</div>
+                        <div class="feature-tag">Khởi đầu</div>
+                    </div>
+                    <h3>AI Assessment</h3>
+                    <p>Khảo sát nhanh để tạo điểm wellness ban đầu và cá nhân hóa hành trình chăm sóc tinh thần của bạn.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('mood')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">🙂</div>
+                        <div class="feature-tag">Hằng ngày</div>
+                    </div>
+                    <h3>Mood Tracker</h3>
+                    <p>Theo dõi tình trạng cảm xúc hằng ngày để nhận ra xu hướng tâm trạng và những yếu tố ảnh hưởng.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('journal')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">📔</div>
+                        <div class="feature-tag">Suy ngẫm</div>
+                    </div>
+                    <h3>Digital Journal</h3>
+                    <p>Nhật ký giúp bạn ghi lại suy nghĩ, sắp xếp cảm xúc và nhận các gợi ý gần gũi hơn từ hệ thống.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('chatbot')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">💬</div>
+                        <div class="feature-tag">24/7</div>
+                    </div>
+                    <h3>AI Chatbot</h3>
+                    <p>Trợ lý trò chuyện 24/7 giúp gỡ rối cảm xúc, gợi ý bài tập phù hợp và đồng hành khi bạn cần chia sẻ.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('coaching')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">🤝</div>
+                        <div class="feature-tag">Cá nhân hóa</div>
+                    </div>
+                    <h3>AI Wellness Coach</h3>
+                    <p>Hướng dẫn theo mục tiêu để tạo cảm giác có người đồng hành, phù hợp cho việc xây dựng thói quen tốt lâu dài.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('analytics')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">📊</div>
+                        <div class="feature-tag">Phân tích</div>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Xem lại tiến độ của bản thân qua những biểu đồ trực quan về cảm xúc, hoạt động và sức khỏe tinh thần.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('therapy')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">🩺</div>
+                        <div class="feature-tag">Can thiệp</div>
+                    </div>
+                    <h3>Therapy Exercises</h3>
+                    <p>Cung cấp bài tập cụ thể sau khi bạn nhận ra vấn đề, giúp quá trình chăm sóc bản thân trở nên thực tế hơn.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+                <div class="feature-card" onclick="openFeatureModal('wellness-challenge')">
+                    <div class="feature-top">
+                        <div class="feature-emoji">🏆</div>
+                        <div class="feature-tag">Động lực</div>
+                    </div>
+                    <h3>Challenges & Streak</h3>
+                    <p>Challenge, streak và rewards giúp bạn duy trì động lực, hình thành thói quen tốt và có thêm cảm hứng mỗi ngày.</p>
+                    <button class="btn-secondary">Xem chi tiết</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="genz-section" id="genz">
+        <div class="container">
+            <div class="genz-panel">
+                <div class="genz-head">
+                    <div class="kicker">Gen Z Spotlight</div>
+                    <h2>Những tính năng hợp với Gen Z nhất</h2>
+                    <p>MindMate không chỉ là nơi theo dõi cảm xúc mà còn là không gian số gần gũi, cá nhân hóa và đủ thú vị để người dùng trẻ muốn quay lại mỗi ngày.</p>
+                </div>
+                <div class="genz-grid">
+                    <div class="genz-card" onclick="openFeatureModal('story-checkin')">
+                        <div class="genz-icon">📱</div>
+                        <strong>Check-in kiểu story</strong>
+                        <p>Check-in cảm xúc nhanh với màu nền, sticker và mood theo phong cách gần gũi như story.</p>
+                    </div>
+                    <div class="genz-card" onclick="openFeatureModal('mood-avatar')">
+                        <div class="genz-icon">🪄</div>
+                        <strong>Mood Avatar</strong>
+                        <p>Avatar cảm xúc thay đổi theo tâm trạng giúp trải nghiệm cá nhân hóa hơn và thú vị hơn.</p>
+                    </div>
+                    <div class="genz-card" onclick="openFeatureModal('healing-playlist')">
+                        <div class="genz-icon">🎧</div>
+                        <strong>Healing Playlist</strong>
+                        <p>Gợi ý playlist theo mood như buồn, stress, tập trung hay cần thư giãn trước khi ngủ.</p>
+                    </div>
+                    <div class="genz-card" onclick="openFeatureModal('mini-challenge')">
+                        <div class="genz-icon">⚡</div>
+                        <strong>Mini Challenge</strong>
+                        <p>Những thử thách tự chăm sóc ngắn và dễ làm để biến thói quen tốt thành điều rất tự nhiên.</p>
+                    </div>
+                    <div class="genz-card" onclick="openFeatureModal('bestie-mode')">
+                        <div class="genz-icon">💖</div>
+                        <strong>AI Bestie Mode</strong>
+                        <p>AI trò chuyện gần gũi như một người bạn thân, bớt máy móc và dễ chia sẻ hơn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ideas-section" id="ideas">
+        <div class="container">
+            <div class="ideas-stack">
+                <div class="ideas-hero">
+                    <div class="ideas-hero-top">
+                        <div class="ideas-badge">Premium Gen Z Upgrade</div>
+                        <div class="ideas-orb">
+                            <strong>7+</strong>
+                            <span>Luồng trải nghiệm mới cho trang chủ</span>
+                        </div>
+                    </div>
+                    <div class="section-head" style="margin: 1.25rem 0 0; text-align: left; max-width: none;">
+                        <div class="kicker" style="color: rgba(255,255,255,0.72);">Ý tưởng mới</div>
+                        <h2 style="margin-bottom: 0.9rem;">Biến MindMate thành người bạn đồng hành chủ động hơn, không chỉ nhiều tính năng hơn</h2>
+                        <p>Những nâng cấp này giúp trang chủ phản hồi theo trạng thái thật của người dùng trong hôm nay, như thiếu năng lượng, quá tải hoặc muốn lấy lại đà tích cực. Nhờ vậy sản phẩm có cảm giác sống động và hữu ích hơn ngay từ màn hình đầu tiên.</p>
+                    </div>
+                </div>
+
+                <div class="idea-grid">
+                    <div class="idea-card">
+                        <div class="idea-icon">01</div>
+                        <div class="idea-label">Flow mới</div>
+                        <strong>Lộ trình cá nhân 7 ngày</strong>
+                        <p>Sau bài assessment đầu tiên, hệ thống có thể tạo một kế hoạch ngắn với từng bước nhỏ để người dùng mới thấy tiến triển sớm mà không bị ngợp.</p>
+                    </div>
+                    <div class="idea-card">
+                        <div class="idea-icon">SOS</div>
+                        <div class="idea-label">Hỗ trợ nhanh</div>
+                        <strong>Hỗ trợ SOS tức thì</strong>
+                        <p>Khi người dùng cảm thấy căng thẳng, hãy đưa ra ngay ba hành động an toàn và phù hợp để họ không phải tự tìm trong ứng dụng.</p>
+                    </div>
+                    <div class="idea-card">
+                        <div class="idea-icon">AI</div>
+                        <div class="idea-label">Cá nhân hóa</div>
+                        <strong>Planner theo mức năng lượng</strong>
+                        <p>Đề xuất trải nghiệm khác nhau cho ngày ít năng lượng, ổn định, nhiều năng lượng hoặc đang quá tải để phù hợp hơn với nhịp sống thật.</p>
+                    </div>
+                    <div class="idea-card">
+                        <div class="idea-icon">5M</div>
+                        <div class="idea-label">Retention</div>
+                        <strong>Luồng nghi thức hằng ngày</strong>
+                        <p>Biến check-in, hít thở, viết nhật ký và âm thanh chữa lành thành một nghi thức ngắn, dễ lặp lại để tăng tần suất quay lại mỗi ngày.</p>
+                    </div>
+                    <div class="idea-card">
+                        <div class="idea-icon">UNI</div>
+                        <div class="idea-label">Ngữ cảnh</div>
+                        <strong>Campus Mode cho học sinh, sinh viên</strong>
+                        <p>Một chế độ riêng cho mùa thi, deadline và áp lực học tập với giao diện gọn, lời nhắc nhẹ và công cụ tập trung đúng lúc.</p>
+                    </div>
+                    <div class="idea-card">
+                        <div class="idea-icon">RAD</div>
+                        <div class="idea-label">Insight sớm</div>
+                        <strong>Burnout Radar</strong>
+                        <p>Kết hợp dữ liệu mood, ngủ, streak và tần suất check-in để cảnh báo sớm khi người dùng có dấu hiệu quá tải hoặc tụt năng lượng kéo dài.</p>
+                    </div>
+                    <div class="idea-card">
+                        <div class="idea-icon">WIN</div>
+                        <div class="idea-label">Động lực mềm</div>
+                        <strong>Victory Garden</strong>
+                        <p>Mỗi thói quen tốt giúp khu vườn tinh thần lớn dần lên, tạo cảm giác tiến bộ trực quan và nhẹ nhàng hơn kiểu điểm thưởng truyền thống.</p>
+                    </div>
+                </div>
+
+                <div class="idea-grid">
+                    <div class="card planner-card">
+                        <div class="planner-label">Planner sống động</div>
+                        <h3>Planner thông minh theo năng lượng hôm nay</h3>
+                        <p>Chọn trạng thái hiện tại của bạn và MindMate sẽ gợi ý bước tiếp theo phù hợp nhất thay vì đưa mọi người vào cùng một luồng.</p>
+                        <div class="energy-options">
+                            <button class="energy-chip active" type="button" data-energy="low" onclick="setEnergyPlan('low', this)">Hơi đuối</button>
+                            <button class="energy-chip" type="button" data-energy="steady" onclick="setEnergyPlan('steady', this)">Ổn định</button>
+                            <button class="energy-chip" type="button" data-energy="high" onclick="setEnergyPlan('high', this)">Nhiều năng lượng</button>
+                            <button class="energy-chip" type="button" data-energy="overwhelmed" onclick="setEnergyPlan('overwhelmed', this)">Quá tải</button>
+                        </div>
+                        <div class="planner-result" id="plannerResult">
+                            <h3 id="plannerTitle"></h3>
+                            <p id="plannerDescription"></p>
+                            <ul class="planner-list" id="plannerList"></ul>
+                            <button class="btn-primary" id="plannerButton" type="button" onclick="openPlannerSuggestion()">Mở gợi ý phù hợp</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="ritual-label">Signature experience</div>
+                        <h3>Nghi thức 5 phút mỗi ngày</h3>
+                        <p>Một routine đơn giản, dễ lặp lại và có thể trở thành trải nghiệm đặc trưng của MindMate cho những người bận rộn nhưng vẫn cần được đồng hành mỗi ngày.</p>
+                        <div class="ritual-grid" style="margin-top: 1rem;">
+                            <div class="ritual-card">
+                                <div class="ritual-icon">01</div>
+                                <strong>1 phút check-in</strong>
+                                <p>Chọn mood và thêm một ghi chú ngắn để ứng dụng hiểu bối cảnh cảm xúc hiện tại của bạn.</p>
+                            </div>
+                            <div class="ritual-card">
+                                <div class="ritual-icon">02</div>
+                                <strong>2 phút reset</strong>
+                                <p>Gợi ý hít thở, grounding hoặc thiền ngắn để đưa hệ thần kinh về trạng thái ổn định nhanh hơn.</p>
+                            </div>
+                            <div class="ritual-card">
+                                <div class="ritual-icon">03</div>
+                                <strong>1 phút viết nhật ký</strong>
+                                <p>Đặt một câu hỏi ngắn, rõ như điều gì đang nặng lòng hôm nay hoặc điều gì khiến bạn thấy an toàn hơn.</p>
+                            </div>
+                            <div class="ritual-card">
+                                <div class="ritual-icon">04</div>
+                                <strong>1 phút khép lại</strong>
+                                <p>Kết thúc bằng playlist healing, một chiến thắng nhỏ trong ngày hoặc lời nhắc nhẹ nhàng từ AI coach.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <div class="action-card sos-card">
+                        <div class="action-icon">!</div>
+                        <div class="footer-label">Stress support</div>
+                        <strong>Khu hỗ trợ nhanh khi đang căng thẳng</strong>
+                        <p>Khối này nên xuất hiện nổi bật ở trang chủ hoặc dashboard để người dùng hành động ngay khi không còn đủ năng lượng để cân nhắc nhiều lựa chọn.</p>
+                        <div class="quick-actions">
+                            <button class="btn-primary" type="button" onclick="openDemoPage('chatbot.html', 'AI Chatbot')">Trò chuyện ngay</button>
+                            <button class="btn-secondary" type="button" onclick="openDemoPage('therapy.html', 'Therapy Exercises')">Bài tập hạ stress</button>
+                            <button class="btn-secondary" type="button" onclick="openDemoPage('meditation.html', 'Meditation')">Thiền 5 phút</button>
+                        </div>
+                        <div class="sos-note">Nếu triển khai thành tính năng thật, nên bổ sung hướng dẫn an toàn và thông điệp rõ ràng cho các tình huống nguy cơ cao.</div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="ideas-footer-top">
+                            <div>
+                                <div class="action-icon">+</div>
+                                <div class="footer-label">Next big thing</div>
+                            </div>
+                        </div>
+                        <strong>Ba hướng phát triển tiếp theo khá mạnh</strong>
+                        <p>Những ý tưởng này phù hợp với hướng sản phẩm hiện tại và sẽ giúp hệ sinh thái MindMate trở nên trọn vẹn, gần gũi và dễ dùng hơn.</p>
+                        <div class="quick-actions">
+                            <button class="btn-secondary" type="button" onclick="openFeatureModal('roadmap')">Lộ trình 7 ngày</button>
+                            <button class="btn-secondary" type="button" onclick="openFeatureModal('focus-mode')">Chế độ tập trung</button>
+                            <button class="btn-secondary" type="button" onclick="openFeatureModal('care-circle')">Vòng tròn hỗ trợ</button>
+                            <button class="btn-secondary" type="button" onclick="openFeatureModal('campus-mode')">Campus Mode</button>
+                            <button class="btn-secondary" type="button" onclick="openFeatureModal('burnout-radar')">Burnout Radar</button>
+                            <button class="btn-secondary" type="button" onclick="openFeatureModal('victory-garden')">Victory Garden</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quick-access">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Trải nghiệm nhanh</div>
+                <h2>Đi đến những màn hình bạn muốn dùng ngay</h2>
+                <p>Bạn có thể mở nhanh các trang chức năng nổi bật để trải nghiệm MindMate theo cách phù hợp với nhu cầu của mình.</p>
+            </div>
+            <div class="quick-grid">
+                <div class="card">
+                    <h3>Bắt đầu với AI Assessment</h3>
+                    <p>Khảo sát nhanh để hiểu trạng thái hiện tại và nhận định hướng phù hợp cho hành trình chăm sóc bản thân.</p>
+                    <div class="quick-actions">
+                        <button class="btn-secondary" onclick="openDemoPage('ai-assessment.html', 'AI Assessment')">Mở assessment</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Theo dõi và viết nhật ký</h3>
+                    <p>Ghi lại tâm trạng, suy nghĩ và thói quen để hiểu rõ bản thân hơn mỗi ngày.</p>
+                    <div class="quick-actions">
+                        <button class="btn-secondary" onclick="openDemoPage('mood-tracker.html', 'Mood Tracker')">Mood tracker</button>
+                        <button class="btn-secondary" onclick="openDemoPage('journal.html', 'Digital Journal')">Nhật ký</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Nhận hỗ trợ cá nhân hóa</h3>
+                    <p>Trò chuyện với AI coach, nghe nhạc thư giãn và theo dõi phân tích wellness theo thời gian thực.</p>
+                    <div class="quick-actions">
+                        <button class="btn-secondary" onclick="openDemoPage('ai-coach.html', 'AI Coach')">AI coach</button>
+                        <button class="btn-secondary" onclick="openDemoPage('analytics.html', 'Analytics Dashboard')">Analytics</button>
+                        <button class="btn-secondary" onclick="openDemoPage('music-therapy.html', 'Music Therapy')">Nhạc trị liệu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Giá bán</div>
+                <h2>Các gói sử dụng linh hoạt</h2>
+                <p>Chọn gói phù hợp với nhu cầu của bạn, từ trải nghiệm cơ bản hằng ngày đến các công cụ chuyên sâu hơn cho hành trình wellness cá nhân.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="card pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0 <small>/ user</small></div>
+                    <ul>
+                        <li>Theo dõi tâm trạng cơ bản</li>
+                        <li>Nhật ký hằng ngày</li>
+                        <li>5 bài meditation</li>
+                        <li>Truy cập cộng đồng</li>
+                    </ul>
+                </div>
+                <div class="card pricing-card">
+                    <h3>Premium</h3>
+                    <div class="price">$9.99 <small>/ month</small></div>
+                    <ul>
+                        <li>AI coach và chatbot nâng cao</li>
+                        <li>Analytics chi tiết</li>
+                        <li>Music therapy và challenge</li>
+                        <li>Không quảng cáo</li>
+                    </ul>
+                </div>
+                <div class="card pricing-card popular">
+                    <div class="pricing-badge">Phổ biến</div>
+                    <h3>Advanced</h3>
+                    <div class="price">$14.99 <small>/ month</small></div>
+                    <ul>
+                        <li>Toàn bộ Premium</li>
+                        <li>AI insights nâng cao</li>
+                        <li>Workout và meal plans</li>
+                        <li>Sleep optimization</li>
+                    </ul>
+                </div>
+                <div class="card pricing-card">
+                    <h3>Elite</h3>
+                    <div class="price">$19.99 <small>/ month</small></div>
+                    <ul>
+                        <li>Toàn bộ Advanced</li>
+                        <li>Therapy chuyên sâu</li>
+                        <li>Huấn luyện cá nhân</li>
+                        <li>Ưu tiên hỗ trợ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Tóm tắt</div>
+                <h2>MindMate trong một cái nhìn nhanh</h2>
+                <p>Một không gian số giúp bạn theo dõi cảm xúc, cải thiện sức khỏe tinh thần và duy trì những thói quen tốt mỗi ngày với sự hỗ trợ từ AI.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <strong>17+</strong>
+                    <span>Trang chức năng sẵn sàng sử dụng</span>
+                </div>
+                <div class="card stat-card">
+                    <strong>24/7</strong>
+                    <span>AI đồng hành cùng bạn</span>
+                </div>
+                <div class="card stat-card">
+                    <strong>100+</strong>
+                    <span>Nội dung thiền và wellness</span>
+                </div>
+                <div class="card stat-card">
+                    <strong>6</strong>
+                    <span>Playlist nhạc trị liệu</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>MindMate 2026 - Your personal wellness companion.</p>
+            <div>
+                <a href="demo.html">Demo</a>
+                <a href="analytics.html">Analytics</a>
+                <a href="ai-coach.html">AI Coach</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="featureModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeFeatureModal()">Đóng</button>
+            <div class="modal-header">
+                <span class="modal-emoji" id="modalEmoji"></span>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="feature-details">
+                <h4>Những điểm nổi bật</h4>
+                <ul id="modalFeatures"></ul>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="useFeature()">Mở trang demo</button>
+                <button class="btn-secondary" onclick="closeFeatureModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification"></div>
+
+    <script>
+        // Du lieu cho modal tinh nang va cac concept mo rong tren landing page.
+        const features = {
+                    assessment: {
+                        emoji: "🧠",
+                        title: "AI Assessment",
+                        description: "Khảo sát nhanh để hiểu trạng thái hiện tại của bạn và nhận các gợi ý đầu tiên phù hợp với nhu cầu chăm sóc tinh thần.",
+                        link: "ai-assessment.html",
+                        details: [
+                            "Tạo điểm wellness ban đầu",
+                            "Cá nhân hóa trải nghiệm ngay từ lần đầu",
+                            "Dễ bắt đầu chỉ trong vài phút",
+                            "Phù hợp để định hướng hành trình chăm sóc bản thân"
+                        ]
+                    },
+                    mood: {
+                        emoji: "🙂",
+                        title: "Mood Tracker",
+                        description: "Theo dõi cảm xúc hằng ngày để nhận ra xu hướng tâm trạng và hiểu điều gì đang ảnh hưởng đến bạn.",
+                        link: "mood-tracker.html",
+                        details: [
+                            "Ghi lại cảm xúc nhanh chóng",
+                            "Theo dõi thay đổi theo thời gian",
+                            "Nhìn rõ xu hướng tâm trạng",
+                            "Tạo thói quen chăm sóc bản thân mỗi ngày"
+                        ]
+                    },
+                    journal: {
+                        emoji: "📔",
+                        title: "Digital Journal",
+                        description: "Một không gian riêng tư để bạn viết ra suy nghĩ, sắp xếp cảm xúc và lưu lại những điều quan trọng trong ngày.",
+                        link: "journal.html",
+                        details: [
+                            "Viết nhật ký tự do mỗi ngày",
+                            "Lưu lại cảm xúc và suy nghĩ",
+                            "Hỗ trợ AI coach đưa ra gợi ý sát hơn",
+                            "Giúp bạn nhìn lại tiến trình của bản thân"
+                        ]
+                    },
+                    chatbot: {
+                        emoji: "💬",
+                        title: "AI Chatbot",
+                        description: "Trò chuyện với AI bất cứ lúc nào để nhận sự đồng hành, gợi ý bài tập và lời nhắc nhẹ nhàng khi cần.",
+                        link: "chatbot.html",
+                        details: [
+                            "Tương tác 24/7",
+                            "Gợi ý hành động tiếp theo",
+                            "Hỗ trợ giải tỏa cảm xúc",
+                            "Dễ sử dụng và thân thiện"
+                        ]
+                    },
+                    coaching: {
+                        emoji: "🤝",
+                        title: "AI Wellness Coach",
+                        description: "Huấn luyện viên AI cá nhân hóa theo mục tiêu, giúp bạn xây dựng nhịp sống lành mạnh và bền vững hơn.",
+                        link: "ai-coach.html",
+                        details: [
+                            "Gợi ý theo mục tiêu cá nhân",
+                            "Đồng hành hằng ngày",
+                            "Hỗ trợ hình thành thói quen tốt",
+                            "Giúp duy trì động lực lâu dài"
+                        ]
+                    },
+                    "story-checkin": {
+                        emoji: "📱",
+                        title: "Check-in kiểu story",
+                        description: "Cho phép người dùng check-in cảm xúc nhanh bằng màu nền, sticker, trạng thái và cảm giác theo phong cách gần gũi như story.",
+                        link: "mood-tracker.html",
+                        details: [
+                            "Check-in nhanh trong vài giây",
+                            "Giao diện trẻ trung, dễ chia sẻ",
+                            "Tăng tần suất quay lại mỗi ngày",
+                            "Rất phù hợp với hành vi sử dụng của Gen Z"
+                        ]
+                    },
+                    "mood-avatar": {
+                        emoji: "🪄",
+                        title: "Mood Avatar",
+                        description: "Avatar cảm xúc thay đổi theo trạng thái tâm trạng của người dùng, giúp ứng dụng trở nên cá nhân hóa và sinh động hơn.",
+                        link: "mood-tracker.html",
+                        details: [
+                            "Biểu cảm thay đổi theo mood",
+                            "Tạo cảm giác cá nhân hóa cao",
+                            "Dễ tạo điểm nhấn khác biệt cho sản phẩm",
+                            "Giúp trải nghiệm theo dõi cảm xúc thú vị hơn"
+                        ]
+                    },
+                    "healing-playlist": {
+                        emoji: "🎧",
+                        title: "Healing Playlist",
+                        description: "Gợi ý playlist cá nhân hóa theo trạng thái như buồn, stress, mất ngủ hoặc cần tập trung.",
+                        link: "music-therapy.html",
+                        details: [
+                            "Âm nhạc gắn với từng mood",
+                            "Hỗ trợ thư giãn và tập trung tốt hơn",
+                            "Phù hợp với thói quen nghe nhạc của Gen Z",
+                            "Kết hợp tốt với music therapy hiện có"
+                        ]
+                    },
+                    "mini-challenge": {
+                        emoji: "⚡",
+                        title: "Mini Challenge",
+                        description: "Các thử thách tự chăm sóc ngắn như ngủ sớm, uống đủ nước, viết biết ơn hoặc thiền 5 phút.",
+                        link: "wellness-challenge.html",
+                        details: [
+                            "Nhiệm vụ nhỏ, dễ bắt đầu",
+                            "Tăng streak và động lực mỗi ngày",
+                            "Giúp duy trì thói quen tích cực",
+                            "Phù hợp với nhịp sống nhanh của người dùng trẻ"
+                        ]
+                    },
+                    "bestie-mode": {
+                        emoji: "💖",
+                        title: "AI Bestie Mode",
+                        description: "Chế độ AI trò chuyện gần gũi như một người bạn thân, tạo cảm giác an toàn và dễ chia sẻ hơn.",
+                        link: "chatbot.html",
+                        details: [
+                            "Giọng điệu gần gũi, thân thiện",
+                            "Giảm cảm giác khô cứng của chatbot",
+                            "Dễ kết nối với người dùng Gen Z",
+                            "Tăng cảm giác được đồng hành thật sự"
+                        ]
+                    },
+                    analytics: {
+                        emoji: "📊",
+                        title: "Analytics Dashboard",
+                        description: "Biểu đồ và chỉ số trực quan giúp bạn nhìn lại tiến độ của bản thân qua thời gian.",
+                        link: "analytics.html",
+                        details: [
+                            "Theo dõi wellness score",
+                            "Xem xu hướng cảm xúc",
+                            "Đánh giá tiến độ cá nhân",
+                            "Dễ hiểu, dễ theo dõi"
+                        ]
+                    },
+                    therapy: {
+                        emoji: "🩺",
+                        title: "Therapy Exercises",
+                        description: "Bộ bài tập trị liệu số giúp bạn có hành động cụ thể khi cần thư giãn, cân bằng lại hoặc giảm căng thẳng.",
+                        link: "therapy.html",
+                        details: [
+                            "Bài tập hít thở và thư giãn",
+                            "Hỗ trợ giảm stress và lo âu",
+                            "Có thể thực hành ngay lập tức",
+                            "Phù hợp cho thói quen chăm sóc hằng ngày"
+                        ]
+                    },
+                    "wellness-challenge": {
+                        emoji: "🏆",
+                        title: "Challenges & Streak",
+                        description: "Những thử thách nhỏ và streak hằng ngày giúp bạn duy trì động lực và biến sự chăm sóc bản thân thành thói quen.",
+                        link: "wellness-challenge.html",
+                        details: [
+                            "Tạo thử thách mỗi ngày",
+                            "Duy trì streak đều đặn",
+                            "Nhận điểm thưởng và động lực",
+                            "Kết nối với hành trình phát triển tích cực"
+                        ]
+                    },
+                    roadmap: {
+                        emoji: "🗺️",
+                        title: "Lộ trình 7 ngày",
+                        description: "Một kế hoạch ngắn giúp người dùng mới tạo đà bằng những hành động nhỏ, rõ ràng mỗi ngày.",
+                        link: "ai-assessment.html",
+                        details: [
+                            "Biến bài assessment đầu tiên thành bước tiếp theo rõ ràng",
+                            "Chia việc chăm sóc bản thân thành các nhiệm vụ nhỏ, dễ làm",
+                            "Giúp duy trì đều đặn mà không tạo áp lực",
+                            "Cho người dùng cảm giác tiến bộ ngay từ sớm"
+                        ]
+                    },
+                    "focus-mode": {
+                        emoji: "🎯",
+                        title: "Chế độ tập trung",
+                        description: "Một trải nghiệm tối giản, ít gây xao nhãng và chỉ đưa ra một hành động hữu ích nhất ở thời điểm hiện tại.",
+                        link: "meditation.html",
+                        details: [
+                            "Hữu ích trong những lúc lo âu hoặc quá tải",
+                            "Giữ giao diện đơn giản và dịu hơn",
+                            "Dẫn người dùng tới một bước tiếp theo có chủ đích",
+                            "Kết hợp tốt với thiền và bài tập hít thở"
+                        ]
+                    },
+                    "care-circle": {
+                        emoji: "🤝",
+                        title: "Vòng tròn hỗ trợ",
+                        description: "Một ý tưởng kết nối người dùng với bạn bè thân thiết hoặc người đồng hành để chia sẻ cập nhật ngắn và nhận động lực tích cực.",
+                        link: "community.html",
+                        details: [
+                            "Khuyến khích sự hỗ trợ lành mạnh từ người đáng tin cậy",
+                            "Có thể thiết kế theo hướng tùy chọn và ưu tiên riêng tư",
+                            "Phù hợp với streak, check-in và lời động viên",
+                            "Giúp MindMate vượt ra khỏi trải nghiệm dùng một mình"
+                        ]
+                    },
+                    "campus-mode": {
+                        emoji: "🎓",
+                        title: "Campus Mode",
+                        description: "Một chế độ tập trung riêng cho học sinh và sinh viên trong những giai đoạn áp lực như thi cử, deadline hoặc quá tải vì lịch học.",
+                        link: "ai-coach.html",
+                        details: [
+                            "Tạo giao diện gọn hơn cho giai đoạn nhiều áp lực",
+                            "Ưu tiên tính năng tập trung, ngủ và giảm stress",
+                            "Có thể gợi ý routine phù hợp theo lịch học",
+                            "Giúp MindMate gần hơn với bối cảnh đời thật của Gen Z"
+                        ]
+                    },
+                    "burnout-radar": {
+                        emoji: "📡",
+                        title: "Burnout Radar",
+                        description: "Một lớp phân tích sớm giúp phát hiện dấu hiệu xuống sức hoặc quá tải kéo dài để người dùng được nhắc nghỉ và chăm sóc bản thân đúng lúc.",
+                        link: "analytics.html",
+                        details: [
+                            "Kết hợp mood, giấc ngủ, streak và nhịp sử dụng",
+                            "Cảnh báo sớm trước khi trạng thái xấu đi rõ rệt",
+                            "Đề xuất hành động phục hồi nhẹ thay vì gây áp lực",
+                            "Tăng giá trị thực tiễn cho dashboard và AI insights"
+                        ]
+                    },
+                    "victory-garden": {
+                        emoji: "🌱",
+                        title: "Victory Garden",
+                        description: "Một cơ chế tiến bộ trực quan nơi mỗi thói quen tốt sẽ làm khu vườn tinh thần phát triển thêm từng chút một.",
+                        link: "wellness-goals.html",
+                        details: [
+                            "Tạo động lực mềm thay vì chỉ dùng điểm số",
+                            "Biến tiến trình thành hình ảnh dễ yêu và dễ nhớ",
+                            "Khuyến khích quay lại mỗi ngày để chăm vườn",
+                            "Rất hợp với phong cách product playful nhưng vẫn dịu"
+                        ]
+                    }
+                };
+
+                // Du lieu goi y planner theo trang thai nang luong hien tai.
+                const plannerData = {
+                    low: {
+                        title: "Reset nhẹ cho ngày hơi đuối",
+                        description: "Hôm nay mục tiêu nên thật nhỏ. Điều quan trọng nhất là giảm ma sát và có được một chiến thắng nhỏ.",
+                        actions: [
+                            "Mở Mood Tracker và ghi lại cảm giác cơ thể bằng một câu ngắn",
+                            "Nghe một playlist healing nhẹ trong vài phút",
+                            "Kết thúc bằng một đoạn nhật ký ngắn thay vì danh sách việc dài"
+                        ],
+                        path: "mood-tracker.html",
+                        label: "Mood Tracker"
+                    },
+                    steady: {
+                        title: "Luồng cân bằng cho ngày ổn định",
+                        description: "Bạn đang có đủ năng lượng để duy trì đều đặn, nên đây là lúc phù hợp cho một routine wellness đơn giản nhưng có ý nghĩa.",
+                        actions: [
+                            "Bắt đầu bằng check-in hằng ngày và wellness score",
+                            "Mở AI coach để nhận một gợi ý cá nhân hóa",
+                            "Chốt một thử thách thói quen lành mạnh cho hôm nay"
+                        ],
+                        path: "ai-coach.html",
+                        label: "AI Coach"
+                    },
+                    high: {
+                        title: "Tăng đà trong ngày nhiều năng lượng",
+                        description: "Khi bạn đang có nhiều năng lượng, hãy dùng nó để đào sâu thói quen tốt và lên kế hoạch trước thay vì chỉ phản ứng theo thời điểm.",
+                        actions: [
+                            "Xem Analytics để nhận ra điều gì đang phát huy hiệu quả",
+                            "Đặt mới hoặc cập nhật mục tiêu wellness trong tuần",
+                            "Chọn một challenge giúp bạn tiến thêm một chút"
+                        ],
+                        path: "analytics.html",
+                        label: "Analytics"
+                    },
+                    overwhelmed: {
+                        title: "Hạ quá tải trước tiên",
+                        description: "Đừng cố tối ưu mọi thứ cùng lúc. Bước hữu ích nhất lúc này là làm dịu cơ thể và hạ cường độ cảm xúc.",
+                        actions: [
+                            "Mở chatbot và nói điều đang nặng lòng nhất lúc này",
+                            "Thử một bài therapy hoặc grounding ngắn",
+                            "Chuyển sang thiền ngắn thay vì ép bản thân phải năng suất"
+                        ],
+                        path: "chatbot.html",
+                        label: "AI Chatbot"
+                    }
+                };
+
+                function scrollToSection(id) {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                }
+
+                function showNotification(message) {
+                    const notification = document.getElementById("notification");
+                    notification.innerHTML = `<div class="notification">${message}</div>`;
+                    clearTimeout(window.notificationTimer);
+                    window.notificationTimer = setTimeout(() => {
+                        notification.innerHTML = "";
+                    }, 3200);
+                }
+
+                function openFeatureModal(key) {
+                    const feature = features[key];
+                    if (!feature) return;
+
+                    window.currentFeatureKey = key;
+                    document.getElementById("modalEmoji").textContent = feature.emoji;
+                    document.getElementById("modalTitle").textContent = feature.title;
+                    document.getElementById("modalDescription").textContent = feature.description;
+                    document.getElementById("modalFeatures").innerHTML = feature.details.map((detail) => `<li>${detail}</li>`).join("");
+                    document.getElementById("featureModal").classList.add("active");
+                }
+
+                function closeFeatureModal() {
+                    document.getElementById("featureModal").classList.remove("active");
+                }
+
+                function useFeature() {
+                    const feature = features[window.currentFeatureKey];
+                    if (!feature) return;
+                    window.location.href = feature.link;
+                }
+
+                function openDemoPage(path, label) {
+                    showNotification(`Đang mở ${label} để bạn trải nghiệm nhanh hơn.`);
+                    setTimeout(() => {
+                        window.location.href = path;
+                    }, 450);
+                }
+
+                function setEnergyPlan(energy, button) {
+                    const plan = plannerData[energy];
+                    if (!plan) return;
+
+                    window.currentPlannerPath = plan.path;
+                    window.currentPlannerLabel = plan.label;
+
+                    document.getElementById("plannerTitle").textContent = plan.title;
+                    document.getElementById("plannerDescription").textContent = plan.description;
+                    document.getElementById("plannerList").innerHTML = plan.actions.map((action) => `<li>${action}</li>`).join("");
+                    document.getElementById("plannerButton").textContent = `Mở ${plan.label}`;
+
+                    document.querySelectorAll(".energy-chip").forEach((chip) => chip.classList.remove("active"));
+                    if (button) {
+                        button.classList.add("active");
+                    }
+                }
+
+                function openPlannerSuggestion() {
+                    if (!window.currentPlannerPath || !window.currentPlannerLabel) return;
+                    openDemoPage(window.currentPlannerPath, window.currentPlannerLabel);
+                }
+
+                window.addEventListener("load", () => {
+                    showNotification("Chào mừng bạn đến với MindMate.");
+                });
+
+                window.addEventListener("load", () => {
+                    const defaultChip = document.querySelector('.energy-chip[data-energy="low"]');
+                    setEnergyPlan("low", defaultChip);
+                });
+
+                document.getElementById("featureModal").addEventListener("click", (event) => {
+                    if (event.target.id === "featureModal") {
+                        closeFeatureModal();
+                    }
+                });
+    </script>
+</body>
+</html>
+
+

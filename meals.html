@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Meals</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fa7343 0%, #feca57 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #fa7343; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #fa7343; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #e85427; transform: translateY(-2px); }
+
+        /* Meal Plans Grid */
+        .meal-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .meal-card {
+            background: white; border-radius: 1rem;
+            overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            cursor: pointer; transition: all 0.3s;
+        }
+
+        .meal-card:hover { transform: translateY(-10px); }
+
+        .meal-image {
+            background: linear-gradient(135deg, #fa7343, #feca57);
+            height: 200px; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 5rem;
+        }
+
+        .meal-info {
+            padding: 1.5rem;
+        }
+
+        .meal-info h3 {
+            color: #fa7343; margin-bottom: 0.5rem;
+        }
+
+        .meal-info p {
+            color: #666; font-size: 0.9rem;
+            margin-bottom: 1rem; line-height: 1.6;
+        }
+
+        .meal-stats {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1rem; margin: 1rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .stat {
+            text-align: center;
+            color: #fa7343; font-weight: 600;
+        }
+
+        .stat small { color: #999; }
+
+        .meal-btn {
+            background: linear-gradient(135deg, #fa7343, #feca57);
+            color: white; border: none; padding: 0.8rem;
+            border-radius: 0.5rem; cursor: pointer;
+            width: 100%; font-weight: 600; transition: all 0.3s;
+        }
+
+        .meal-btn:hover { transform: translateY(-2px); }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white; padding: 2.5rem;
+            border-radius: 1.5rem; max-width: 700px;
+            width: 90%; max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            background: #f0f0f0; border: none;
+            font-size: 1.5rem; cursor: pointer;
+            width: 40px; height: 40px; border-radius: 50%;
+        }
+
+        .recipe-section {
+            margin: 1.5rem 0; padding: 1rem;
+            background: #f9f9f9; border-radius: 0.8rem;
+        }
+
+        .recipe-section h4 {
+            color: #fa7343; margin-bottom: 0.8rem;
+        }
+
+        .recipe-section li {
+            margin-left: 1.5rem; color: #666;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .meal-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🍽️</span>
+                <h1>Meal Plans</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <h2 style="color: white; margin-bottom: 2rem;">🥗 Các Kế Hoạch Ăn Uống Khỏe Mạnh</h2>
+
+        <div class="meal-grid">
+            <div class="meal-card" onclick="openMeal('breakfasts')">
+                <div class="meal-image">🥣</div>
+                <div class="meal-info">
+                    <h3>🌅 Bữa Sáng Khỏe</h3>
+                    <p>Các lựa chọn bữa sáng giàu protein để bắt đầu ngày mới năng động.</p>
+                    <div class="meal-stats">
+                        <div class="stat">📊 5+ Công Thức<br/><small>Lựa Chọn</small></div>
+                        <div class="stat">⏱️ 10-20 phút<br/><small>Thời Gian</small></div>
+                    </div>
+                    <button class="meal-btn">📖 Xem Công Thức</button>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="openMeal('lunches')">
+                <div class="meal-image">🥙</div>
+                <div class="meal-info">
+                    <h3>🌤️ Bữa Trưa Cân Bằng</h3>
+                    <p>Những bữa trưa cân bằng tốt để duy trì năng lượng buổi chiều.</p>
+                    <div class="meal-stats">
+                        <div class="stat">📊 6+ Công Thức<br/><small>Lựa Chọn</small></div>
+                        <div class="stat">⏱️ 20-30 phút<br/><small>Thời Gian</small></div>
+                    </div>
+                    <button class="meal-btn">📖 Xem Công Thức</button>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="openMeal('dinners')">
+                <div class="meal-image">🍲</div>
+                <div class="meal-info">
+                    <h3>🌙 Bữa Tối Nhẹ</h3>
+                    <p>Các bữa tối nhẹ nhàng dễ tiêu hóa trước khi ngủ.</p>
+                    <div class="meal-stats">
+                        <div class="stat">📊 5+ Công Thức<br/><small>Lựa Chọn</small></div>
+                        <div class="stat">⏱️ 25-35 phút<br/><small>Thời Gian</small></div>
+                    </div>
+                    <button class="meal-btn">📖 Xem Công Thức</button>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="openMeal('snacks')">
+                <div class="meal-image">🥗</div>
+                <div class="meal-info">
+                    <h3>🌰 Đồ Ăn Nhẹ Lành</h3>
+                    <p>Những món ăn nhẹ lành mạnh giữa bữa để tăng cường sức khỏe.</p>
+                    <div class="meal-stats">
+                        <div class="stat">📊 8+ Công Thức<br/><small>Lựa Chọn</small></div>
+                        <div class="stat">⏱️ 5-15 phút<br/><small>Thời Gian</small></div>
+                    </div>
+                    <button class="meal-btn">📖 Xem Công Thức</button>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="openMeal('smoothies')">
+                <div class="meal-image">🥤</div>
+                <div class="meal-info">
+                    <h3>🍓 Sinh Tố Tươi</h3>
+                    <p>Các loại sinh tố giàu vitamin và chất dinh dưỡng.</p>
+                    <div class="meal-stats">
+                        <div class="stat">📊 10+ Công Thức<br/><small>Lựa Chọn</small></div>
+                        <div class="stat">⏱️ 5-10 phút<br/><small>Thời Gian</small></div>
+                    </div>
+                    <button class="meal-btn">📖 Xem Công Thức</button>
+                </div>
+            </div>
+
+            <div class="meal-card" onclick="openMeal('weekly')">
+                <div class="meal-image">📅</div>
+                <div class="meal-info">
+                    <h3>📋 Kế Hoạch Tuần</h3>
+                    <p>Kế hoạch ăn uống đầy đủ cho cả tuần để giữ sức khỏe.</p>
+                    <div class="meal-stats">
+                        <div class="stat">📊 7 Ngày<br/><small>Lựa Chọn</small></div>
+                        <div class="stat">✅ Cân Bằng<br/><small>Dinh Dưỡng</small></div>
+                    </div>
+                    <button class="meal-btn">📖 Xem Kế Hoạch</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal Details Modal -->
+    <div class="modal" id="mealModal">
+        <button class="modal-close" onclick="closeMeal()">✕</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const meals = {
+            breakfasts: {
+                title: '🌅 Bữa Sáng Khỏe',
+                recipes: [
+                    {
+                        name: '🥣 Yến Mạch Việt Quất',
+                        calories: '320 kcal',
+                        ingredients: ['1 cốc yến mạch', '1 cốc sữa', '50g việt quất tươi', '1 thìa mật ong'],
+                        instructions: ['Nấu yến mạch với sữa trong 5 phút', 'Cho việt quất vào và trộn nhẹ', 'Rưới mật ong lên trên']
+                    },
+                    {
+                        name: '🥚 Trứng Scrambled Lành',
+                        calories: '280 kcal',
+                        ingredients: ['2 trứng', '1 lát bánh mì nâu', 'Rau spinach', 'Cà chua'],
+                        instructions: ['Xào trứng với dầu oliu', 'Thêm spinach vào', 'Phục vụ với bánh mì nâu']
+                    }
+                ]
+            },
+            lunches: {
+                title: '🌤️ Bữa Trưa Cân Bằng',
+                recipes: [
+                    {
+                        name: '🥗 Salad Gà Tươi',
+                        calories: '420 kcal',
+                        ingredients: ['150g thịt gà nướng', 'Rau sống hỗn hợp', 'Cà chua', 'Dầu oliu', 'Chanh'],
+                        instructions: ['Nướng thịt gà rồi cắt lát', 'Trộn rau sống với dầu oliu', 'Thêm gà vào và nêm chanh']
+                    }
+                ]
+            },
+            dinners: {
+                title: '🌙 Bữa Tối Nhẹ',
+                recipes: [
+                    {
+                        name: '🐟 Cá Nấu Hơi',
+                        calories: '380 kcal',
+                        ingredients: ['150g cá', 'Rau cải', 'Gừng', 'Tương'],
+                        instructions: ['Nấu cá qua hơi', 'Thêm rau cải', 'Rưới nước tương nhẹ']
+                    }
+                ]
+            },
+            snacks: {
+                title: '🌰 Đồ Ăn Nhẹ Lành',
+                recipes: [
+                    {
+                        name: '🥜 Hạnh Nhân Rang',
+                        calories: '180 kcal',
+                        ingredients: ['100g hạnh nhân', 'Muối Himalaya'],
+                        instructions: ['Rang hạnh nhân ở lửa nhỏ 10 phút', 'Rắc muối nhẹ', 'Để nguội rồi ăn']
+                    }
+                ]
+            },
+            smoothies: {
+                title: '🍓 Sinh Tố Tươi',
+                recipes: [
+                    {
+                        name: '🍌 Sinh Tố Chuối',
+                        calories: '240 kcal',
+                        ingredients: ['1 chuối', '200ml sữa', '100g sữa chua', 'Mật ong'],
+                        instructions: ['Cắt chuối thành miếng', 'Cho vào máy xay', 'Thêm sữa và xay nhuyễn']
+                    }
+                ]
+            },
+            weekly: {
+                title: '📋 Kế Hoạch Tuần',
+                recipes: [
+                    {
+                        name: 'Thứ Hai',
+                        calories: '1800-2000 kcal',
+                        ingredients: ['Sáng: Yến mạch', 'Trưa: Gà nướng', 'Tối: Cá Hơi', 'Ăn nhẹ: Hạnh Nhân'],
+                        instructions: ['Tuân thủ các bữa ăn theo danh sách', 'Uống 8 cốc nước mỗi ngày', 'Ăn theo khẩu phần cân bằng']
+                    }
+                ]
+            }
+        };
+
+        function openMeal(key) {
+            const meal = meals[key];
+            const recipesHTML = meal.recipes.map(recipe => `
+                <div class="recipe-section">
+                    <h4>${recipe.name}</h4>
+                    <strong style="color: #fa7343;">📊 Calo: ${recipe.calories}</strong>
+                    <h5 style="margin-top: 0.8rem; color: #666;">Nguyên Liệu:</h5>
+                    <ul>
+                        ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+                    </ul>
+                    <h5 style="margin-top: 0.8rem; color: #666;">Hướng Dẫn:</h5>
+                    <ol style="margin-left: 1.5rem;">
+                        ${recipe.instructions.map(instr => `<li style="color: #666; line-height: 1.8;">${instr}</li>`).join('')}
+                    </ol>
+                </div>
+            `).join('');
+
+            const modalContent = `
+                <h2 style="color: #fa7343; margin-bottom: 1.5rem;">${meal.title}</h2>
+                ${recipesHTML}
+                <div style="background: #fff3cd; padding: 1rem; border-radius: 0.8rem; margin-top: 1.5rem;">
+                    <h4 style="color: #ff9800; margin-bottom: 0.5rem;">💡 Mẹo Dinh Dưỡng</h4>
+                    <ul style="margin-left: 1.5rem; color: #666;">
+                        <li>Ăn những loại thực phẩm đa dạng để nhận đủ chất dinh dưỡng</li>
+                        <li>Chuẩn bị bữa ăn trước để tiết kiệm thời gian</li>
+                        <li>Uống đủ nước trong suốt ngày</li>
+                        <li>Hạn chế đồ ăn nhanh và đồ ngọt</li>
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = modalContent;
+            document.getElementById('mealModal').classList.add('active');
+        }
+
+        function closeMeal() {
+            document.getElementById('mealModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

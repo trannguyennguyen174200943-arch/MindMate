@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - AI Chatbot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-title h1 {
+            color: #667eea;
+            font-size: 2rem;
+        }
+
+        .emoji {
+            font-size: 2.5rem;
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            word-wrap: break-word;
+        }
+
+        .message.ai .message-content {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input-area input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .chat-input-area button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .chat-input-area button:hover {
+            background: #5568d3;
+        }
+
+        /* Quick Responses */
+        .quick-responses {
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-responses h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .response-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .response-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .response-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 500px;
+            }
+
+            .message-content {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">💬</span>
+                <h1>AI Chatbot 24/7</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-content">
+                        👋 Xin chào! Tôi là AI Wellness Assistant. Tôi sẵn sàng giúp bạn 24/7. Bạn cảm thấy như thế nào hôm nay?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Nhập tin nhắn của bạn..."
+                    onkeypress="if(event.key === 'Enter') sendMessage()"
+                />
+                <button onclick="sendMessage()">Gửi</button>
+            </div>
+        </div>
+
+        <div class="quick-responses">
+            <h3>🎯 Câu hỏi thường gặp:</h3>
+            <div class="response-grid">
+                <button class="response-btn" onclick="quickResponse('Tôi đang cảm thấy lo lắng')">Tôi lo lắng</button>
+                <button class="response-btn" onclick="quickResponse('Giúp tôi giảm stress')">Giảm stress</button>
+                <button class="response-btn" onclick="quickResponse('Tôi có vấn đề về giấc ngủ')">Vấn đề ngủ</button>
+                <button class="response-btn" onclick="quickResponse('Gợi ý bài thiền định')">Thiền định</button>
+                <button class="response-btn" onclick="quickResponse('Làm sao tôi có thể cải thiện sức khỏe')">Cải thiện sức khỏe</button>
+                <button class="response-btn" onclick="quickResponse('Tôi cần lời khuyên')">Lời khuyên</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const responses = {
+            'tôi đang cảm thấy lo lắng': 'Tôi hiểu bạn cảm thấy lo lắng. Hãy thử bài tập hô hấp 4-7-8: hít vào 4 nhịp, giữ 7 nhịp, thở ra 8 nhịp. Điều này giúp bình tĩnh hệ thần kinh. Hoặc bạn muốn nghe một bài thiền định không?',
+            'giúp tôi giảm stress': 'Để giảm stress, tôi gợi ý:\n1. Tập thể dục 30 phút\n2. Thiền định 10 phút\n3. Nghe nhạc thư giãn\n4. Viết nhật ký\n5. Nói chuyện với bạn bè\nBạn muốn thử cái nào trước?',
+            'tôi có vấn đề về giấc ngủ': 'Để cải thiện giấc ngủ:\n1. Ngủ đúng giờ (11 tối - 7 sáng)\n2. Tránh caffeine sau 2 chiều\n3. Tập thể dục vào buổi sáng\n4. Nghe nhạc sleep\n5. Duy trì phòng tối và mát\nCó cần trợ giúp thêm không?',
+            'gợi ý bài thiền định': 'Tôi gợi ý:\n- Thiền Mindfulness (10 phút) - Tập trung vào hơi thở\n- Body Scan (15 phút) - Quét từ đầu đến chân\n- Loving-kindness (20 phút) - Tình yêu thương\nBạn muốn bắt đầu với bài nào?',
+            'làm sao tôi có thể cải thiện sức khỏe': 'Cách cải thiện sức khỏe toàn diện:\n1. Tập thể dục 5 ngày/tuần\n2. Ăn uống lành mạnh\n3. Ngủ 7-8 giờ/ngày\n4. Giảm căng thẳng\n5. Kết nối xã hội\n6. Thiền định/yoga\nBạn muốn theo dõi bất kỳ điều nào?',
+            'tôi cần lời khuyên': 'Tôi sẵn sàng giúp! Bạn có thể:\n- Chia sẻ vấn đề của bạn\n- Nói về cảm xúc hiện tại\n- Hỏi về bất kỳ chủ đề sức khỏe\n- Yêu cầu gợi ý hoạt động\nHãy bắt đầu bằng cách cho tôi biết bạn đang trải qua điều gì?'
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Simulate AI response
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, 'ai');
+            }, 500);
+        }
+
+        function quickResponse(message) {
+            addMessage(message, 'user');
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, 'ai');
+            }, 500);
+        }
+
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            for (let key in responses) {
+                if (lowerMessage.includes(key)) {
+                    return responses[key];
+                }
+            }
+
+            // Default responses
+            const defaults = [
+                'Đó là một điểm tốt! Bạn có thể chi tiết hơn không?',
+                'Tôi hiểu. Hãy cho tôi biết cách tôi có thể giúp.',
+                'Đó thật là thú vị. Bạn đã cố gắng gì để giải quyết điều này?',
+                'Cảm ơn bạn đã chia sẻ. Tôi ở đây để hỗ trợ bạn.',
+                'Bạn muốn thử một bài tập hoặc luyện tập không?'
+            ];
+
+            return defaults[Math.floor(Math.random() * defaults.length)];
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+            
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Focus input on load
+        window.addEventListener('load', () => {
+            document.getElementById('userInput').focus();
+        });
+    </script>
+</body>
+</html>

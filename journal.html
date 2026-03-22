@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Digital Journal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #f5576c; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #f5576c; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #d63447; transform: translateY(-2px); }
+
+        /* Tabs */
+        .tabs {
+            display: flex; gap: 1rem; margin-bottom: 2rem;
+            background: white; padding: 1rem; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem; border: none;
+            cursor: pointer; font-weight: 600;
+            background: #f0f0f0; color: #666;
+            border-radius: 0.5rem; transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        /* Write Journal */
+        .write-section {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block; margin-bottom: 0.5rem;
+            color: #f5576c; font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.8rem;
+            border: 2px solid #e0e0e0; border-radius: 0.5rem;
+            font-size: 1rem; transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245,87,108,0.1);
+        }
+
+        .form-group textarea {
+            width: 100%; padding: 1rem;
+            border: 2px solid #e0e0e0; border-radius: 0.5rem;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1rem; resize: vertical;
+            min-height: 250px; transition: all 0.3s;
+        }
+
+        .form-group textarea:focus {
+            outline: none; border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245,87,108,0.1);
+        }
+
+        .emotion-selector {
+            display: grid; grid-template-columns: repeat(6, 1fr);
+            gap: 1rem; margin-top: 1rem;
+        }
+
+        .emotion-btn {
+            padding: 1rem; border: 2px solid #e0e0e0;
+            border-radius: 0.8rem; cursor: pointer;
+            text-align: center; transition: all 0.3s;
+        }
+
+        .emotion-btn:hover { border-color: #f5576c; }
+
+        .emotion-btn.selected {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white; border-color: transparent;
+        }
+
+        .button-group {
+            display: flex; gap: 1rem;
+        }
+
+        .btn {
+            flex: 1; padding: 1rem; border: none;
+            border-radius: 0.8rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(245,87,108,0.3); }
+
+        .btn-clear {
+            background: #f0f0f0; color: #666;
+        }
+
+        .btn-clear:hover { background: #e0e0e0; }
+
+        /* Journal Entries */
+        .entries-section {
+            display: none;
+        }
+
+        .entries-section.active {
+            display: block;
+        }
+
+        .journal-entry {
+            background: white; padding: 2rem;
+            border-radius: 1rem; margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 4px solid #f5576c;
+        }
+
+        .entry-header {
+            display: flex; justify-content: space-between;
+            align-items: start; margin-bottom: 1rem;
+        }
+
+        .entry-date {
+            color: #f5576c; font-weight: 600;
+        }
+
+        .entry-emotion {
+            font-size: 1.5rem;
+        }
+
+        .entry-content {
+            color: #666; line-height: 1.8;
+            margin-bottom: 1rem; white-space: pre-wrap;
+        }
+
+        .entry-tags {
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+        }
+
+        .tag {
+            background: #f5576c; color: white;
+            padding: 0.3rem 0.8rem; border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .delete-btn {
+            background: #f0f0f0; border: none;
+            padding: 0.5rem 1rem; border-radius: 0.4rem;
+            cursor: pointer; color: #f5576c;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover { background: #e0e0e0; }
+
+        .success-msg {
+            display: none; background: #4caf50; color: white;
+            padding: 1rem; border-radius: 0.8rem;
+            margin-bottom: 1.5rem; text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .success-msg.show { display: block; }
+
+        .empty-state {
+            text-align: center; padding: 3rem;
+            color: white;
+        }
+
+        .empty-state .emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .emotion-selector { grid-template-columns: repeat(3, 1fr); }
+            .entry-header { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">📔</span>
+                <h1>Digital Journal</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('write')">✍️ Viết Nhật Ký</button>
+            <button class="tab" onclick="switchTab('entries')">📖 Các Mục Nhập</button>
+        </div>
+
+        <!-- Write Section -->
+        <div class="write-section" id="writeTab">
+            <div class="success-msg" id="successMsg">✅ Nhật ký đã được lưu thành công!</div>
+
+            <h2 style="color: #f5576c; margin-bottom: 1.5rem;">📝 Viết Nhật Ký Của Bạn</h2>
+
+            <form id="journalForm">
+                <div class="form-group">
+                    <label>📅 Ngày (Mặc định là hôm nay)</label>
+                    <input type="date" id="entryDate">
+                </div>
+
+                <div class="form-group">
+                    <label>😊 Cảm Xúc Ngày Hôm Nay</label>
+                    <div class="emotion-selector">
+                        <button type="button" class="emotion-btn" onclick="selectEmotion('😢')">😢<br/>Buồn</button>
+                        <button type="button" class="emotion-btn" onclick="selectEmotion('😟')">😟<br/>Lo Lắng</button>
+                        <button type="button" class="emotion-btn" onclick="selectEmotion('😐')">😐<br/>Bình Thường</button>
+                        <button type="button" class="emotion-btn" onclick="selectEmotion('😊')">😊<br/>Vui</button>
+                        <button type="button" class="emotion-btn" onclick="selectEmotion('😄')">😄<br/>Rất Vui</button>
+                        <button type="button" class="emotion-btn" onclick="selectEmotion('😍')">😍<br/>Tình Yêu</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🏷️ Thẻ (Cách nhau bằng dấu phẩy)</label>
+                    <input type="text" id="entryTags" placeholder="ví dụ: công việc, tình yêu, sức khỏe">
+                </div>
+
+                <div class="form-group">
+                    <label>✍️ Viết Nhật Ký Của Bạn</label>
+                    <textarea id="entryContent" placeholder="Hôm nay bạn đã cảm thấy như thế nào? Điều gì khiến bạn hạnh phúc hoặc buồn? Hãy chia sẻ suy nghĩ và cảm xúc của bạn..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-save" onclick="saveEntry()">💾 Lưu Nhật Ký</button>
+                    <button type="reset" class="btn btn-clear">🔄 Xóa</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Entries Section -->
+        <div class="entries-section" id="entriesTab">
+            <h2 style="color: white; margin-bottom: 1.5rem;">📖 Tất Cả Nhật Ký</h2>
+            <div id="entriesList"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedEmotion = '';
+
+        function selectEmotion(emoji) {
+            selectedEmotion = emoji;
+            document.querySelectorAll('.emotion-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.textContent.includes(emoji)) btn.classList.add('selected');
+            });
+        }
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.getElementById('writeTab').style.display = 'none';
+            document.getElementById('entriesTab').style.display = 'none';
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+            // Show selected tab and mark as active
+            if (tabName === 'write') {
+                document.getElementById('writeTab').style.display = 'block';
+                document.querySelectorAll('.tab')[0].classList.add('active');
+            } else {
+                document.getElementById('entriesTab').classList.add('active');
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                loadEntries();
+            }
+        }
+
+        function saveEntry() {
+            const content = document.getElementById('entryContent').value.trim();
+            
+            if (!content || !selectedEmotion) {
+                alert('⚠️ Vui lòng viết nội dung và chọn cảm xúc!');
+                return;
+            }
+
+            const date = document.getElementById('entryDate').value || new Date().toISOString().split('T')[0];
+            const tags = document.getElementById('entryTags').value
+                .split(',')
+                .map(tag => tag.trim())
+                .filter(tag => tag);
+
+            const entry = {
+                id: Date.now(),
+                date: new Date(date).toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+                emotion: selectedEmotion,
+                content,
+                tags,
+                created: new Date().toLocaleTimeString('vi-VN')
+            };
+
+            // Save to localStorage
+            const entries = JSON.parse(localStorage.getItem('journalEntries') || '[]');
+            entries.unshift(entry);
+            localStorage.setItem('journalEntries', JSON.stringify(entries));
+
+            // Show success message
+            const successMsg = document.getElementById('successMsg');
+            successMsg.classList.add('show');
+            setTimeout(() => successMsg.classList.remove('show'), 3000);
+
+            // Reset form
+            document.getElementById('journalForm').reset();
+            selectedEmotion = '';
+            document.querySelectorAll('.emotion-btn').forEach(btn => btn.classList.remove('selected'));
+            
+            // Set today's date as default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('entryDate').value = today;
+        }
+
+        function loadEntries() {
+            const entries = JSON.parse(localStorage.getItem('journalEntries') || '[]');
+            const entriesList = document.getElementById('entriesList');
+            
+            if (entries.length === 0) {
+                entriesList.innerHTML = `
+                    <div class="empty-state" style="background: rgba(255,255,255,0.1); border-radius: 1rem; padding: 3rem;">
+                        <div class="emoji">📝</div>
+                        <h2 style="margin-bottom: 0.5rem;">Chưa có nhật ký nào</h2>
+                        <p>Bắt đầu viết nhật ký đầu tiên của bạn ngay bây giờ!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            entriesList.innerHTML = entries.map(entry => `
+                <div class="journal-entry">
+                    <div class="entry-header">
+                        <div>
+                            <div class="entry-date">📅 ${entry.date}</div>
+                            <small style="color: #999;">${entry.created}</small>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <span class="entry-emotion">${entry.emotion}</span>
+                            <button class="delete-btn" onclick="deleteEntry(${entry.id})">🗑️</button>
+                        </div>
+                    </div>
+                    <div class="entry-content">${entry.content}</div>
+                    ${entry.tags.length > 0 ? `
+                        <div class="entry-tags">
+                            ${entry.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function deleteEntry(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa nhật ký này?')) {
+                const entries = JSON.parse(localStorage.getItem('journalEntries') || '[]');
+                const filtered = entries.filter(e => e.id !== id);
+                localStorage.setItem('journalEntries', JSON.stringify(filtered));
+                loadEntries();
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('entryDate').value = today;
+        });
+    </script>
+</body>
+</html>

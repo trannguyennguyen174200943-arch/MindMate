@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Music Therapy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #fa709a; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #fa709a; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #e85885; transform: translateY(-2px); }
+
+        /* Playlists Grid */
+        .playlist-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .playlist-card {
+            background: white; border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden; cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .playlist-cover {
+            width: 100%; height: 200px;
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem;
+        }
+
+        .playlist-info {
+            padding: 1.5rem;
+        }
+
+        .playlist-info h3 {
+            color: #fa709a; margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .playlist-info p {
+            color: #666; font-size: 0.9rem;
+            margin-bottom: 1rem; line-height: 1.5;
+        }
+
+        .playlist-stats {
+            display: flex; justify-content: space-between;
+            padding-top: 1rem; border-top: 1px solid #e0e0e0;
+            color: #999; font-size: 0.85rem;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white; border: none; padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem; cursor: pointer;
+            font-weight: 600; margin-top: 1rem;
+            width: 100%; transition: all 0.3s;
+        }
+
+        .play-btn:hover { transform: translateY(-2px); }
+
+        /* Player */
+        .player-modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+
+        .player-modal.active { display: flex; }
+
+        .player-content {
+            background: white; padding: 3rem;
+            border-radius: 1.5rem; max-width: 600px;
+            width: 90%; text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .player-close {
+            position: absolute; top: 2rem; right: 2rem;
+            background: rgba(255,255,255,0.9); border: none;
+            font-size: 2rem; cursor: pointer;
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .player-close:hover { background: white; }
+
+        .player-cover {
+            font-size: 5rem; margin: 2rem 0;
+        }
+
+        .player-title {
+            color: #fa709a; font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-info {
+            color: #666; margin-bottom: 2rem;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 1.5rem 0;
+            background: #f0f0f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            height: 40px;
+        }
+
+        .song-list {
+            text-align: left; margin: 2rem 0;
+            background: #f9f9f9; padding: 1.5rem;
+            border-radius: 0.8rem; max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .song-item {
+            padding: 0.8rem; border-bottom: 1px solid #e0e0e0;
+            display: flex; align-items: center; gap: 1rem;
+            color: #666; cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .song-item:hover {
+            background: white;
+            color: #fa709a;
+        }
+
+        .song-item:last-child { border-bottom: none; }
+
+        .player-controls {
+            display: flex; justify-content: center;
+            gap: 1rem; margin: 2rem 0;
+        }
+
+        .player-btn {
+            background: #fa709a; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .player-btn:hover { background: #e85885; transform: translateY(-2px); }
+
+        .player-btn.secondary {
+            background: #e0e0e0; color: #666;
+        }
+
+        .player-btn.secondary:hover { background: #d0d0d0; }
+
+        @media (max-width: 600px) {
+            .playlist-grid { grid-template-columns: 1fr; }
+            .player-content { width: 95%; padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🎵</span>
+                <h1>Music Therapy</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <h2 style="color: white; margin-bottom: 2rem;">🎶 Tập Hợp Nhạc Liệu Pháp</h2>
+
+        <div class="playlist-grid">
+            <div class="playlist-card" onclick="playPlaylist('relax')">
+                <div class="playlist-cover">😴</div>
+                <div class="playlist-info">
+                    <h3>🌙 Thư Giãn & Ngủ</h3>
+                    <p>Nhạc ambient nhẹ nhàng giúp bạn thư giãn và ngủ sâu hơn.</p>
+                    <div class="playlist-stats">
+                        <span>🎵 15 bài</span>
+                        <span>⏱️ 2h 45m</span>
+                    </div>
+                    <button class="play-btn">▶️ Phát Ngay</button>
+                </div>
+            </div>
+
+            <div class="playlist-card" onclick="playPlaylist('focus')">
+                <div class="playlist-cover">🧠</div>
+                <div class="playlist-info">
+                    <h3>⚡ Tập Trung & Năng Suất</h3>
+                    <p>Nhạc cơ học tối ưu để tăng sự tập trung và năng suất.</p>
+                    <div class="playlist-stats">
+                        <span>🎵 20 bài</span>
+                        <span>⏱️ 3h 30m</span>
+                    </div>
+                    <button class="play-btn">▶️ Phát Ngay</button>
+                </div>
+            </div>
+
+            <div class="playlist-card" onclick="playPlaylist('energy')">
+                <div class="playlist-cover">💪</div>
+                <div class="playlist-info">
+                    <h3>🔥 Tập Luyện & Năng Lượng</h3>
+                    <p>Nhạc sôi động để tăng cường động lực tập thể dục.</p>
+                    <div class="playlist-stats">
+                        <span>🎵 25 bài</span>
+                        <span>⏱️ 2h 15m</span>
+                    </div>
+                    <button class="play-btn">▶️ Phát Ngay</button>
+                </div>
+            </div>
+
+            <div class="playlist-card" onclick="playPlaylist('meditation')">
+                <div class="playlist-cover">🧘</div>
+                <div class="playlist-info">
+                    <h3>🌬️ Thiền Định & Yoga</h3>
+                    <p>Âm thanh thiên nhiên và âm thanh định tĩnh cho thiền định.</p>
+                    <div class="playlist-stats">
+                        <span>🎵 18 bài</span>
+                        <span>⏱️ 3h 00m</span>
+                    </div>
+                    <button class="play-btn">▶️ Phát Ngay</button>
+                </div>
+            </div>
+
+            <div class="playlist-card" onclick="playPlaylist('nature')">
+                <div class="playlist-cover">🌳</div>
+                <div class="playlist-info">
+                    <h3>🌿 Âm Thanh Thiên Nhiên</h3>
+                    <p>Âm thanh của mưa, sóng, chim hót và rừng mưa.</p>
+                    <div class="playlist-stats">
+                        <span>🎵 12 bài</span>
+                        <span>⏱️ 4h 30m</span>
+                    </div>
+                    <button class="play-btn">▶️ Phát Ngay</button>
+                </div>
+            </div>
+
+            <div class="playlist-card" onclick="playPlaylist('happy')">
+                <div class="playlist-cover">😄</div>
+                <div class="playlist-info">
+                    <h3>🎉 Tích Cực & Hạnh Phúc</h3>
+                    <p>Nhạc vui vẻ để nâng cao tâm trạng và tinh thần.</p>
+                    <div class="playlist-stats">
+                        <span>🎵 30 bài</span>
+                        <span>⏱️ 2h 50m</span>
+                    </div>
+                    <button class="play-btn">▶️ Phát Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="player-modal" id="playerModal">
+        <button class="player-close" onclick="closePlayer()">✕</button>
+        <div class="player-content">
+            <div class="player-cover" id="playerCover">🎵</div>
+            <h2 class="player-title" id="playerTitle">Playlist</h2>
+            <p class="player-info" id="playerInfo">Đang phát...</p>
+
+            <!-- Audio Player -->
+            <div class="audio-player">
+                <audio id="audioPlayer" controls>
+                    <source id="audioSource" src="" type="audio/mpeg">
+                    Trình duyệt của bạn không hỗ trợ thẻ audio.
+                </audio>
+            </div>
+
+            <div class="song-list" id="songList"></div>
+
+            <div class="player-controls">
+                <button class="player-btn secondary" onclick="closePlayer()">⏹️ Dừng</button>
+            </div>
+
+            <small style="color: #999;">
+                💡 Sử dụng các điều khiển audio ở trên để phát/tạm dừng/điều chỉnh âm lượng
+            </small>
+        </div>
+    </div>
+
+    <script>
+        // Các URL âm thanh thử nghiệm (sử dụng âm thanh công cộng miễn phí)
+        const audioSources = {
+            relax: {
+                title: '🌙 Thư Giãn & Ngủ',
+                cover: '😴',
+                info: '15 bài - 2h 45m',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+                songs: [
+                    '🎵 Ambient Dreams - Erik Satie',
+                    '🎵 Peaceful Piano - Ludovico Einaudi',
+                    '🎵 Sleep Sound - Max Richter',
+                    '🎵 Calm Waters - Ólafur Arnalds',
+                    '🎵 Night Sky - Nils Frahm'
+                ]
+            },
+            focus: {
+                title: '⚡ Tập Trung & Năng Suất',
+                cover: '🧠',
+                info: '20 bài - 3h 30m',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+                songs: [
+                    '🎵 Deep Focus - Binaural Beats',
+                    '🎵 Concentration Flow - Brian Eno',
+                    '🎵 Study Session - Classical for Work',
+                    '🎵 Alpha Waves - Productivity Mix',
+                    '🎵 Work Mode - Instrumental Beats'
+                ]
+            },
+            energy: {
+                title: '🔥 Tập Luyện & Năng Lượng',
+                cover: '💪',
+                info: '25 bài - 2h 15m',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+                songs: [
+                    '🎵 Workout Beats - EDM Mix',
+                    '🎵 Pump It Up - High Energy',
+                    '🎵 Power Hour - Motivational Music',
+                    '🎵 Run Time - Fast Paced',
+                    '🎵 Gym Session - Hip Hop Mix'
+                ]
+            },
+            meditation: {
+                title: '🧘 Thiền Định & Yoga',
+                cover: '🧘',
+                info: '18 bài - 3h 00m',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+                songs: [
+                    '🎵 Zen Meditation - Healing Sounds',
+                    '🎵 Yoga Flow - Ambient Music',
+                    '🎵 Inner Peace - Chakra Balance',
+                    '🎵 Mantra - Sacred Chants',
+                    '🎵 Mindfulness - Guided Rest'
+                ]
+            },
+            nature: {
+                title: '🌿 Âm Thanh Thiên Nhiên',
+                cover: '🌳',
+                info: '12 bài - 4h 30m',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+                songs: [
+                    '🎵 Rain Sounds - Thunderstorm',
+                    '🎵 Ocean Waves - Beach Waves',
+                    '🎵 Forest Birds - Morning Chorus',
+                    '🎵 Waterfall - Nature Stream',
+                    '🎵 Wind Chimes - Calm Breeze'
+                ]
+            },
+            happy: {
+                title: '😄 Tích Cực & Hạnh Phúc',
+                cover: '😄',
+                info: '30 bài - 2h 50m',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+                songs: [
+                    '🎵 Uplifting Day - Pop Feel Good',
+                    '🎵 Sunny Vibes - Happy Indie',
+                    '🎵 Dance Party - Joyful Mix',
+                    '🎵 Smile Bright - Positive Beats',
+                    '🎵 Good Mood - Fun Party Mix'
+                ]
+            }
+        };
+
+        function playPlaylist(key) {
+            const playlist = audioSources[key];
+            if (!playlist) return;
+
+            document.getElementById('playerCover').textContent = playlist.cover;
+            document.getElementById('playerTitle').textContent = playlist.title;
+            document.getElementById('playerInfo').textContent = playlist.info;
+            
+            // Đặt nguồn audio
+            document.getElementById('audioSource').src = playlist.url;
+            const audio = document.getElementById('audioPlayer');
+            audio.load();
+            audio.play();
+            
+            // Hiển thị danh sách bài hát
+            document.getElementById('songList').innerHTML = playlist.songs
+                .map(song => `<div class="song-item">▶️ ${song}</div>`)
+                .join('');
+            
+            // Hiển thị player
+            document.getElementById('playerModal').classList.add('active');
+        }
+
+        function closePlayer() {
+            const audio = document.getElementById('audioPlayer');
+            audio.pause();
+            document.getElementById('playerModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

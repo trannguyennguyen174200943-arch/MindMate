@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Wellness Challenge</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        header {
+            background: white; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header-title { display: flex; align-items: center; gap: 1rem; }
+        .header-title h1 { color: #f5576c; font-size: 2rem; }
+        .emoji { font-size: 2.5rem; }
+        .back-btn {
+            background: #f5576c; color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 0.5rem;
+            cursor: pointer; font-weight: 600; transition: all 0.3s;
+        }
+        .back-btn:hover { background: #e63e54; transform: translateY(-2px); }
+
+        .challenge-container {
+            background: white; padding: 2rem;
+            border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .challenges-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .challenge-card {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white; padding: 1.5rem;
+            border-radius: 1rem; position: relative;
+            overflow: hidden; transition: all 0.3s;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute; top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .challenge-content {
+            position: relative; z-index: 2;
+        }
+
+        .challenge-emoji {
+            font-size: 2.5rem; margin-bottom: 0.5rem;
+        }
+
+        .challenge-title {
+            font-size: 1.3rem; font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-desc {
+            font-size: 0.95rem; margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .challenge-reward {
+            background: rgba(255,255,255,0.2); padding: 0.8rem;
+            border-radius: 0.5rem; margin-bottom: 1rem;
+            text-align: center; font-weight: 600;
+        }
+
+        .progress-mini {
+            height: 6px; background: rgba(255,255,255,0.3);
+            border-radius: 3px; margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+
+        .progress-mini-fill {
+            height: 100%; background: rgba(255,255,255,0.8);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.85rem; margin-bottom: 1rem;
+        }
+
+        .btn-join {
+            background: white; color: #f5576c;
+            border: none; padding: 0.7rem 1.2rem;
+            border-radius: 0.5rem; cursor: pointer;
+            font-weight: 600; width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-join:hover { transform: scale(1.02); }
+
+        .btn-join.joined {
+            background: #ffe0e6; color: #f5576c;
+        }
+
+        .leaderboard {
+            background: #f9f9f9; padding: 2rem;
+            border-radius: 1rem; margin-top: 2rem;
+        }
+
+        .leaderboard h2 {
+            color: #f5576c; margin-bottom: 1.5rem;
+        }
+
+        .leaderboard-item {
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank {
+            font-size: 1.5rem; font-weight: 700;
+            color: #f5576c; min-width: 40px;
+        }
+
+        .user-info {
+            flex: 1; margin-left: 1rem;
+        }
+
+        .user-name {
+            font-weight: 600; color: #333;
+        }
+
+        .points {
+            color: #f5576c; font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 600px) {
+            .challenges-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="emoji">🏆</span>
+                <h1>Wellness Challenge</h1>
+            </div>
+            <button class="back-btn" onclick="window.history.back()">← Quay Lại</button>
+        </header>
+
+        <div class="challenge-container">
+            <div class="challenges-grid" id="challengesGrid"></div>
+
+            <div class="leaderboard">
+                <h2>🥇 Bảng Xếp Hạng</h2>
+                <div id="leaderboardList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const challenges = [
+            {
+                id: 1,
+                emoji: '🧘',
+                title: 'Mindfulness 7 Days',
+                desc: 'Thiền định liên tiếp 7 ngày',
+                reward: '500 điểm',
+                total: 7,
+                participants: 1243
+            },
+            {
+                id: 2,
+                emoji: '💧',
+                title: 'Hydration Challenge',
+                desc: 'Uống 8 cốc nước mỗi ngày',
+                reward: '300 điểm',
+                total: 30,
+                participants: 856
+            },
+            {
+                id: 3,
+                emoji: '🏃',
+                title: 'Walk 10,000 Steps',
+                desc: 'Đi bộ 10,000 bước mỗi ngày',
+                reward: '400 điểm',
+                total: 14,
+                participants: 1902
+            },
+            {
+                id: 4,
+                emoji: '📖',
+                title: 'Read Daily',
+                desc: 'Đọc 20 phút mỗi ngày',
+                reward: '350 điểm',
+                total: 21,
+                participants: 734
+            },
+            {
+                id: 5,
+                emoji: '😴',
+                title: 'Sleep Early',
+                desc: 'Ngủ trước 11 tối 10 ngày',
+                reward: '450 điểm',
+                total: 10,
+                participants: 1567
+            },
+            {
+                id: 6,
+                emoji: '🥗',
+                title: 'Healthy Eating',
+                desc: 'Ăn 5 loại trái cây/rau mỗi ngày',
+                reward: '400 điểm',
+                total: 30,
+                participants: 892
+            }
+        ];
+
+        const leaderboard = [
+            { rank: 1, name: '🔥 Wellness Champion', points: 5890 },
+            { rank: 2, name: '💪 Health Hero', points: 5340 },
+            { rank: 3, name: '🌟 Mindful Master', points: 4920 },
+            { rank: 4, name: '🚀 Progress Maker', points: 4150 },
+            { rank: 5, name: '⭐ Daily Doer', points: 3780 }
+        ];
+
+        let joinedChallenges = JSON.parse(localStorage.getItem('joinedChallenges')) || [];
+
+        function renderChallenges() {
+            const grid = document.getElementById('challengesGrid');
+            grid.innerHTML = challenges.map(challenge => {
+                const progress = Math.min(Math.random() * 100, 100);
+                const isJoined = joinedChallenges.includes(challenge.id);
+                return `
+                    <div class="challenge-card">
+                        <div class="challenge-content">
+                            <div class="challenge-emoji">${challenge.emoji}</div>
+                            <div class="challenge-title">${challenge.title}</div>
+                            <div class="challenge-desc">${challenge.desc}</div>
+                            <div class="challenge-reward">🎁 ${challenge.reward}</div>
+                            <div class="progress-mini">
+                                <div class="progress-mini-fill" style="width: ${progress}%"></div>
+                            </div>
+                            <div class="progress-text">${challenge.total} ngày | ${challenge.participants} người tham gia</div>
+                            <button class="btn-join ${isJoined ? 'joined' : ''}" onclick="toggleChallenge(${challenge.id})">
+                                ${isJoined ? '✅ Đã Tham Gia' : '🎯 Tham Gia Ngay'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleChallenge(id) {
+            const index = joinedChallenges.indexOf(id);
+            if (index > -1) {
+                joinedChallenges.splice(index, 1);
+            } else {
+                joinedChallenges.push(id);
+            }
+            localStorage.setItem('joinedChallenges', JSON.stringify(joinedChallenges));
+            renderChallenges();
+        }
+
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboardList');
+            list.innerHTML = leaderboard.map(user => `
+                <div class="leaderboard-item">
+                    <div class="rank">#${user.rank}</div>
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                    </div>
+                    <div class="points">${user.points} pts</div>
+                </div>
+            `).join('');
+        }
+
+        renderChallenges();
+        renderLeaderboard();
+    </script>
+</body>
+</html>

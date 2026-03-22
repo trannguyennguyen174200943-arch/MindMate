@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate Demo - Test All Features</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Feature Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-btn {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .feature-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .feature-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .feature-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content Area */
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .content h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.8rem;
+            border-left: 3px solid #667eea;
+            padding-left: 1rem;
+            margin-bottom: 0.8rem;
+            background: #f9f9f9;
+            border-radius: 0.3rem;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Music Grid */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .music-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .music-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .music-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .music-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Challenge Grid */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .challenge-card:hover {
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .challenge-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .points {
+            background: #f0f0f0;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.popular {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .pricing-card li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Buttons */
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+            z-index: 2000;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.1);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .feature-emoji {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="container">
+        <div class="header">
+            <h1>🎉 MindMate Demo Hub</h1>
+            <p>Test tất cả 60+ tính năng - Không cần đăng nhập</p>
+        </div>
+    </div>
+
+    <!-- Feature Buttons -->
+    <div class="container">
+        <h2 style="color: white; text-align: center; margin-bottom: 1.5rem;">📋 Chọn một tính năng để khám phá:</h2>
+        <div class="features-grid">
+            <button class="feature-btn" onclick="showFeature('mood')"><span class="feature-emoji">🧘</span> Mood Tracker</button>
+            <button class="feature-btn" onclick="showFeature('chatbot')"><span class="feature-emoji">💬</span> AI Chatbot</button>
+            <button class="feature-btn" onclick="showFeature('sleep')"><span class="feature-emoji">💤</span> Sleep Tracker</button>
+            <button class="feature-btn" onclick="showFeature('meditation')"><span class="feature-emoji">🧘‍♀️</span> Meditation</button>
+            <button class="feature-btn" onclick="showFeature('analytics')"><span class="feature-emoji">📊</span> Analytics</button>
+            <button class="feature-btn" onclick="showFeature('music')"><span class="feature-emoji">🎵</span> Music Therapy</button>
+            <button class="feature-btn" onclick="showFeature('challenges')"><span class="feature-emoji">🏆</span> Challenges</button>
+            <button class="feature-btn" onclick="showFeature('pricing')"><span class="feature-emoji">💰</span> Pricing</button>
+            <button class="feature-btn" onclick="showFeature('community')"><span class="feature-emoji">👥</span> Community</button>
+            <button class="feature-btn" onclick="showFeature('therapy')"><span class="feature-emoji">👨‍⚕️</span> Therapy</button>
+            <button class="feature-btn" onclick="showFeature('coaching')"><span class="feature-emoji">🤝</span> AI Coach</button>
+            <button class="feature-btn" onclick="showFeature('journal')"><span class="feature-emoji">📔</span> Journal</button>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="container">
+        <div class="content" id="content">
+            <h2>👋 Chào Mừng Đến MindMate Demo</h2>
+            <p>Đây là hub demo toàn diện cho MindMate v2.0. Nhấp vào bất kỳ nút tính năng nào ở trên để khám phá từng tính năng chi tiết.</p>
+            
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">🎯 Các Tính Năng Chính:</h3>
+            <ul class="feature-list">
+                <li><strong>Mood Tracker</strong> - Theo dõi tâm trạng hàng ngày và nhận phân tích</li>
+                <li><strong>AI Chatbot</strong> - Trò chuyện 24/7 với trợ lý AI thông minh</li>
+                <li><strong>Sleep Tracker</strong> - Theo dõi và cải thiện chất lượng giấc ngủ</li>
+                <li><strong>Meditation</strong> - 100+ bài thiền định hướng dẫn</li>
+                <li><strong>Analytics Dashboard</strong> - Xem thống kê sức khỏe tinh thần chi tiết</li>
+                <li><strong>Music Therapy</strong> - 6 danh sách nhạc liệu pháp</li>
+                <li><strong>Daily Challenges</strong> - Thử thách hàng ngày để kiếm điểm</li>
+                <li><strong>AI Wellness Coach</strong> - Hướng dẫn cá nhân từ AI</li>
+                <li><strong>Therapy Sessions</strong> - Các bài tập trị liệu chuyên sâu</li>
+                <li><strong>Community Features</strong> - Kết nối với 50,000+ người dùng</li>
+            </ul>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>60+</h3>
+                    <p>Features</p>
+                </div>
+                <div class="stat-box">
+                    <h3>50K+</h3>
+                    <p>Users</p>
+                </div>
+                <div class="stat-box">
+                    <h3>4.8★</h3>
+                    <p>Rating</p>
+                </div>
+                <div class="stat-box">
+                    <h3>95/100</h3>
+                    <p>Performance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MindMate v2.0 - Your Wellness Companion</p>
+            <div>
+                <a href="index-no-auth.html">← Trang Chủ</a>
+                <a href="#">📧 Liên Hệ</a>
+                <a href="#">❓ Trợ Giúp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification"></div>
+
+    <script>
+        // Feature contents
+        const features = {
+            mood: {
+                title: '🧘 Mood Tracker',
+                content: `
+                    <p><strong>Theo dõi tâm trạng hàng ngày của bạn</strong></p>
+                    <ul class="feature-list">
+                        <li>Ghi lại tâm trạng từ 1-10</li>
+                        <li>Theo dõi xu hướng tâm trạng qua thời gian</li>
+                        <li>Nhận AI insights về tâm trạng của bạn</li>
+                        <li>Xem lịch sử tâm trạng 7, 30, 90 ngày</li>
+                        <li>Liên kết tâm trạng với các hoạt động</li>
+                        <li>Nhận gợi ý cải thiện tâm trạng</li>
+                    </ul>
+                    <button onclick="testFeature('Mood Tracker')">✓ Bắt Đầu Sử Dụng</button>
+                `
+            },
+            chatbot: {
+                title: '💬 AI Chatbot',
+                content: `
+                    <p><strong>Trò chuyện với AI wellness assistant 24/7</strong></p>
+                    <ul class="feature-list">
+                        <li>50+ mẫu trò chuyện thông minh</li>
+                        <li>Phát hiện khủng hoảng tự động</li>
+                        <li>Hỗ trợ sức khỏe tâm thần 24/7</li>
+                        <li>Gợi ý các bài tập thích hợp</li>
+                        <li>Lịch sử trò chuyện được lưu</li>
+                        <li>Xử lý ngôn ngữ tự nhiên advanced</li>
+                    </ul>
+                    <button onclick="testFeature('AI Chatbot')">✓ Bắt Đầu Trò Chuyện</button>
+                `
+            },
+            sleep: {
+                title: '💤 Sleep Tracker',
+                content: `
+                    <p><strong>Theo dõi và cải thiện chất lượng giấc ngủ</strong></p>
+                    <ul class="feature-list">
+                        <li>Ghi lại thời gian ngủ hàng đêm</li>
+                        <li>Theo dõi chu kỳ giấc ngủ REM vs Deep</li>
+                        <li>AI phân tích mô hình giấc ngủ</li>
+                        <li>Gợi ý tối ưu hóa giấc ngủ</li>
+                        <li>Playlist nhạc ngủ được chuyển dạng</li>
+                        <li>Thực tế tâm trạng khi thức dậy</li>
+                    </ul>
+                    <button onclick="testFeature('Sleep Tracker')">✓ Bắt Đầu Theo Dõi</button>
+                `
+            },
+            meditation: {
+                title: '🧘‍♀️ Meditation',
+                content: `
+                    <p><strong>100+ bài thiền định hướng dẫn cho mọi cấp độ</strong></p>
+                    <ul class="feature-list">
+                        <li>Thiền định từ 5-60 phút</li>
+                        <li>Các loại: Mindfulness, Loving-kindness, Body scan</li>
+                        <li>Hướng dẫn bằng giọng nữ/nam</li>
+                        <li>Thần chứng được chứng minh khoa học</li>
+                        <li>Theo dõi tiến độ thực hành</li>
+                        <li>Tương tác với cộng đồng thiền định</li>
+                    </ul>
+                    <button onclick="testFeature('Meditation')">✓ Bắt Đầu Thiền Định</button>
+                `
+            },
+            analytics: {
+                title: '📊 Analytics Dashboard',
+                content: `
+                    <p><strong>Xem thống kê sức khỏe tinh thần chi tiết</strong></p>
+                    <ul class="feature-list">
+                        <li>Wellness score thời gian thực</li>
+                        <li>Xu hướng tâm trạng qua thời gian</li>
+                        <li>Phân tích hành vi từ AI</li>
+                        <li>Đồ thị tương tác dễ hiểu</li>
+                        <li>So sánh với mục tiêu cá nhân</li>
+                        <li>Xuất báo cáo PDF chi tiết</li>
+                    </ul>
+                    <button onclick="testFeature('Analytics')">✓ Xem Dashboard</button>
+                `
+            },
+            music: {
+                title: '🎵 Music Therapy',
+                content: `
+                    <p><strong>6 danh sách nhạc liệu pháp được chuyên gia khuyến cáo</strong></p>
+                    <div class="music-grid">
+                        <div class="music-card" onclick="testMusic('Relax')">
+                            <h3>🧘 Relax</h3>
+                            <p>Ambient & Chill</p>
+                        </div>
+                        <div class="music-card" onclick="testMusic('Focus')">
+                            <h3>📚 Focus</h3>
+                            <p>Classical & Instrumental</p>
+                        </div>
+                        <div class="music-card" onclick="testMusic('Energize')">
+                            <h3>⚡ Energize</h3>
+                            <p>Upbeat & Electronic</p>
+                        </div>
+                        <div class="music-card" onclick="testMusic('Sleep')">
+                            <h3>😴 Sleep</h3>
+                            <p>Calm & Nature</p>
+                        </div>
+                        <div class="music-card" onclick="testMusic('Nature')">
+                            <h3>🌿 Nature</h3>
+                            <p>Outdoor Sounds</p>
+                        </div>
+                        <div class="music-card" onclick="testMusic('Chill')">
+                            <h3>☀️ Chill</h3>
+                            <p>Lo-fi & Hip-hop</p>
+                        </div>
+                    </div>
+                `
+            },
+            challenges: {
+                title: '🏆 Daily Challenges',
+                content: `
+                    <p><strong>Thử thách hàng ngày để kiếm điểm và xây dựng thói quen</strong></p>
+                    <div class="challenge-grid">
+                        <div class="challenge-card" onclick="testChallenge('meditation')">
+                            <h3>🧘 Meditation</h3>
+                            <p>Thiền định 10 phút hàng ngày</p>
+                            <div class="points">+100 điểm/ngày</div>
+                        </div>
+                        <div class="challenge-card" onclick="testChallenge('exercise')">
+                            <h3>💪 Exercise</h3>
+                            <p>Tập thể dục 30 phút hoặc yoga</p>
+                            <div class="points">+150 điểm/ngày</div>
+                        </div>
+                        <div class="challenge-card" onclick="testChallenge('gratitude')">
+                            <h3>🙏 Gratitude</h3>
+                            <p>Viết 3 điều biết ơn</p>
+                            <div class="points">+75 điểm/ngày</div>
+                        </div>
+                    </div>
+                `
+            },
+            pricing: {
+                title: '💰 Pricing Plans',
+                content: `
+                    <p><strong>4 gói giá linh hoạt cho tất cả ngân sách</strong></p>
+                    <div class="pricing-grid">
+                        <div class="pricing-card">
+                            <h3>🆓 Free</h3>
+                            <div class="price">$0</div>
+                            <ul>
+                                <li>Mood Tracker</li>
+                                <li>Daily Journal</li>
+                                <li>5 Meditations</li>
+                                <li>Community Access</li>
+                                <li>Basic Analytics</li>
+                            </ul>
+                            <button onclick="testFeature('Free Plan')">Chọn</button>
+                        </div>
+                        <div class="pricing-card">
+                            <h3>💳 Premium</h3>
+                            <div class="price">$9.99</div>
+                            <ul>
+                                <li>All Free +</li>
+                                <li>6 Music Playlists</li>
+                                <li>Advanced Analytics</li>
+                                <li>Video Tutorials</li>
+                                <li>Ad-Free</li>
+                            </ul>
+                            <button onclick="testFeature('Premium Plan')">Nâng Cấp</button>
+                        </div>
+                        <div class="pricing-card popular">
+                            <h3>🚀 Advanced</h3>
+                            <div class="price">$14.99</div>
+                            <ul>
+                                <li>All Premium +</li>
+                                <li>AI Insights</li>
+                                <li>Custom Workouts</li>
+                                <li>Meal Plans</li>
+                                <li>Sleep Optimization</li>
+                            </ul>
+                            <button onclick="testFeature('Advanced Plan')">Nâng Cấp</button>
+                        </div>
+                        <div class="pricing-card">
+                            <h3>💎 Elite</h3>
+                            <div class="price">$19.99</div>
+                            <ul>
+                                <li>All Advanced +</li>
+                                <li>1-on-1 Therapy</li>
+                                <li>Personal Coach</li>
+                                <li>VIP Support</li>
+                                <li>Premium Content</li>
+                            </ul>
+                            <button onclick="testFeature('Elite Plan')">Nâng Cấp</button>
+                        </div>
+                    </div>
+                `
+            },
+            community: {
+                title: '👥 Community Features',
+                content: `
+                    <p><strong>Kết nối với 50,000+ người dùng</strong></p>
+                    <ul class="feature-list">
+                        <li>Community feed với 10,000+ posts/ngày</li>
+                        <li>Kết nối bạn bè và nhóm hỗ trợ</li>
+                        <li>Leaderboard cộng đồng</li>
+                        <li>Chia sẻ câu chuyện thành công</li>
+                        <li>Công nhân người dùng hàng ngày</li>
+                        <li>Event ảo với các chuyên gia</li>
+                    </ul>
+                    <button onclick="testFeature('Community')">✓ Tham Gia Cộng Đồng</button>
+                `
+            },
+            therapy: {
+                title: '👨‍⚕️ Therapy Exercises',
+                content: `
+                    <p><strong>Các bài tập trị liệu được chứng minh khoa học</strong></p>
+                    <ul class="feature-list">
+                        <li>Cognitive Behavioral Therapy (CBT)</li>
+                        <li>Mindfulness-Based Stress Reduction (MBSR)</li>
+                        <li>Kỹ thuật hô hấp tiên tiến</li>
+                        <li>Progressive Muscle Relaxation</li>
+                        <li>Visualization exercises</li>
+                        <li>Dẫn dắt bởi các bác sĩ tâm thần</li>
+                    </ul>
+                    <button onclick="testFeature('Therapy')">✓ Bắt Đầu Bài Tập</button>
+                `
+            },
+            coaching: {
+                title: '🤝 AI Wellness Coach',
+                content: `
+                    <p><strong>Hướng dẫn cá nhân 24/7 từ AI</strong></p>
+                    <ul class="feature-list">
+                        <li>Lực bộ cá nhân dựa trên dữ liệu của bạn</li>
+                        <li>Hướng dẫn hàng ngày theo mục tiêu</li>
+                        <li>Theo dõi tiến độ lý tưởng</li>
+                        <li>Gamification với rewards</li>
+                        <li>Suggestion thời gian thực</li>
+                        <li>Động viên motivational messages</li>
+                    </ul>
+                    <button onclick="testFeature('AI Coach')">✓ Nhận Hướng Dẫn</button>
+                `
+            },
+            journal: {
+                title: '📔 Digital Journal',
+                content: `
+                    <p><strong>Ghi chép suy tư hàng ngày với AI analysis</strong></p>
+                    <ul class="feature-list">
+                        <li>Nhật ký tự do 24/7</li>
+                        <li>Prompt hướng dẫn hàng ngày</li>
+                        <li>Phân tích cảm xúc AI</li>
+                        <li>Themes được lập chỉ mục</li>
+                        <li>Tìm kiếm full-text qua nhật ký</li>
+                        <li>Export các mục yêu thích</li>
+                    </ul>
+                    <button onclick="testFeature('Digital Journal')">✓ Bắt Đầu Viết</button>
+                `
+            }
+        };
+
+        // Show feature
+        function showFeature(key) {
+            const feature = features[key];
+            if (feature) {
+                document.getElementById('content').innerHTML = `
+                    <h2>${feature.title}</h2>
+                    ${feature.content}
+                `;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Test feature
+        function testFeature(name) {
+            showNotification(`✅ ${name} đã được kích hoạt!`);
+        }
+
+        // Test music
+        function testMusic(playlist) {
+            showNotification(`🎵 Đang phát: ${playlist} playlist`);
+        }
+
+        // Test challenge
+        function testChallenge(challenge) {
+            showNotification(`🏆 ${challenge} challenge bắt đầu! Chúc bạn thành công!`);
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `<div class="notification">${message}</div>`;
+            setTimeout(() => {
+                notification.innerHTML = '';
+            }, 3000);
+        }
+
+        // Welcome
+        window.addEventListener('load', () => {
+            showNotification('🎉 Chào mừng đến MindMate Demo!');
+        });
+    </script>
+</body>
+</html>
